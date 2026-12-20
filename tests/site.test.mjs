@@ -632,9 +632,42 @@ test('a tap reveals the desk control without toggling the artwork or pinning it 
       assert.equal(revealed(), false);
       click(document.querySelector('h1'), 'touch');
       assert.equal(mode.getAttribute('aria-pressed'), 'true');
+      click(document.querySelector('.ascii-compact .gold'), 'touch');
+      assert.equal(revealed(), true);
+      assert.equal(mode.getAttribute('aria-pressed'), 'true');
       click(mode, 'touch');
       assert.equal(mode.getAttribute('aria-pressed'), 'false');
       assert.equal(revealed(), false);
+    }
+  }
+});
+
+test('both desk sizes render the exact plain text without a picture behind the characters', async () => {
+  const css = await readFile(new URL('../style.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /background-clip:\s*text|pixel-desk\.webp/);
+  assert.match(css, /\.ascii-mode :is\(img, \.desk-mimic\)\s*\{\s*opacity:\s*0;/);
+  for (const [size, lines] of [['wide', 54], ['compact', 36]]) {
+    const text = (await readFile(new URL(`../content/desk-${size}.txt`, import.meta.url), 'utf8')).trimEnd();
+    const rows = text.split('\n');
+    assert.equal(rows.length, lines);
+    assert.equal(Math.max(...rows.map((row) => row.length)), lines * 3);
+    assert.match(text, /^[\x20-\x7e\n]+$/);
+    for (const locale of ['en', 'ko']) {
+      for (const page of ['home', 'contact']) {
+        const { document } = await uiFixture(locale, page);
+        const grid = document.querySelector(`.ascii-${size}`);
+        const mode = document.querySelector('.art-mode');
+        assert.equal(mode.getAttribute('aria-label'), copy[locale].ascii);
+        assert.equal(grid.textContent, '');
+        mode.click();
+        assert.equal(grid.textContent, text);
+        assert.equal(grid.querySelectorAll('img, svg, canvas').length, 0);
+        const first = grid.firstChild;
+        mode.click();
+        mode.click();
+        assert.equal(grid.firstChild, first);
+        assert.equal(grid.textContent, text);
+      }
     }
   }
 });

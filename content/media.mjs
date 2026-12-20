@@ -128,7 +128,7 @@ export const projectMedia = [
 
 export const desk = {
   src: 'assets/pixel-desk.webp', width: 1672, height: 941,
-  mimic: 'assets/windowsill-mimic.png',
+  mimic: { src: 'assets/windowsill-mimic.png', x: 233, y: 589, size: 68 },
 };
 export const covers = [
   { slug: 'pack-job', src: 'assets/pack-job.webp', width: 924, height: 348, en: '', ko: '' },
@@ -144,7 +144,7 @@ export const editors = [
 export const sprite = 'assets/forma-sprite.png';
 
 export const publicAssets = [
-  'style.css', 'script.js', 'assets/favicon.svg', desk.src, desk.mimic,
+  'style.css', 'script.js', 'assets/favicon.svg', desk.src, desk.mimic.src,
   ...covers.map((cover) => cover.src),
   ...editors.map((editor) => editor.src), sprite,
   ...projectMedia.flatMap((item) => item.images.map((image) => image.src)),

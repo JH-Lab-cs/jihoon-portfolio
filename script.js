@@ -34,30 +34,53 @@
     element.textContent = String(new Date().getFullYear());
   });
 
+  /** @param {Element} field */
+  function paintAscii(field) {
+    // Adjacent characters share an ink span. Untinted text stays in plain text nodes.
+    /** @type {Map<string, string>} */
+    const inks = new Map();
+    const palette = { sky: 'O%#@|/\\', dusk: 'vwBXH', copper: '!?iua', gold: '8MW' };
+    for (const [name, symbols] of Object.entries(palette)) {
+      for (const symbol of symbols) inks.set(symbol, name);
+    }
+    for (const grid of field.querySelectorAll('[data-rows]')) {
+      const rows = grid.getAttribute('data-rows') || '';
+      const runs = document.createDocumentFragment();
+      for (let start = 0; start < rows.length;) {
+        const ink = inks.get(rows[start]);
+        let end = start + 1;
+        while (end < rows.length && inks.get(rows[end]) === ink) end++;
+        const text = rows.slice(start, end);
+        if (ink) {
+          const span = document.createElement('span');
+          span.className = ink;
+          span.textContent = text;
+          runs.append(span);
+        } else {
+          runs.append(text);
+        }
+        start = end;
+      }
+      grid.append(runs);
+    }
+  }
+
   const art = document.querySelector('.pixel-art');
   const mode = art?.querySelector('.art-mode');
   const field = art?.querySelector('.ascii');
-  if (art && mode instanceof HTMLButtonElement && field instanceof HTMLElement) {
+  if (art && mode instanceof HTMLButtonElement && field instanceof HTMLElement && field.querySelector('[data-rows]')) {
     mode.hidden = false;
     const image = art.querySelector('img');
     // A completed tap reveals the control without activating it during a scroll.
     document.addEventListener('click', (event) => {
-      const tapped = event.target === image &&
-        (event.pointerType === 'touch' || window.matchMedia('(hover: none)').matches);
+      const onPicture = event.target === image || (event.target instanceof Node && field.contains(event.target));
+      const tapped = onPicture && (event.pointerType === 'touch' || window.matchMedia('(hover: none)').matches);
       mode.classList.toggle('tap-revealed', tapped);
     });
+    mode.addEventListener('click', () => paintAscii(field), { once: true });
     mode.addEventListener('click', () => {
       const active = art.classList.toggle('ascii-mode');
       mode.setAttribute('aria-pressed', String(active));
-      if (!active || field.textContent) return;
-      const glyphs = ':;*@%#x+==++~@%:01<>:|$*#@%O';
-      let seed = 187;
-      field.textContent = Array.from({ length: 120 }, () =>
-        Array.from({ length: 240 }, () => {
-          seed = seed * 16807 % 2147483647;
-          return glyphs[seed % glyphs.length];
-        }).join('')
-      ).join('\n');
     });
   }
 

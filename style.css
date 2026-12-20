@@ -96,13 +96,27 @@ a:active { opacity: .84; }
   .desk-mimic image { image-rendering: pixelated; }
 }
 .ascii {
-  position: absolute; inset: 0; overflow: hidden; display: none; pointer-events: none; user-select: none;
-  background: url("assets/pixel-desk.webp") center / cover; background-clip: text; -webkit-background-clip: text;
-  color: transparent; font: 900 clamp(5px, .67vw, 9px)/1 var(--mono); letter-spacing: 0; white-space: pre;
-  filter: brightness(1.75);
+  position: absolute; inset: 0; overflow: hidden; display: none; container-type: size;
+  color: #8c88fb; background: #080718;
 }
 .ascii-mode .ascii { display: block; }
-.ascii-mode :is(img, .desk-mimic) { opacity: .13; }
+.ascii-mode :is(img, .desk-mimic) { opacity: 0; }
+.ascii [data-rows] {
+  /* Three columns per row at a character width of 0.6em, cropped like the original. */
+  --rows: 54;
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font: bold calc(max(100cqw / 1.8, 100cqh) / var(--rows))/1 Menlo, Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0; white-space: pre; font-variant-ligatures: none; text-rendering: geometricPrecision;
+}
+.ascii .sky { color: #c6beff; }
+.ascii .dusk { color: #ec96fb; }
+.ascii .copper { color: #ff908c; }
+.ascii .gold { color: #ffdf9a; }
+.ascii-compact { display: none; }
+@container (max-width: 475px) {
+  .ascii-wide { display: none; }
+  .ascii .ascii-compact { --rows: 36; display: block; }
+}
 .art-mode {
   position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center;
   height: 33px; width: 35px; border: 1px solid #ffffff40; border-radius: 7px;

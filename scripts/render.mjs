@@ -1,3 +1,5 @@
+import { hash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { copy, contactEmail, github, locales, role } from '../content/site.mjs';
 import { capabilities, investigations } from '../content/engineering.mjs';
@@ -12,6 +14,10 @@ import { implementationEvidence } from '../content/evidence.mjs';
 /** @typedef {'en' | 'ko'} Locale */
 /** @typedef {typeof projects[number]} Project */
 const illustratedProjects = [...covers, ...editors];
+
+// A cached copy of the old mask script or CSS cannot display the text grid.
+const deskVersion = hash('sha256', ['style.css', 'script.js'].map((file) =>
+  readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')).join('\n')).slice(0, 12);
 
 /** @param {string} value */
 export function escapeHtml(value) {
@@ -67,6 +73,7 @@ function layout(locale, page, content, title, description, basePath = '/') {
   const languageLink = /** @param {Locale} lang */ (lang) => page === 'not-found'
     ? `${basePath}${pagePath(lang, page)}` : relativeLink(pagePath(locale, page), pagePath(lang, page));
   const workActive = !['home', 'contact', 'not-found'].includes(page);
+  const version = page === 'home' || page === 'contact' ? `?v=${deskVersion}` : '';
   return `<!DOCTYPE html>
 <html lang="${locale}">
 <head>
@@ -80,8 +87,8 @@ function layout(locale, page, content, title, description, basePath = '/') {
   <link rel="alternate" hreflang="en" href="${languageLink('en')}">
   <link rel="alternate" hreflang="ko" href="${languageLink('ko')}">
   <link rel="icon" href="${asset('assets/favicon.svg')}" type="image/svg+xml">
-  <link rel="stylesheet" href="${asset('style.css')}">
-  <script src="${asset('script.js')}" defer></script>
+  <link rel="stylesheet" href="${asset('style.css')}${version}">
+  <script src="${asset('script.js')}${version}" defer></script>
 </head>
 <body id="top" data-page="${escapeHtml(page)}">
   <a class="skip-link" href="#main">${c.skip}</a>
@@ -120,6 +127,11 @@ function coverImage(locale, page, project) {
   </div>`;
 }
 
+const deskText = ['wide', 'compact'].map((size) => {
+  const text = readFileSync(new URL(`../content/desk-${size}.txt`, import.meta.url), 'utf8').trimEnd();
+  return `<span class="ascii-${size}" data-rows="${escapeHtml(text)}"></span>`;
+}).join('');
+
 /** @param {Locale} locale @param {string} page */
 function deskImage(locale, page) {
   const { c, asset } = helpers(locale, page);
@@ -128,9 +140,9 @@ function deskImage(locale, page) {
     <svg class="desk-mimic" viewBox="0 0 ${desk.width} ${desk.height}" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
       <path fill="#100a2c" opacity=".68" d="M228 642h12v-4h30v2h19v2h10v2h8v4h-8v3h-15v2h-22v-2h-15v-3h-15v-2h-4z"/>
       <path fill="#090520" opacity=".72" d="M237 642h32v2h25v2h-7v2h-35v-2h-12v-2h-3z"/>
-      <image href="${asset(desk.mimic)}" x="233" y="589" width="68" height="68"/>
+      <image href="${asset(desk.mimic.src)}" x="${desk.mimic.x}" y="${desk.mimic.y}" width="${desk.mimic.size}" height="${desk.mimic.size}"/>
     </svg>
-    <span class="ascii" aria-hidden="true"></span>
+    <span class="ascii" aria-hidden="true">${deskText}</span>
     <button class="art-mode" type="button" aria-label="${c.ascii}" aria-pressed="false" hidden>${icon.ascii}</button>
   </div>`;
 }

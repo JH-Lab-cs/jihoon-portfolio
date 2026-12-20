@@ -91,6 +91,18 @@ the pointer away hides the button and keeps the current view. Keyboard
 users can tab to the button. On touchscreens, tap the picture to reveal
 the button each time.
 
+The ASCII view renders plain characters on a solid background. The wide
+and compact layouts use [162 × 54](content/desk-wide.txt) and
+[108 × 36](content/desk-compact.txt) text grids. Character density follows
+the brightness of each cell. Directional strokes trace strong edges.
+The browser adds color to runs of characters on the first toggle.
+
+After changing the artwork or the mimic's position, run
+`node scripts/desk-ascii.mjs` with FFmpeg on your path, then run
+`npm run build` and commit both text files and the regenerated pages.
+FFmpeg decodes the local artwork and places the mimic for sampling.
+Normal builds and tests read the checked-in grids without FFmpeg.
+
 The PACK JOB project uses the game's supplied capsule art. Neither image
 is gameplay evidence. The Rust tool covers use the apps' own icons. Their screenshots
 show sample files in the Windows x64 builds running under Wine.
