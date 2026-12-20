@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { parseHTML } from 'linkedom';
 import { renderAll, renderHome, renderProject, escapeHtml, pagePath, normalizeBasePath } from '../scripts/render.mjs';
 import { projects } from '../content/projects.mjs';
-import { copy, contactEmail } from '../content/site.mjs';
+import { copy, contactEmail, github } from '../content/site.mjs';
 import { capabilities, investigations } from '../content/engineering.mjs';
 import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
@@ -15,12 +15,24 @@ import { implementationEvidence } from '../content/evidence.mjs';
 const pages = renderAll();
 const documents = new Map([...pages].map(([path, html]) => [path, parseHTML(html).document]));
 const assets = new Set(publicAssets);
+const featured = ['pack-job', 'forma', 'folder-preview'];
+const earlier = ['placia', 'whiskory', 'resol-routine', 'quant-research', 'resol-math'];
+
+function isContactLink(element, value) {
+  if (value !== 'https://github.com/JH-Lab-cs' && value !== `mailto:${contactEmail}`) return false;
+  assert.equal(element.localName, 'a');
+  if (value === github) {
+    assert.equal(element.getAttribute('target'), '_blank');
+    assert.equal(element.getAttribute('rel'), 'noopener noreferrer');
+  }
+  return true;
+}
 
 test('both languages include every project and the existing public routes', () => {
-  assert.equal(pages.size, 20);
-  assert.equal(new Set(projects.map((project) => project.slug)).size, 6);
+  assert.equal(pages.size, 24);
+  assert.deepEqual(projects.map((project) => project.slug), [...featured, ...earlier]);
   for (const locale of ['en', 'ko']) {
-    for (const page of ['home', 'projects', 'contact', ...projects.map((project) => project.slug)]) {
+    for (const page of ['home', 'projects', 'contact', 'not-found', ...projects.map((project) => project.slug)]) {
       const doc = documents.get(pagePath(locale, page));
       assert.ok(doc);
       assert.equal(doc.documentElement.lang, locale);
@@ -29,8 +41,12 @@ test('both languages include every project and the existing public routes', () =
       assert.ok(doc.querySelector('title').textContent.includes('JIHOON'));
       assert.ok(doc.querySelector('meta[name="description"]').content.length > 30);
     }
-    assert.equal(documents.get(pagePath(locale, 'projects')).querySelectorAll('.project-card').length, 6);
-    assert.equal(documents.get(pagePath(locale, 'home')).querySelectorAll('.project-card').length, 4);
+    const home = documents.get(pagePath(locale, 'home'));
+    assert.equal(documents.get(pagePath(locale, 'projects')).querySelectorAll('.project-card').length, 8);
+    assert.equal(home.querySelectorAll('.note-preview').length, 3);
+    assert.equal(home.querySelectorAll('.archive li').length, 5);
+    assert.deepEqual([...home.querySelectorAll('.note-links a, .archive a')].map((link) => link.getAttribute('href')),
+      [...featured, ...earlier].map((slug) => `projects/${slug}/index.html`));
   }
 });
 
@@ -40,8 +56,8 @@ test('every local link, asset, and fragment resolves in the generated site', () 
     assert.equal(new Set(ids).size, ids.length, `Duplicate id in ${path}`);
     for (const element of doc.querySelectorAll('[href], [src]')) {
       const value = element.getAttribute('href') ?? element.getAttribute('src');
-      if (value.startsWith('mailto:')) continue;
-      assert.ok(!/^(?:https?:|javascript:|data:)/i.test(value), `Unexpected remote or executable URL: ${value}`);
+      if (isContactLink(element, value)) continue;
+      assert.ok(!/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value), `Unexpected remote or executable URL: ${value}`);
       const [file, fragment] = value.split('#');
       const destination = file ? new URL(file, `https://portfolio.test/${path}`).pathname.slice(1) : path;
       assert.ok(documents.has(destination) || assets.has(destination), `${path} -> ${value}`);
@@ -67,7 +83,7 @@ test('all links remain in the deployment directory, including 404s served at unk
       const requestPath = doc.body.dataset.page === 'not-found' ? `${basePath}unknown/deep/page` : `${basePath}${file}`;
       for (const element of doc.querySelectorAll('[href], [src]')) {
         const value = element.getAttribute('href') ?? element.getAttribute('src');
-        if (value.startsWith('mailto:')) continue;
+        if (isContactLink(element, value)) continue;
         if (value.startsWith('#')) {
           assert.ok(doc.getElementById(value.slice(1)));
           continue;
@@ -175,8 +191,9 @@ test('each main case includes a bilingual execution sequence, invariant, and acc
 });
 
 test('product and walkthrough content cannot inject markup into new rendering surfaces', () => {
-  const profile = productProfiles[0].en;
-  const walk = walkthroughs[0].en;
+  const project = projects.find((item) => item.slug === 'placia');
+  const profile = productProfiles.find((item) => item.slug === project.slug).en;
+  const walk = walkthroughs.find((item) => item.project === project.slug).en;
   const originalTitle = profile.title;
   const originalDetail = profile.workflow[0].detail;
   const originalInvariant = walk.invariant;
@@ -187,7 +204,7 @@ test('product and walkthrough content cannot inject markup into new rendering su
     profile.workflow[0].detail = payload;
     walk.invariant = payload;
     walk.checks[0][1] = payload;
-    for (const html of [renderHome('en'), renderProject('en', projects[0])]) {
+    for (const html of [renderHome('en'), renderProject('en', project)]) {
       const doc = parseHTML(html).document;
       assert.equal(doc.querySelectorAll('[onerror], script:not([src])').length, 0);
       assert.ok(doc.body.textContent.includes(payload));
@@ -200,12 +217,14 @@ test('product and walkthrough content cannot inject markup into new rendering su
   }
 });
 
-test('only the original design is published and retired edition links are removed', () => {
+test('one design is published and retired edition links are removed', () => {
   assert.ok(!assets.has('studio.css'));
+  assert.ok(!assets.has('assets/profile-train.jpeg'));
   assert.ok(!pages.has('studio/index.html'));
   assert.ok(!pages.has('ko/studio/index.html'));
   for (const [path, doc] of documents) {
     assert.equal(doc.querySelectorAll('link[rel="stylesheet"]').length, 1, path);
+    assert.doesNotMatch(doc.body.textContent, /undefined|\[object Object\]|\/Users\/|\/Volumes\/|profile-train/);
     assert.equal(doc.querySelector('.edition-link'), null, path);
     for (const element of doc.querySelectorAll('[href], [src]')) {
       assert.ok(!/studio/i.test(element.getAttribute('href') ?? element.getAttribute('src')), path);
@@ -214,7 +233,10 @@ test('only the original design is published and retired edition links are remove
 });
 
 test('product screens have local assets, dimensions, captions, and explicit image links', async () => {
-  assert.equal(projectMedia.flatMap((item) => item.images).length, 3);
+  assert.deepEqual(projectMedia.flatMap((item) => item.images.map((image) => image.src)), [
+    'assets/screens/forma-queue.png', 'assets/screens/folder-preview.png',
+    'assets/screens/placia-atlas.webp', 'assets/screens/placia-capsules.webp', 'assets/screens/whiskory-collection.png',
+  ]);
   for (const group of projectMedia) {
     for (const screen of group.images) {
       assert.ok((await readFile(new URL(`../${screen.src}`, import.meta.url))).length > 1000);
@@ -245,7 +267,8 @@ test('product screens have local assets, dimensions, captions, and explicit imag
 });
 
 test('main case studies include specific source and test references without exposing private repository links', () => {
-  assert.equal(implementationEvidence.length, 4);
+  assert.deepEqual(implementationEvidence.map((item) => item.project).sort(),
+    projects.filter((project) => project.kind === 'case').map((project) => project.slug).sort());
   for (const evidence of implementationEvidence) {
     for (const locale of ['en', 'ko']) {
       const doc = documents.get(pagePath(locale, evidence.project));
@@ -264,15 +287,16 @@ test('main case studies include specific source and test references without expo
 test('image captions and source references are escaped in both languages', () => {
   const payload = '<img src=x onerror=alert(1)>';
   for (const locale of ['en', 'ko']) {
+    const project = projects.find((item) => item.slug === projectMedia[0].project);
     const screen = projectMedia[0].images[0][locale];
-    const evidence = implementationEvidence[0][locale].references[0];
+    const evidence = implementationEvidence.find((item) => item.project === project.slug)[locale].references[0];
     const previous = { alt: screen.alt, caption: screen.caption, path: evidence.path, detail: evidence.detail };
     try {
       screen.alt = payload;
       screen.caption = payload;
       evidence.path = payload;
       evidence.detail = payload;
-      const doc = parseHTML(renderProject(locale, projects[0])).document;
+      const doc = parseHTML(renderProject(locale, project)).document;
       assert.equal(doc.querySelectorAll('[onerror], script:not([src])').length, 0);
       assert.ok([...doc.querySelectorAll('img')].some((image) => image.getAttribute('alt') === payload));
       assert.ok(doc.querySelector('#product-screens figcaption').textContent.includes(payload));
@@ -286,14 +310,16 @@ test('image captions and source references are escaped in both languages', () =>
   }
 });
 
-test('contact links use the requested email in both language versions', () => {
+test('contact links use the public profile and requested email in both language versions', () => {
   assert.equal(contactEmail, 'dev.wlgns@gmail.com');
+  assert.equal(github, 'https://github.com/JH-Lab-cs');
   for (const [path, doc] of documents) {
     for (const link of doc.querySelectorAll('a[href^="mailto:"]')) {
       assert.equal(link.getAttribute('href'), `mailto:${contactEmail}`, path);
       assert.ok(link.textContent.includes(contactEmail));
     }
     if (['home', 'contact'].includes(doc.body.dataset.page)) {
+      assert.ok(doc.querySelector(`a[href="${github}"]`), path);
       assert.ok(doc.querySelector(`a[href="mailto:${contactEmail}"]`), path);
     }
     assert.ok(!doc.body.textContent.includes('atomwlgns8@gmail.com'));
@@ -302,7 +328,7 @@ test('contact links use the requested email in both language versions', () => {
 
 test('engineering topics link to substantive bilingual implementation notes', () => {
   assert.equal(capabilities.length, 6);
-  assert.equal(investigations.length, 9);
+  assert.equal(investigations.length, 13);
   for (const locale of ['en', 'ko']) {
     const home = documents.get(pagePath(locale, 'home'));
     assert.equal(home.querySelectorAll('.capability').length, 6);
@@ -338,11 +364,21 @@ test('rendered content works without JavaScript and restricts active resources',
   }
 });
 
-async function menuFixture(locale) {
-  const { window, document } = parseHTML(renderHome(locale));
+async function uiFixture(locale, page = 'home', hash = '') {
+  const { window, document } = parseHTML(pages.get(pagePath(locale, page)));
   const callbacks = [];
+  const location = { hash };
+  const frames = [];
+  const history = { replaceState(_state, _title, value) { location.hash = value; } };
   const context = {
-    document, window: { matchMedia: () => ({ addEventListener: (_name, callback) => callbacks.push(callback) }) },
+    document,
+    window: {
+      location, history, addEventListener: window.addEventListener.bind(window),
+      requestAnimationFrame: (callback) => frames.push(callback),
+      innerHeight: 800, scrollY: 0,
+      matchMedia: () => ({ addEventListener: (_name, callback) => callbacks.push(callback) }),
+    },
+    HTMLInputElement: window.HTMLInputElement,
     HTMLButtonElement: window.HTMLButtonElement, HTMLElement: window.HTMLElement,
     Element: window.Element, Node: window.Node, Date,
   };
@@ -350,12 +386,12 @@ async function menuFixture(locale) {
   const toggle = document.querySelector('.menu-toggle');
   toggle.focus = () => { focused = true; };
   vm.runInNewContext(await readFile(new URL('../script.js', import.meta.url), 'utf8'), context);
-  return { document, window, toggle, callbacks, focused: () => focused };
+  return { document, window, location, history, frames, toggle, callbacks, focused: () => focused };
 }
 
 test('mobile menu opens, closes on Escape, restores focus, and uses localized labels', async () => {
   for (const locale of ['en', 'ko']) {
-    const f = await menuFixture(locale);
+    const f = await uiFixture(locale);
     assert.ok(f.document.documentElement.classList.contains('js'));
     f.toggle.click();
     assert.equal(f.toggle.getAttribute('aria-expanded'), 'true');
@@ -371,7 +407,7 @@ test('mobile menu opens, closes on Escape, restores focus, and uses localized la
 });
 
 test('mobile menu closes on navigation, outside clicks, and desktop breakpoint changes', async () => {
-  const f = await menuFixture('en');
+  const f = await uiFixture('en');
   for (const close of [
     () => f.document.querySelector('.site-nav a').click(),
     () => f.document.querySelector('h1').dispatchEvent(new f.window.Event('click', { bubbles: true })),
@@ -383,4 +419,160 @@ test('mobile menu closes on navigation, outside clicks, and desktop breakpoint c
     assert.equal(f.toggle.getAttribute('aria-expanded'), 'false');
   }
   assert.equal(f.document.querySelector('[data-current-year]').textContent, String(new Date().getFullYear()));
+});
+
+test('the developer desk and the three featured notes have working static links before enhancement', () => {
+  for (const locale of ['en', 'ko']) {
+    const home = documents.get(pagePath(locale, 'home'));
+    const desk = home.querySelector('.hero .pixel-art img');
+    assert.equal(desk.getAttribute('alt'), copy[locale].deskAlt);
+    assert.match(desk.getAttribute('src'), /assets\/pixel-desk\.webp$/);
+    assert.equal(home.querySelector('.art-mode').hidden, true);
+    assert.equal(home.querySelector('.note-links').hasAttribute('role'), false);
+    assert.ok(home.querySelector('details#approach .capability-grid'));
+    for (const [index, slug] of featured.entries()) {
+      const link = home.getElementById(`topic-${slug}`);
+      const panel = home.getElementById(link.dataset.note);
+      const url = `projects/${slug}/index.html`;
+      assert.equal(link.getAttribute('href'), url);
+      assert.equal(panel.hidden, index !== 0);
+      assert.equal(panel.querySelector('h3').textContent, projects[index][locale].title);
+      assert.equal(panel.querySelector('.preview-art').getAttribute('href'), url);
+      assert.equal(panel.querySelector('.text-link').getAttribute('href'), url + '#engineering');
+    }
+    const capsule = home.querySelector('#note-pack-job .capsule img');
+    assert.match(capsule.getAttribute('src'), /assets\/pack-job\.webp$/);
+    assert.equal(capsule.getAttribute('alt'), copy[locale].gameAlt);
+    assert.equal(capsule.getAttribute('width'), '924');
+    assert.equal(capsule.getAttribute('height'), '348');
+    const game = documents.get(pagePath(locale, 'pack-job'));
+    assert.ok(game.querySelector('.case-heading .capsule'));
+    assert.match(game.querySelector('.case-summary').textContent, locale === 'ko' ? /1~4명/ : /one to four players/);
+    assert.match(game.getElementById('overview').textContent, locale === 'ko' ? /협동/ : /co-op cleanup/);
+    assert.match(game.getElementById('overview').textContent, /70%.*80%.*90%/);
+    assert.doesNotMatch(game.body.textContent, /V8\.1/);
+    assert.ok(documents.get(pagePath(locale, 'forma')).querySelector('.bench').textContent.includes('2.859 s'));
+    assert.equal(documents.get(pagePath(locale, 'folder-preview')).querySelectorAll('.lifecycle li').length, 3);
+  }
+});
+
+test('featured notes work with mouse, keyboard, deep links and the language switch', async () => {
+  for (const locale of ['en', 'ko']) {
+    const f = await uiFixture(locale, 'home', '#note-forma');
+    const tabs = [...f.document.querySelectorAll('[role="tablist"] [role="tab"]')];
+    assert.equal(tabs.length, 3);
+    assert.equal(tabs[0].parentElement.getAttribute('aria-orientation'), 'vertical');
+    const selected = (index) => {
+      tabs.forEach((tab, i) => {
+        const panel = f.document.getElementById(tab.getAttribute('aria-controls'));
+        assert.equal(tab.getAttribute('aria-selected'), String(index === i));
+        assert.equal(tab.getAttribute('tabindex'), index === i ? '0' : '-1');
+        assert.equal(panel.hidden, index !== i);
+        assert.equal(panel.getAttribute('role'), 'tabpanel');
+        assert.equal(panel.getAttribute('aria-labelledby'), tab.id);
+      });
+      const lang = f.document.querySelector('.language-switch a:not([hidden])');
+      assert.ok(lang.getAttribute('href').endsWith(`#note-${featured[index]}`));
+    };
+    selected(1);
+    tabs[2].click();
+    selected(2);
+    for (const [current, key, next] of [[2, 'ArrowDown', 0], [0, 'ArrowLeft', 2], [2, 'Home', 0], [0, 'End', 2], [2, 'ArrowUp', 1], [1, 'ArrowRight', 2], [2, ' ', 2]]) {
+      const event = new f.window.Event('keydown', { cancelable: true });
+      Object.defineProperty(event, 'key', { value: key });
+      tabs[current].dispatchEvent(event);
+      assert.ok(event.defaultPrevented);
+      selected(next);
+      assert.equal(f.location.hash, `#note-${featured[next]}`);
+    }
+    const newTab = new f.window.Event('click', { cancelable: true });
+    Object.defineProperty(newTab, 'metaKey', { value: true });
+    tabs[1].dispatchEvent(newTab);
+    assert.equal(newTab.defaultPrevented, false);
+    selected(2);
+    f.history.replaceState = () => { throw new Error('History unavailable'); };
+    tabs[0].click();
+    selected(0);
+    f.location.hash = '#approach';
+    f.window.dispatchEvent(new f.window.Event('hashchange'));
+    assert.ok(f.document.querySelector('#approach').hasAttribute('open'));
+    f.location.hash = '#unknown';
+    f.window.dispatchEvent(new f.window.Event('hashchange'));
+    assert.ok(!f.document.querySelector('.language-switch a').getAttribute('href').includes('#'));
+  }
+});
+
+test('the pixel desk toggles a decorative character layer without losing its alternative text', async () => {
+  const { document } = await uiFixture('ko');
+  const toggle = document.querySelector('.art-mode');
+  assert.equal(toggle.hidden, false);
+  assert.equal(toggle.getAttribute('aria-pressed'), 'false');
+  toggle.click();
+  assert.equal(toggle.getAttribute('aria-pressed'), 'true');
+  assert.ok(document.querySelector('.ascii-mode .ascii[aria-hidden="true"]').textContent.length > 0);
+  toggle.click();
+  assert.equal(document.querySelector('.ascii-mode'), null);
+  assert.equal(document.querySelector('.pixel-art img').getAttribute('alt'), copy.ko.deskAlt);
+});
+
+test('the PACK JOB comparison uses whole-stream rounding for every valid floor size', async () => {
+  for (const locale of ['en', 'ko']) {
+    const fallback = documents.get(pagePath(locale, 'pack-job')).getElementById('packet-budget');
+    const values = (figure) => [...figure.querySelectorAll('.budget-row strong')].map((field) => field.textContent);
+    assert.equal(fallback.querySelector('.budget-controls').hidden, true);
+    assert.deepEqual(values(fallback), ['1,128 B', '1,024 B']);
+    const { document, window } = await uiFixture(locale, 'pack-job', '#engineering');
+    assert.ok(document.querySelector('.language-switch a').getAttribute('href').endsWith('#engineering'));
+    const figure = document.getElementById('packet-budget');
+    assert.equal(figure.querySelector('.budget-controls').hidden, false);
+    const input = figure.querySelector('input');
+    const [single, packed] = figure.querySelectorAll('meter');
+    assert.equal(input.getAttribute('min'), '1');
+    assert.equal(input.getAttribute('max'), '1392');
+    const update = (n) => {
+      Object.defineProperty(input, 'valueAsNumber', { configurable: true, value: n });
+      input.dispatchEvent(new window.Event('input'));
+    };
+    for (let n = 1; n <= 1392; n++) {
+      update(n);
+      const fixed = 258 + Math.ceil(5 * n / 8);
+      const fullGroups = Math.floor(n / 5) * Math.ceil(Math.log2(21 ** 5));
+      const remaining = Math.ceil(Math.log2(21 ** (n % 5)));
+      const grouped = 258 + Math.ceil((fullGroups + remaining) / 8);
+      assert.equal(single.value, fixed);
+      assert.equal(packed.value, grouped);
+      assert.ok(grouped <= 1024 && grouped <= fixed);
+      assert.equal(figure.querySelector('output').textContent, n.toLocaleString('en-US'));
+      assert.deepEqual(values(figure), [fixed, grouped].map((v) => v.toLocaleString('en-US') + ' B'));
+    }
+    assert.match(figure.querySelector('.difference').textContent, locale === 'ko' ? /104바이트/ : /104 B/);
+    for (const invalid of [-1, 0, 1.5, 1393, NaN, Infinity]) {
+      update(invalid);
+      assert.deepEqual(values(figure), ['1,128 B', '1,024 B']);
+    }
+  }
+});
+
+test('the desktop reading guide marks one section and batches fast scroll events', async () => {
+  const f = await uiFixture('ko', 'pack-job', '#implementation-evidence');
+  assert.ok(f.document.querySelector('#implementation-evidence').hasAttribute('open'));
+  const links = [...f.document.querySelectorAll('.case-toc a')];
+  const active = () => [...f.document.querySelectorAll('.case-toc a[aria-current="location"]')].map((item) => item.getAttribute('href'));
+  let offset = 0;
+  for (const [i, link] of links.entries()) {
+    const target = f.document.getElementById(link.getAttribute('href').slice(1));
+    target.getBoundingClientRect = () => ({ top: (i + 1) * 400 - offset });
+  }
+  f.frames.shift()();
+  assert.deepEqual(active(), []);
+  offset = 730;
+  f.window.dispatchEvent(new f.window.Event('scroll'));
+  f.window.dispatchEvent(new f.window.Event('scroll'));
+  assert.equal(f.frames.length, 1);
+  f.frames.shift()();
+  assert.deepEqual(active(), ['#engineering']);
+  offset = 1220;
+  f.window.dispatchEvent(new f.window.Event('resize'));
+  f.frames.shift()();
+  assert.deepEqual(active(), ['#implementation']);
 });

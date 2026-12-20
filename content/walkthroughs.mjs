@@ -1,5 +1,230 @@
 export const walkthroughs = [
   {
+    "project": "pack-job",
+    "en": {
+      "invariant": "One accepted packet must reconstruct every tile of the current contract without reading any previous dirt values.",
+      "steps": [
+        {
+          "title": "Identify the floor",
+          "detail": "The seed and contract determine the order of the tiles. Reject a different seed or an older contract before using its floor data."
+        },
+        {
+          "title": "Map density to one digit",
+          "detail": "The host stores values from 0 to 1,000 in increments of 50. Dividing by 50 maps them exactly to digits 0 through 20."
+        },
+        {
+          "title": "Pack a partial group too",
+          "detail": "Five digits take 22 bits. A tail of one, two, three or four digits takes 5, 9, 14 or 18 bits. Pack the groups continuously and round to bytes just once."
+        },
+        {
+          "title": "Recover and validate",
+          "detail": "Read each group using its bit width. Repeated division by 21 yields the original digits as remainders. Reject leftover digits or nonzero padding."
+        }
+      ],
+      "checks": [
+        [
+          "The last update was lost",
+          "The next accepted frame supplies a complete set of tile values."
+        ],
+        [
+          "Two tiles remain after the last full group",
+          "Encode them in 9 bits. There is no need to fill three empty slots."
+        ],
+        [
+          "The payload encodes an impossible group",
+          "Reject values outside the valid base-21 range rather than wrapping them into plausible dirt levels."
+        ]
+      ],
+      "scope": "The 1,392-tile ceiling comes from the layout formula. The generated maps in the test form a sample and may be smaller."
+    },
+    "ko": {
+      "invariant": "직전까지 보던 바닥 상태가 없어도 정상 패킷 하나로 현재 계약의 모든 칸을 복원할 수 있어야 합니다.",
+      "steps": [
+        {
+          "title": "바닥을 읽는 순서 정하기",
+          "detail": "시드와 계약 번호로 각 칸의 순서를 맞춥니다. 다른 시드나 이전 계약의 데이터는 지금 쓰는 바닥에 적용하지 않습니다."
+        },
+        {
+          "title": "오염도를 한 자리 숫자로 바꾸기",
+          "detail": "호스트가 쓰는 값은 0부터 1,000까지 50 간격입니다. 50으로 나누면 정확히 0~20 중 하나가 됩니다."
+        },
+        {
+          "title": "마지막 묶음까지 빈틈없이 담기",
+          "detail": "다섯 자리는 22비트입니다. 끝에 한두 칸만 남으면 5·9비트, 세 칸은 14비트, 네 칸은 18비트만 씁니다. 모든 묶음을 이어 붙인 뒤 마지막에 한 번만 바이트 단위로 올림합니다."
+        },
+        {
+          "title": "다시 나눠 검사하기",
+          "detail": "각 묶음을 정해진 비트 수만큼 읽고 21로 나눈 나머지를 차례로 꺼냅니다. 정해진 칸을 다 복원하고도 값이 남거나 끝의 빈 비트가 0이 아니면 거부합니다."
+        }
+      ],
+      "checks": [
+        [
+          "바로 앞 업데이트를 놓쳤을 때",
+          "다음 정상 패킷에 모든 칸의 오염도가 들어 있어 바닥을 다시 맞출 수 있습니다."
+        ],
+        [
+          "다섯 칸씩 묶고 두 칸이 남을 때",
+          "남은 두 칸은 9비트로 보냅니다. 빈 세 칸을 채우지 않습니다."
+        ],
+        [
+          "존재할 수 없는 조합이 들어올 때",
+          "21진수 다섯 자리 범위를 넘으면 그럴듯한 오염도로 바꾸지 않고 거부합니다."
+        ]
+      ],
+      "scope": "1,392칸은 맵의 크기 공식으로 계산한 상한입니다. 테스트로 생성한 맵의 실제 칸 수는 더 작을 수 있습니다."
+    }
+  },
+  {
+    "project": "forma",
+    "en": {
+      "invariant": "A preview may be discarded and rebuilt. The source file and the output settings chosen for that row must survive.",
+      "steps": [
+        {
+          "title": "Collect the paths",
+          "detail": "Check the new paths against the queue and assign each entry an ID so a result can find the right row."
+        },
+        {
+          "title": "Inspect in short batches",
+          "detail": "Amortize the cost of starting a helper across up to 16 files. Check the number and order of returned entries. A failed batch request falls back to individual inspection."
+        },
+        {
+          "title": "Schedule the visible rows",
+          "detail": "When metadata is ready, find a visible row without a thumbnail. Drop thumbnails more than eight rows beyond the active range as the user scrolls."
+        },
+        {
+          "title": "Keep the expensive path separate",
+          "detail": "A small preview can be evicted. Conversion still reads the full source with the settings attached to that item."
+        }
+      ],
+      "checks": [
+        [
+          "A header worker returns an incomplete batch",
+          "Check the files individually so a broken response cannot shift the remaining rows."
+        ],
+        [
+          "A large, non-interlaced PNG qualifies",
+          "Sample scanlines without holding a full decoded bitmap just for the list."
+        ],
+        [
+          "An image needs orientation handling",
+          "Fall back to the decoder that understands its metadata."
+        ]
+      ],
+      "scope": "The first-screen count of 15 thumbnails was observed at one window size. It is not a fixed queue limit."
+    },
+    "ko": {
+      "invariant": "다시 만들 수 있는 축소판은 버려도 원본과 각 행에 지정한 출력 설정은 유지해야 합니다.",
+      "steps": [
+        {
+          "title": "파일을 행과 연결하기",
+          "detail": "기존 목록과 새 파일의 경로를 대조하고 항목에 ID를 부여합니다. 검사 결과가 도착하면 해당 ID의 행을 찾아 반영합니다."
+        },
+        {
+          "title": "짧은 검사를 묶기",
+          "detail": "최대 16개 파일이 프로세스 시작 비용을 나눠 냅니다. 응답의 개수와 순서를 대조하고 묶음 요청이 실패하면 개별 검사로 돌아갑니다."
+        },
+        {
+          "title": "보이는 행부터 그리기",
+          "detail": "파일 정보를 확인한 뒤 화면 범위에서 축소판이 없는 행을 찾습니다. 스크롤하면 현재 범위에서 여덟 행보다 멀어진 축소판을 비웁니다."
+        },
+        {
+          "title": "원본으로 변환하기",
+          "detail": "목록용 축소판을 메모리에서 지워도 최종 변환은 원본과 그 행의 설정을 읽어 실행합니다."
+        }
+      ],
+      "checks": [
+        [
+          "응답에서 한 행이 누락됨",
+          "다른 행에 잘못된 결과가 들어가지 않도록 개별 검사로 전환합니다."
+        ],
+        [
+          "한 줄씩 읽을 수 있는 대형 PNG",
+          "목록을 위해 이미지 전체를 펼치지 않고 필요한 줄에서 픽셀을 추립니다."
+        ],
+        [
+          "방향 정보 처리가 필요한 이미지",
+          "메타데이터를 해석하는 전체 디코딩 경로를 사용합니다."
+        ]
+      ],
+      "scope": "첫 화면의 축소판 15개는 측정에 사용한 창 크기에서 관찰한 값입니다. 목록의 고정 상한은 아닙니다."
+    }
+  },
+  {
+    "project": "folder-preview",
+    "en": {
+      "invariant": "A preview request belongs to one Explorer selection. A change of focus while reading that selection must not open a stale file.",
+      "steps": [
+        {
+          "title": "Follow the active control",
+          "detail": "The tray registers Space when an eligible file view has focus. A text caret, an edit control or another application releases the shortcut."
+        },
+        {
+          "title": "Check the selection twice",
+          "detail": "Query the matching Explorer view, then check the foreground window again. Discard a late result if the user has moved on."
+        },
+        {
+          "title": "Pass a bounded request",
+          "detail": "Send a size-limited message through a pipe. The viewer checks that the path list is nonempty, within its count limit and made up of absolute paths."
+        },
+        {
+          "title": "Release the viewer",
+          "detail": "The new process initializes the interface and media tools. A close action ends that process while the shortcut listener stays available."
+        }
+      ],
+      "checks": [
+        [
+          "Rename a file",
+          "Leave Space available for typing."
+        ],
+        [
+          "The active window changes during lookup",
+          "Drop the stale selection before starting a viewer."
+        ],
+        [
+          "The panel receives invalid input",
+          "Reject malformed and oversized messages before trying to preview a path."
+        ]
+      ],
+      "scope": "Tests exercise focus rules, parsing and window lifetime separately. Native Explorer integration requires its own run."
+    },
+    "ko": {
+      "invariant": "미리보기는 키를 누른 시점의 탐색기 선택에만 반응해야 합니다. 선택을 읽는 중에 다른 창으로 옮기면 이전 파일이 뒤늦게 열리면 안 됩니다.",
+      "steps": [
+        {
+          "title": "입력 위치 확인",
+          "detail": "트레이가 현재 포커스를 보고 파일 목록에서만 Space를 등록합니다. 편집란이나 다른 프로그램으로 이동하면 등록을 해제합니다."
+        },
+        {
+          "title": "선택한 창 다시 확인",
+          "detail": "해당 탐색기 창의 선택 목록을 얻은 뒤 전면 창을 다시 확인합니다. 그사이 작업 창이 바뀌었다면 늦게 도착한 결과를 버립니다."
+        },
+        {
+          "title": "요청을 제한해 전달",
+          "detail": "파일 경로를 명령줄에 넣지 않고 크기를 제한한 파이프로 보냅니다. 목록이 비었거나 개수 제한을 넘었거나 상대 경로가 들어오면 거부합니다."
+        },
+        {
+          "title": "창과 함께 자원 정리",
+          "detail": "새 프로세스가 화면과 미디어 도구를 준비합니다. 창이 닫히면 해당 프로세스가 끝나고 트레이는 다음 입력을 기다립니다."
+        }
+      ],
+      "checks": [
+        [
+          "파일 이름을 바꾸는 중",
+          "공백 입력을 가로채지 않습니다."
+        ],
+        [
+          "선택을 조회하는 동안 다른 창으로 전환",
+          "이전 선택을 버리고 미리보기를 열지 않습니다."
+        ],
+        [
+          "형식이 잘못됐거나 너무 큰 요청",
+          "파일을 열기 전에 거부합니다."
+        ]
+      ],
+      "scope": "포커스 판정, 요청 해석, 창 종료를 각각 검사했습니다. Windows 탐색기 자체와의 통합은 별도 확인 대상입니다."
+    }
+  },
+  {
     project: 'placia',
     en: {
       invariant: 'At registration commit, an approved first device must belong to a complete identity and usable session. A retry must not create a second independent login result.',

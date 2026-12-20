@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="여행, 개인 컬렉션, 학습, 투자 연구와 게임을 다루는 여섯 프로젝트입니다. 어떤 제품인지 소개하고, 설계·구현·검증 과정으로 이어집니다.">
-  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="개발 중인 협동 게임과 직접 쓰려고 만든 Rust 도구, 그동안 작업한 앱과 백엔드 프로젝트를 모았습니다.">
+  <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>프로젝트 — JIHOON</title>
@@ -15,50 +15,142 @@
   <script src="../../script.js" defer></script>
 </head>
 <body id="top" data-page="projects">
-  <a class="skip-link" href="#main">본문으로 이동</a>
-  <header class="site-header"><div class="container header-inner">
-    <a class="brand" href="../index.html" aria-label="JIHOON — 홈">JIHOON<span class="brand-dot" aria-hidden="true">.</span></a>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header container">
+    <a class="brand" href="../index.html" aria-label="Jihoon Lee — 홈"><svg aria-hidden="true" class="icon cursor" viewBox="0 0 28 26"><path fill="currentColor" d="M3 0h4v3h3v3h3v3h3v3h3v3h3v3h-7v2h2v4h-4v-3h-2v-3H9v1H7v2H5v2H3Z"/><path fill="#ffb474" d="M22 0h3v3h3v2h-3v3h-3V5h-3V3h3Z"/></svg>Jihoon Lee</a>
     <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
       <a href="index.html" class="is-active" aria-current="page">프로젝트</a>
-      <a href="../index.html#approach">기술 경험</a>
-      <a href="../contact/index.html">연락처 <span aria-hidden="true">↗</span></a>
+      <a href="../contact/index.html">소개</a>
     </nav>
-    <div class="header-actions"><div class="language-switch" aria-label="언어">
-      <a href="../../projects/index.html" lang="en" hreflang="en">EN</a>
-      <a href="index.html" lang="ko" hreflang="ko" aria-current="true">한국어</a>
-    </div><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="메뉴" data-open-label="메뉴" data-close-label="메뉴 닫기"><span></span><span></span></button></div>
-  </div></header>
-  <main id="main" tabindex="-1"><section class="page-heading container"><p class="eyebrow">SELECTED WORK / 06 PROJECTS</p><h1>앱, 도구, 그리고 실험</h1><p>여행, 개인 컬렉션, 학습, 투자 연구와 게임을 다루는 여섯 프로젝트입니다. 어떤 제품인지 소개하고, 설계·구현·검증 과정으로 이어집니다.</p></section><section class="container all-projects" aria-label="프로젝트"><div class="project-grid"><article class="project-card"><a class="project-link" href="placia/index.html">
-    <span class="project-number" aria-hidden="true">01</span>
-    <div class="project-identity"><p class="project-category">TRAVEL &amp; PRIVACY</p><h3>Placia</h3><span class="status-label">개발 중</span><div class="tag-line">PostgreSQL · TypeScript · Transactions</div></div>
-    <div class="project-copy"><h4>여행 계획과 사진 속 기억을 한곳에 정리하는 앱</h4><p>여행 사진을 장소별로 정리하고 지난 여행을 돌아보며, 일정·체크리스트·예산을 기기 안에서 관리하는 여행 앱입니다.</p><ul class="project-features"><li>사진과 장소 정리</li><li>여행 계획 관리</li><li>나만의 기록 보관</li></ul></div>
-    <span class="project-action"><span>프로젝트 자세히 보기</span><span aria-hidden="true">↗</span></span>
-  </a></article><article class="project-card"><a class="project-link" href="whiskory/index.html">
-    <span class="project-number" aria-hidden="true">02</span>
-    <div class="project-identity"><p class="project-category">WEB &amp; MOBILE</p><h3>Whiskory</h3><span class="status-label">개발 중</span><div class="tag-line">Next.js · Firebase · React Native</div></div>
-    <div class="project-copy"><h4>내 위스키 컬렉션과 취향을 기록하는 서비스</h4><p>보유한 위스키와 시음 기록을 관리하고, 추천을 탐색하며 원하는 기록을 선택해 공유하는 웹·모바일 서비스입니다.</p><ul class="project-features"><li>컬렉션 관리</li><li>시음과 취향 기록</li><li>선택적 공유</li></ul></div>
-    <span class="project-action"><span>프로젝트 자세히 보기</span><span aria-hidden="true">↗</span></span>
-  </a></article><article class="project-card"><a class="project-link" href="resol-routine/index.html">
-    <span class="project-number" aria-hidden="true">03</span>
-    <div class="project-identity"><p class="project-category">LEARNING &amp; SYNC</p><h3>Resol Routine</h3><span class="status-label">개발 중</span><div class="tag-line">Flutter · Python · PostgreSQL</div></div>
-    <div class="project-copy"><h4>매일의 영어 학습과 복습을 연결하는 앱</h4><p>중·고등학생의 듣기·읽기 학습과 단어 복습을 돕고, 퀴즈 기록을 학부모 리포트로 연결하는 영어 학습 앱입니다.</p><ul class="project-features"><li>매일 듣기·읽기</li><li>단어와 답안 복습</li><li>학습 현황 확인</li></ul></div>
-    <span class="project-action"><span>프로젝트 자세히 보기</span><span aria-hidden="true">↗</span></span>
-  </a></article><article class="project-card"><a class="project-link" href="quant-research/index.html">
-    <span class="project-number" aria-hidden="true">04</span>
-    <div class="project-identity"><p class="project-category">DATA &amp; VERIFICATION</p><h3>Quant Research</h3><span class="status-label">연구 프로토타입</span><div class="tag-line">Python · XBRL · Mutation testing</div></div>
-    <div class="project-copy"><h4>공시 데이터를 검증하고 정리하는 투자 연구 도구</h4><p>SEC 공시 파일을 검증·보관하고 XBRL 재무 관측값과 단위, 보고기간을 추출하는 오프라인 연구 프로젝트입니다.</p><ul class="project-features"><li>공시 자료 준비</li><li>재무 정보 추출</li><li>연구 입력 보관</li></ul></div>
-    <span class="project-action"><span>프로젝트 자세히 보기</span><span aria-hidden="true">↗</span></span>
-  </a></article><article class="project-card"><a class="project-link" href="pack-job/index.html">
-    <span class="project-number" aria-hidden="true">05</span>
-    <div class="project-identity"><p class="project-category">COOPERATIVE GAME</p><h3>PACK JOB</h3><span class="status-label">개발 중</span><div class="tag-line">Unity · C# · Multiplayer</div></div>
-    <div class="project-copy"><h4>물건을 압축하고 운반하며 함께 탈출하는 협동 게임</h4><p>1~4명이 물건을 압축해 옮기고 경찰의 추격을 피해 탈출하는 Unity 기반 게임 프로젝트입니다.</p><ul class="project-features"><li>물건 압축</li><li>협력해서 운반</li><li>함께 탈출</li></ul></div>
-    <span class="project-action"><span>프로젝트 자세히 보기</span><span aria-hidden="true">↗</span></span>
-  </a></article><article class="project-card"><a class="project-link" href="resol-math/index.html">
-    <span class="project-number" aria-hidden="true">06</span>
-    <div class="project-identity"><p class="project-category">ARCHIVED EXPLORATION</p><h3>Resol App — Math</h3><span class="status-label">개발 종료</span><div class="tag-line">Python · PostgreSQL · Learning tools</div></div>
-    <div class="project-copy"><h4>사진 입력으로 시작하는 수학 학습 프로토타입</h4><p>문제 촬영, 추가 정보 입력과 결과 확인 흐름을 탐색한 Flutter 앱입니다. 개발 종료 후 주요 기능을 재사용 자료로 정리했습니다.</p><ul class="project-features"><li>문제 촬영</li><li>추가 정보 입력</li><li>결과 화면 확인</li></ul></div>
-    <span class="project-action"><span>프로젝트 자세히 보기</span><span aria-hidden="true">↗</span></span>
-  </a></article></div></section><section class="contact-banner container"><div><p class="eyebrow">CONTACT</p><h2>채용 및 협업 문의</h2><p>백엔드 개발 직무와 기술 면접, 프로젝트 협업에 관한 연락을 기다립니다.</p></div><a class="button button-light" href="../contact/index.html">연락하기 <span aria-hidden="true">↗</span></a></section></main>
-  <footer class="site-footer container"><a class="brand footer-brand" href="../index.html">JIHOON<span class="brand-dot" aria-hidden="true">.</span></a><p>© <span data-current-year>2026</span> Jihoon. 백엔드 개발 · 애플리케이션 보안</p><a class="back-top" href="#top">맨 위로 <span aria-hidden="true">↑</span></a></footer>
+    <div class="language-switch" aria-label="언어">
+      <a href="../../projects/index.html" lang="en" hreflang="en" aria-label="English">EN</a><a href="index.html" lang="ko" hreflang="ko" aria-label="한국어" aria-current="true" hidden>KO</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="메뉴 열기" data-open-label="메뉴 열기" data-close-label="메뉴 닫기"><span></span><span></span></button>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-heading container">
+      <h1>프로젝트<span>.</span></h1><p>개발 중인 협동 게임과 직접 쓰려고 만든 Rust 도구, 그동안 작업한 앱과 백엔드 프로젝트를 모았습니다.</p>
+    </section>
+    <section class="all-projects container" aria-label="전체 프로젝트">
+      <h2 class="sr-only">전체 프로젝트</h2>
+      <article class="project-card">
+          <a class="project-link" href="pack-job/index.html">
+            <div class="identity">
+              <p class="meta">01 / CO-OP GAME</p>
+              <h3>PACK JOB</h3>
+              <p class="status">개발 중</p>
+            </div>
+            <div class="project-copy">
+              <h4>현장을 청소하고 동료와 함께 탈출하기</h4>
+              <p>1~4명이 위험한 현장을 청소하는 1인칭 협동 게임입니다. 어깨 위 미믹에 귀중품을 담고, 배가 떠나기 전까지 얼마나 더 챙길지 결정합니다.</p>
+              <ul class="project-features"><li>항구에서 출발</li><li>현장에서 역할 나누기</li><li>남은 20초 판단하기</li></ul>
+            </div>
+            <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+          </a>
+        </article><article class="project-card">
+          <a class="project-link" href="forma/index.html">
+            <div class="identity">
+              <p class="meta">02 / DESKTOP APP</p>
+              <h3>Forma</h3>
+              <p class="status">개인용 빌드</p>
+            </div>
+            <div class="project-copy">
+              <h4>사진과 영상, 소리와 문서를 한 목록에서 변환</h4>
+              <p>macOS와 Windows에서 쓰는 로컬 일괄 변환 앱입니다. 파일 종류가 섞여 있어도 공통 설정을 적용하고 필요한 행만 따로 바꿀 수 있습니다.</p>
+              <ul class="project-features"><li>한꺼번에 추가</li><li>파일마다 설정</li><li>원본과 따로 저장</li></ul>
+            </div>
+            <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+          </a>
+        </article><article class="project-card">
+          <a class="project-link" href="folder-preview/index.html">
+            <div class="identity">
+              <p class="meta">03 / WINDOWS UTILITY</p>
+              <h3>folder preview</h3>
+              <p class="status">개인용 빌드</p>
+            </div>
+            <div class="project-copy">
+              <h4>탐색기에서 스페이스바로 파일과 폴더 미리보기</h4>
+              <p>Windows 탐색기에서 선택한 항목을 임시 창으로 열어 보는 도구입니다. 파일을 넘겨 보거나 하위 폴더를 확인한 뒤 원래 작업으로 돌아갑니다.</p>
+              <ul class="project-features"><li>항목 선택</li><li>창 안에서 탐색</li><li>탐색기로 복귀</li></ul>
+            </div>
+            <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+          </a>
+        </article><article class="project-card">
+          <a class="project-link" href="placia/index.html">
+            <div class="identity">
+              <p class="meta">04 / TRAVEL &amp; PRIVACY</p>
+              <h3>Placia</h3>
+              <p class="status">개발 중</p>
+            </div>
+            <div class="project-copy">
+              <h4>여행 계획과 사진 속 기억을 한곳에 정리하는 앱</h4>
+              <p>여행 사진을 장소별로 정리하고 지난 여행을 돌아보며, 일정·체크리스트·예산을 기기 안에서 관리하는 여행 앱입니다.</p>
+              <ul class="project-features"><li>사진과 장소 정리</li><li>여행 계획 관리</li><li>나만의 기록 보관</li></ul>
+            </div>
+            <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+          </a>
+        </article><article class="project-card">
+          <a class="project-link" href="whiskory/index.html">
+            <div class="identity">
+              <p class="meta">05 / WEB &amp; MOBILE</p>
+              <h3>Whiskory</h3>
+              <p class="status">개발 중</p>
+            </div>
+            <div class="project-copy">
+              <h4>내 위스키 컬렉션과 취향을 기록하는 서비스</h4>
+              <p>보유한 위스키와 시음 기록을 관리하고, 추천을 탐색하며 원하는 기록을 선택해 공유하는 웹·모바일 서비스입니다.</p>
+              <ul class="project-features"><li>컬렉션 관리</li><li>시음과 취향 기록</li><li>선택적 공유</li></ul>
+            </div>
+            <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+          </a>
+        </article><article class="project-card">
+          <a class="project-link" href="resol-routine/index.html">
+            <div class="identity">
+              <p class="meta">06 / LEARNING &amp; SYNC</p>
+              <h3>Resol Routine</h3>
+              <p class="status">개발 중</p>
+            </div>
+            <div class="project-copy">
+              <h4>매일의 영어 학습과 복습을 연결하는 앱</h4>
+              <p>중·고등학생의 듣기·읽기 학습과 단어 복습을 돕고, 퀴즈 기록을 학부모 리포트로 연결하는 영어 학습 앱입니다.</p>
+              <ul class="project-features"><li>매일 듣기·읽기</li><li>단어와 답안 복습</li><li>학습 현황 확인</li></ul>
+            </div>
+            <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+          </a>
+        </article><article class="project-card">
+          <a class="project-link" href="quant-research/index.html">
+            <div class="identity">
+              <p class="meta">07 / DATA &amp; VERIFICATION</p>
+              <h3>Quant Research</h3>
+              <p class="status">연구 프로토타입</p>
+            </div>
+            <div class="project-copy">
+              <h4>공시 데이터를 검증하고 정리하는 투자 연구 도구</h4>
+              <p>SEC 공시 파일을 검증·보관하고 XBRL 재무 관측값과 단위, 보고기간을 추출하는 오프라인 연구 프로젝트입니다.</p>
+              <ul class="project-features"><li>공시 자료 준비</li><li>재무 정보 추출</li><li>연구 입력 보관</li></ul>
+            </div>
+            <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+          </a>
+        </article><article class="project-card">
+          <a class="project-link" href="resol-math/index.html">
+            <div class="identity">
+              <p class="meta">08 / ARCHIVED EXPLORATION</p>
+              <h3>Resol App — Math</h3>
+              <p class="status">개발 종료</p>
+            </div>
+            <div class="project-copy">
+              <h4>사진 입력으로 시작하는 수학 학습 프로토타입</h4>
+              <p>문제 촬영, 추가 정보 입력과 결과 확인 흐름을 탐색한 Flutter 앱입니다. 개발 종료 후 주요 기능을 재사용 자료로 정리했습니다.</p>
+              <ul class="project-features"><li>문제 촬영</li><li>추가 정보 입력</li><li>결과 화면 확인</li></ul>
+            </div>
+            <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+          </a>
+        </article>
+    </section></main>
+  <footer class="site-footer container">
+    <span>© <span data-current-year>2026</span> Jihoon Lee</span>
+    <a href="mailto:dev.wlgns@gmail.com">dev.wlgns@gmail.com</a>
+    <a href="#top">위로 <span aria-hidden="true">↑</span></a>
+  </footer>
 </body>
 </html>

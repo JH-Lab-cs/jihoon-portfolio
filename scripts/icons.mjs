@@ -1,0 +1,7 @@
+export const icon = {
+  arr: '<svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>',
+  cursor: '<svg aria-hidden="true" class="icon cursor" viewBox="0 0 28 26"><path fill="currentColor" d="M3 0h4v3h3v3h3v3h3v3h3v3h3v3h-7v2h2v4h-4v-3h-2v-3H9v1H7v2H5v2H3Z"/><path fill="#ffb474" d="M22 0h3v3h3v2h-3v3h-3V5h-3V3h3Z"/></svg>',
+  letter: '<svg aria-hidden="true" class="icon letter" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.75" fill="none"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg>',
+  git: '<svg aria-hidden="true" class="icon git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7C5.7.7.6 5.8.6 12.2c0 5 3.3 9.3 7.8 10.8.58.1.8-.24.8-.55v-2c-3.18.7-3.85-1.38-3.85-1.38-.52-1.34-1.28-1.69-1.28-1.69-1.06-.72.08-.71.08-.71 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.34.96.1-.75.4-1.25.72-1.54-2.54-.29-5.2-1.28-5.2-5.68 0-1.26.45-2.28 1.18-3.09-.12-.28-.52-1.46.1-3.04 0 0 .96-.31 3.14 1.18a10.6 10.6 0 0 1 5.73 0c2.18-1.49 3.14-1.18 3.14-1.18.62 1.58.23 2.76.11 3.04.73.81 1.17 1.83 1.17 3.09 0 4.4-2.68 5.39-5.22 5.67.41.35.78 1.05.78 2.11v3.16c0 .31.21.66.8.55a11.45 11.45 0 0 0 7.82-10.85C23.4 5.8 18.3.7 12 .7Z"/></svg>',
+  ascii: '<svg aria-hidden="true" class="icon terminal" viewBox="0 0 20 16"><path d="M2 3l5 5-5 5m8-1h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+};

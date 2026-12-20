@@ -9,6 +9,70 @@ export const capabilities = [
 
 export const investigations = [
   {
+    "project": "pack-job",
+    "id": "mimic-cargo",
+    "en": {
+      "title": "What if the mimic has nowhere to spit out an item?",
+      "scenario": "A guest swallows a valuable. A teammate steps in front of them just as they press release. Removing the item first would leave the host trying to undo a failed placement.",
+      "solution": "I check the proposed spot before changing ownership. If it is occupied, the same item stays in the mimic. If the spot is clear, the original item returns to the floor and another player can sell it.",
+      "check": "A host and a guest interrupt the swallow, retry it, attempt a blocked release and then use an open spot. The sale credits the seller once. The first collector receives no duplicate payout."
+    },
+    "ko": {
+      "title": "미믹이 뱉을 자리를 동료가 막았다면?",
+      "scenario": "게스트가 귀중품을 삼킨 뒤 내려놓으려는 순간 동료가 앞을 가로막습니다. 먼저 보관함에서 꺼내면 배치 실패 시 원래 상태까지 되돌려야 합니다.",
+      "solution": "호스트가 물건을 놓을 공간부터 확인합니다. 자리가 막히면 원래 물건을 미믹 안에 그대로 둡니다. 빈 곳에 내려놓은 뒤에는 다른 플레이어가 집어 팔 수 있습니다.",
+      "check": "호스트와 게스트가 삼키는 도중 조준을 끊고 다시 시도한 뒤, 막힌 곳과 빈 곳에 차례로 내려놓습니다. 판매한 사람만 한 번 정산받고 최초 수집자에게 중복 지급되지 않는지 확인했습니다."
+    }
+  },
+  {
+    "project": "pack-job",
+    "id": "voice-doors",
+    "en": {
+      "title": "Same distance, different sides of a door",
+      "scenario": "A player in the next room can be closer than someone down an open hallway. A distance check alone would make the player behind the wall sound clearer.",
+      "solution": "The host uses the active rooms and doorways to distinguish a clear path, an open detour and intervening walls. Room-local doorway coordinates follow a room when it rotates or moves.",
+      "check": "In local multiplayer a synthetic voice at close range went from 50% to 100% and back to 50% as a door opened and closed. Checks covered 200 entrances across 84 room variants. These were test assemblies, with live microphone testing still pending."
+    },
+    "ko": {
+      "title": "거리는 같은데 문을 열면 왜 더 잘 들릴까?",
+      "scenario": "옆방의 동료가 열린 복도 끝의 동료보다 가까울 때가 있습니다. 거리만으로 계산하면 벽 뒤의 목소리가 오히려 더 또렷해집니다.",
+      "solution": "호스트가 현재 맵의 방과 출입구를 바탕으로 직선 경로, 열린 문을 통한 우회, 벽을 가로지르는 경로를 구분합니다. 출입구는 방 안의 좌표로 기록해 방이 회전하거나 이동해도 따라가게 했습니다.",
+      "check": "로컬 멀티플레이에서 문을 닫고 열고 다시 닫자 합성 음성의 근거리 음량이 50% → 100% → 50%로 바뀌었습니다. 검수용 방 84종의 출입구 200곳을 대조했습니다. 실제 마이크 청취는 별도 검증 대상입니다."
+    }
+  },
+  {
+    "project": "pack-job",
+    "id": "crew-bucket",
+    "en": {
+      "title": "When the bucket carrier leaves the floor",
+      "scenario": "If a player dies or rides in a mimic while holding the shared bucket, the crew can receive a state in which an unavailable player still owns it.",
+      "solution": "I release the carrier before looking for a safe return spot. If every spot is occupied, the crew can still receive updates. The bucket recovers when a spot opens.",
+      "check": "A PlayMode case occupies every return spot when the carrier dies. A separate comparison replayed 1,728 contracts from matching dirt states and compared cleaning, sale, purchase and payout results during the refactor."
+    },
+    "ko": {
+      "title": "물통을 들고 있던 동료가 쓰러지면",
+      "scenario": "공용 물통을 든 동료가 죽거나 미믹에 타면 더 이상 움직일 수 없는 사람이 물통을 계속 들고 있는 상태가 남을 수 있습니다.",
+      "solution": "먼저 운반 상태를 풀고 안전하게 돌려놓을 곳을 찾습니다. 반환 지점이 모두 막혀도 동료에게 현재 상태를 보낼 수 있고 자리가 생기면 물통을 복구합니다.",
+      "check": "모든 반환 지점을 막고 운반자가 사망하는 조건을 PlayMode에서 확인했습니다. 별도로 리팩터링 전후에 같은 초기 오염으로 계약 1,728건을 진행해 청소·판매·구매·정산 결과를 대조했습니다."
+    }
+  },
+  {
+    "project": "folder-preview",
+    "id": "large-directories",
+    "en": {
+      "title": "Keeping the last row visible",
+      "scenario": "A folder with thousands of items can lose the selected row when a window shrinks.",
+      "solution": "I cap the listing at 10,000 entries. The view calculates a visible range from the window height and adjusts the scroll offset to keep the selection in view.",
+      "check": "A synthetic folder had 10,005 entries. I checked the 10,000-entry limit, selected the last row and resized the viewer to 530 × 360. The selection remained visible."
+    },
+    "ko": {
+      "title": "창을 줄여도 마지막 선택을 놓치지 않도록",
+      "scenario": "수천 개의 항목이 있는 폴더에서 맨 아래까지 이동한 뒤 창을 줄이면 선택한 행이 화면 밖으로 밀릴 수 있습니다.",
+      "solution": "목록에 표시하는 항목은 10,000개로 제한했습니다. 창 높이에 따라 보이는 범위를 다시 계산하고 선택한 행이 그 안에 들도록 스크롤 위치를 맞춥니다.",
+      "check": "항목 10,005개가 든 합성 폴더에서 10,000개 제한을 확인했습니다. 마지막 행을 선택하고 창을 530 × 360으로 줄여도 선택 위치가 유지됐습니다."
+    }
+  },
+  {
     project: 'placia', id: 'session-rotation',
     en: {
       title: 'Refresh-token rotation and replay containment',
@@ -144,12 +208,3 @@ export const investigations = [
     },
   },
 ];
-
-export const projectFocus = {
-  placia: { en: ['Atomic state transitions', 'Session rotation & replay defense', 'Encrypted recovery boundaries'], ko: ['원자적인 상태 변경', '세션 교체와 재사용 방어', '암호화 복구의 검증 경계'] },
-  whiskory: { en: ['API environment isolation', 'Transactional usage quotas', 'Privacy-aware moderation'], ko: ['API 환경 분리', '트랜잭션 기반 사용량 제한', '공개 권한을 반영한 심사'] },
-  'resol-routine': { en: ['Account/device idempotency', 'Relationship-based authorization', 'Deletion & access revocation'], ko: ['계정·기기별 멱등성', '관계 기반 인가', '계정 삭제와 접근 폐기'] },
-  'quant-research': { en: ['Real API & CLI verification', 'Strict financial-data validation', 'Mutation testing'], ko: ['실제 API·CLI 검증', '금융 데이터 유효성 검사', '변이 테스트'] },
-  'pack-job': { en: ['First-person interaction design', 'Item handling & utility', 'Implementation impact analysis'], ko: ['1인칭 상호작용 설계', '아이템 조작감과 역할', '구현 영향 분석'] },
-  'resol-math': { en: ['Math learning prototype', 'Archived backend source', 'Preserved development records'], ko: ['수학 학습 프로토타입', '백엔드 소스 보관', '개발 기록 보존'] },
-};

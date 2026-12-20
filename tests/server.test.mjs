@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { projects } from '../content/projects.mjs';
 
 test('HTTP delivery serves both languages and enforces static-file boundaries', { timeout: 15000 }, async (t) => {
   const server = spawn(process.execPath, ['scripts/serve.mjs'], {
@@ -21,17 +22,21 @@ test('HTTP delivery serves both languages and enforces static-file boundaries', 
     server.once('exit', (code) => reject(new Error(`Preview server exited before ready: ${code}`)));
   });
   const get = (path, options) => fetch(`http://127.0.0.1:4174${path}`, options);
-  for (const [path, locale] of [['/', 'en'], ['/ko/', 'ko'], ['/projects/placia/', 'en'], ['/ko/projects/whiskory/', 'ko']]) {
-    const response = await get(path);
-    assert.equal(response.status, 200, path);
-    assert.match(response.headers.get('content-type'), /^text\/html/);
-    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
-    assert.ok((await response.text()).includes(`<html lang="${locale}">`));
+  for (const locale of ['en', 'ko']) {
+    const prefix = locale === 'ko' ? '/ko/' : '/';
+    for (const route of ['', 'contact/', 'projects/', ...projects.map(({ slug }) => `projects/${slug}/`)]) {
+      const path = prefix + route;
+      const response = await get(path);
+      assert.equal(response.status, 200, path);
+      assert.match(response.headers.get('content-type'), /^text\/html/);
+      assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+      assert.ok((await response.text()).includes(`<html lang="${locale}">`));
+    }
   }
   const redirect = await get('/ko/projects?source=test', { redirect: 'manual' });
   assert.equal(redirect.status, 308);
   assert.equal(redirect.headers.get('location'), '/ko/projects/?source=test');
-  for (const path of ['/studio/', '/ko/studio/', '/studio.css', '/.git/config', '/.openai/hosting.json', '/%2e%2e%2fpackage.json', '/content/projects.mjs', '/missing/deep/path']) {
+  for (const path of ['/studio/', '/ko/studio/', '/studio.css', '/assets/profile-train.jpeg', '/.git/config', '/.openai/hosting.json', '/%2e%2e%2fpackage.json', '/content/projects.mjs', '/missing/deep/path']) {
     const response = await get(path);
     assert.equal(response.status, 404, path);
     assert.ok(!(await response.text()).includes('appgprj_'));
@@ -50,7 +55,12 @@ test('HTTP delivery serves both languages and enforces static-file boundaries', 
   assert.equal(await head.text(), '');
   const script = await get('/script.js');
   assert.match(script.headers.get('content-type'), /^text\/javascript/);
-  for (const [path, type] of [['/assets/screens/placia-atlas.webp', 'image/webp'], ['/assets/screens/whiskory-collection.png', 'image/png']]) {
+  for (const [path, type] of [
+    ['/assets/screens/placia-atlas.webp', 'image/webp'], ['/assets/screens/placia-capsules.webp', 'image/webp'],
+    ['/assets/screens/whiskory-collection.png', 'image/png'], ['/assets/screens/forma-queue.png', 'image/png'],
+    ['/assets/screens/folder-preview.png', 'image/png'], ['/assets/pack-job.webp', 'image/webp'],
+    ['/assets/pixel-desk.webp', 'image/webp'], ['/assets/forma.png', 'image/png'], ['/assets/folder-preview.png', 'image/png'],
+  ]) {
     const image = await get(path);
     assert.equal(image.status, 200);
     assert.equal(image.headers.get('content-type'), type);

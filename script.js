@@ -5,7 +5,7 @@
   const header = document.querySelector('.site-header');
 
   if (toggle instanceof HTMLButtonElement && nav instanceof HTMLElement && header instanceof HTMLElement) {
-    const breakpoint = window.matchMedia('(max-width: 760px)');
+    const breakpoint = window.matchMedia('(max-width: 359px)');
     /** @param {boolean} open */
     const setOpen = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
@@ -33,4 +33,170 @@
   document.querySelectorAll('[data-current-year]').forEach((element) => {
     element.textContent = String(new Date().getFullYear());
   });
+
+  const art = document.querySelector('.pixel-art');
+  const mode = art?.querySelector('.art-mode');
+  const field = art?.querySelector('.ascii');
+  if (art && mode instanceof HTMLButtonElement && field instanceof HTMLElement) {
+    mode.hidden = false;
+    mode.addEventListener('click', () => {
+      const active = art.classList.toggle('ascii-mode');
+      mode.setAttribute('aria-pressed', String(active));
+      if (!active || field.textContent) return;
+      const glyphs = ':;*@%#x+==++~@%:01<>:|$*#@%O';
+      let seed = 187;
+      field.textContent = Array.from({ length: 120 }, () =>
+        Array.from({ length: 240 }, () => {
+          seed = seed * 16807 % 2147483647;
+          return glyphs[seed % glyphs.length];
+        }).join('')
+      ).join('\n');
+    });
+  }
+
+  // Without JavaScript the project titles remain ordinary links to complete pages.
+  const list = document.querySelector('.note-links');
+  const tabs = Array.from(document.querySelectorAll('.note-links a[data-note]'));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('data-note') || ''));
+  const translations = document.querySelectorAll('.language-switch a');
+  /** @param {string} hash */
+  function linkTranslations(hash) {
+    for (const link of translations) {
+      const base = link.getAttribute('href')?.split('#')[0];
+      if (base) link.setAttribute('href', base + hash);
+    }
+  }
+
+  function syncPage() {
+    const hash = window.location.hash;
+    const anchor = document.getElementById(hash.slice(1));
+    if (anchor?.tagName === 'DETAILS') anchor.setAttribute('open', '');
+    linkTranslations(anchor && /^[a-z][a-z0-9-]+$/.test(anchor.id) ? hash : '');
+    if (!list || !panels.length || panels.some((panel) => !panel)) return;
+    const active = panels.findIndex((panel) => panel === anchor);
+    if (active >= 0) selectTab(active);
+  }
+
+  /** @param {number} selected */
+  function selectTab(selected) {
+    tabs.forEach((tab, index) => {
+      tab.setAttribute('aria-selected', String(index === selected));
+      tab.setAttribute('tabindex', index === selected ? '0' : '-1');
+      const panel = panels[index];
+      if (panel) panel.hidden = index !== selected;
+    });
+  }
+
+  /** @param {number} index */
+  function openTab(index) {
+    const panel = panels[index];
+    if (!panel) return;
+    selectTab(index);
+    const hash = '#' + panel.id;
+    // Fragment-only history changes can be unavailable in local file previews.
+    try {
+      window.history.replaceState(window.history.state, '', hash);
+    } catch {
+      // The selected tab still works without history access.
+    }
+    linkTranslations(hash);
+  }
+
+  if (list && tabs.length && panels.every(Boolean)) {
+    list.setAttribute('role', 'tablist');
+    const compact = window.matchMedia('(max-width: 670px)');
+    const orientList = () => list.setAttribute('aria-orientation', compact.matches ? 'horizontal' : 'vertical');
+    orientList();
+    compact.addEventListener('change', orientList);
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      if (!panel || !(tab instanceof HTMLElement)) return;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openTab(index);
+      });
+      tab.addEventListener('keydown', (event) => {
+        const last = tabs.length - 1;
+        let next;
+        switch (event.key) {
+          case 'ArrowUp': case 'ArrowLeft': next = index === 0 ? last : index - 1; break;
+          case 'ArrowDown': case 'ArrowRight': next = (index + 1) % tabs.length; break;
+          case 'Home': next = 0; break;
+          case 'End': next = last; break;
+          case ' ': next = index; break;
+          default: return;
+        }
+        event.preventDefault();
+        openTab(next);
+        const target = tabs[next];
+        if (target instanceof HTMLElement) target.focus();
+      });
+    });
+    selectTab(0);
+  }
+  syncPage();
+  window.addEventListener('hashchange', syncPage);
+
+  const toc = Array.from(document.querySelectorAll('.case-toc a'));
+  if (toc.length) {
+    const sections = toc.map((link) => document.getElementById(link.getAttribute('href')?.slice(1) || ''));
+    let current = -1;
+    let queued = false;
+    const indicateSection = () => {
+      queued = false;
+      let index = -1;
+      // At the end, the last section can be too short to reach the reading line.
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const line = atEnd ? window.innerHeight : window.innerHeight * 0.24;
+      sections.forEach((section, i) => {
+        if (section && section.getBoundingClientRect().top <= line) index = i;
+      });
+      if (index === current) return;
+      toc[current]?.removeAttribute('aria-current');
+      toc[index]?.setAttribute('aria-current', 'location');
+      current = index;
+    };
+    const schedule = () => {
+      if (!queued) window.requestAnimationFrame(indicateSection);
+      queued = true;
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+  }
+
+  const budget = document.getElementById('packet-budget');
+  const tiles = budget?.querySelector('input');
+  const control = budget?.querySelector('.budget-controls');
+  if (budget && control instanceof HTMLElement && tiles instanceof HTMLInputElement) {
+    const meters = budget.querySelectorAll('meter');
+    const sizes = budget.querySelectorAll('.budget-row strong');
+    const total = budget.querySelector('output');
+    const delta = budget.querySelector('.difference');
+    if (!total || !delta || sizes.length !== 2 || meters.length !== 2) return;
+    const render = () => {
+      const count = tiles.valueAsNumber;
+      if (!Number.isInteger(count) || count < 1 || count > 1392) return;
+      // Five base-21 digits need 22 bits. Only round the entire stream to bytes.
+      const tail = [0, 5, 9, 14, 18][count % 5];
+      const fixed = 258 + Math.ceil(5 * count / 8);
+      const grouped = 258 + Math.ceil((22 * Math.floor(count / 5) + tail) / 8);
+      total.textContent = count.toLocaleString('en-US');
+      [fixed, grouped].forEach((bytes, i) => {
+        meters[i].value = bytes;
+        sizes[i].textContent = `${bytes.toLocaleString('en-US')} B`;
+      });
+      delta.textContent = document.documentElement.lang === 'ko'
+        ? `${fixed - grouped}바이트 절약 · 한도까지 ${1024 - grouped}바이트`
+        : `${fixed - grouped} B saved · ${1024 - grouped} B left`;
+    };
+    render();
+    control.hidden = false;
+    tiles.addEventListener('input', render);
+  }
 })();

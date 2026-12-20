@@ -1,5 +1,146 @@
 export const implementationEvidence = [
   {
+    "project": "pack-job",
+    "en": {
+      "context": "I checked the serializer against the layout limits and the four-player PlayMode test.",
+      "references": [
+        {
+          "path": "CleanupSitePlan.cs",
+          "detail": "Defines the 50-unit density step and the maximum of 1,392 cells."
+        },
+        {
+          "path": "CleanupCrewWire.cs",
+          "detail": "WriteDirt and ReadDirt specify the bit order, final group and validity checks."
+        },
+        {
+          "path": "SteamOnlineRecipientDatagrams.cs",
+          "detail": "Limits the packet, including its outer header, to 1,024 bytes."
+        },
+        {
+          "path": "CleanupCrewProductPlayModeTests.cs",
+          "detail": "Covers the four-player round trip, invalid state and releasing stored cargo into occupied space."
+        }
+      ],
+      "boundary": "Local Unity verification · December 20, 2026."
+    },
+    "ko": {
+      "context": "맵 크기 상한과 전송 코드를 4인 PlayMode 테스트에 대조했습니다.",
+      "references": [
+        {
+          "path": "CleanupSitePlan.cs",
+          "detail": "오염도의 50단위 간격과 최대 1,392칸을 계산하는 규칙입니다."
+        },
+        {
+          "path": "CleanupCrewWire.cs",
+          "detail": "WriteDirt와 ReadDirt에서 비트 순서, 마지막 묶음의 크기와 유효성 검사를 확인할 수 있습니다."
+        },
+        {
+          "path": "SteamOnlineRecipientDatagrams.cs",
+          "detail": "외부 헤더를 포함한 패킷 한도를 1,024바이트로 설정합니다."
+        },
+        {
+          "path": "CleanupCrewProductPlayModeTests.cs",
+          "detail": "4인 상태를 썼다가 다시 읽는 검사, 유효하지 않은 상태, 물건을 내려놓을 자리가 막힌 경우를 다룹니다."
+        }
+      ],
+      "boundary": "2026년 12월 20일 기준 Unity 로컬 검사입니다."
+    }
+  },
+  {
+    "project": "forma",
+    "en": {
+      "context": "I compared the queue implementation with the benchmark script and the two recorded runs.",
+      "references": [
+        {
+          "path": "src/worker.rs",
+          "detail": "Groups short reads and retries a failed group one input at a time."
+        },
+        {
+          "path": "src/bin/forma/work.rs",
+          "detail": "Schedules inspection before thumbnails and evicts previews outside a padded visible range."
+        },
+        {
+          "path": "src/pictures/thumbnail.rs",
+          "detail": "Checks whether a PNG can use the scanline path."
+        },
+        {
+          "path": "packaging/bench.py",
+          "detail": "Samples the process tree about every 50 ms. Shared pages may be counted twice and short peaks can be missed."
+        }
+      ],
+      "boundary": "Apple Silicon · Forma 1.0 · December 20, 2026."
+    },
+    "ko": {
+      "context": "목록 처리 코드와 측정 스크립트, 변경 전후 두 실행 기록을 함께 확인했습니다.",
+      "references": [
+        {
+          "path": "src/worker.rs",
+          "detail": "짧은 검사를 묶고 묶음에 문제가 생기면 파일별로 재시도합니다."
+        },
+        {
+          "path": "src/bin/forma/work.rs",
+          "detail": "입력 검사를 축소판보다 먼저 처리하고 화면 주변 범위를 벗어난 축소판을 비웁니다."
+        },
+        {
+          "path": "src/pictures/thumbnail.rs",
+          "detail": "한 줄씩 읽는 방식으로 처리할 수 있는 PNG인지 판별합니다."
+        },
+        {
+          "path": "packaging/bench.py",
+          "detail": "약 50ms마다 관련 프로세스의 메모리를 합산합니다. 공유 메모리가 중복 집계되거나 짧은 최대치가 빠질 수 있습니다."
+        }
+      ],
+      "boundary": "2026년 12월 20일 Forma 1.0의 Apple Silicon 측정입니다."
+    }
+  },
+  {
+    "project": "folder-preview",
+    "en": {
+      "context": "I checked the tray code alongside the panel and focus tests.",
+      "references": [
+        {
+          "path": "shell/explorer.rs",
+          "detail": "Checks which control owns the focus and rechecks the foreground after querying the selection."
+        },
+        {
+          "path": "shell/mod.rs",
+          "detail": "Registers Space and passes a validated request to a one-shot viewer."
+        },
+        {
+          "path": "browser.rs",
+          "detail": "Bounds folder listings and keeps the selected row in view after a resize."
+        },
+        {
+          "path": "packaging/check_panel.c · check_tray.c",
+          "detail": "Exercise the packaged viewer’s close paths and the tray’s shortcut behavior."
+        }
+      ],
+      "boundary": "Windows x64 build under Wine · December 20, 2026."
+    },
+    "ko": {
+      "context": "트레이 구현과 창 종료 및 포커스 검사 코드를 대조했습니다.",
+      "references": [
+        {
+          "path": "shell/explorer.rs",
+          "detail": "입력 위치를 판별하고 선택 조회가 끝난 뒤에도 같은 창인지 확인합니다."
+        },
+        {
+          "path": "shell/mod.rs",
+          "detail": "Space 등록을 관리하고 일회성 창으로 전달하는 요청을 제한합니다."
+        },
+        {
+          "path": "browser.rs",
+          "detail": "폴더의 표시 항목 수를 제한하고 창 크기가 바뀌어도 선택한 행을 보이게 합니다."
+        },
+        {
+          "path": "packaging/check_panel.c · check_tray.c",
+          "detail": "패키지의 창 종료 동작과 트레이의 단축키 반환을 검사합니다."
+        }
+      ],
+      "boundary": "2026년 12월 20일 Wine에서 실행한 Windows x64 빌드 기준입니다."
+    }
+  },
+  {
     project: 'placia',
     en: {
       context: 'Identity-exchange implementation and PostgreSQL integration tests. File names refer to the reviewed backend checkpoint.',

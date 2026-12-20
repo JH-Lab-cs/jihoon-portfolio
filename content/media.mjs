@@ -1,5 +1,45 @@
 export const projectMedia = [
   {
+    "project": "forma",
+    "images": [
+      {
+        "src": "assets/screens/forma-queue.png",
+        "width": 1120,
+        "height": 728,
+        "en": {
+          "title": "Six inputs, one conversion queue",
+          "alt": "Forma in dark mode with images, video and audio in a queue and per-file format controls.",
+          "caption": "Windows build under Wine with six sample files. The MOV row uses GIF while other rows retain their own formats."
+        },
+        "ko": {
+          "title": "여섯 파일을 한 번에 설정하는 목록",
+          "alt": "사진, 영상, 음원 여섯 개와 행별 출력 형식을 보여 주는 Forma의 어두운 화면.",
+          "caption": "Windows 빌드를 Wine에서 실행한 화면입니다. 샘플 여섯 개 중 MOV 한 줄만 GIF로 바꾸고 다른 행은 각자의 설정을 유지합니다."
+        }
+      }
+    ]
+  },
+  {
+    "project": "folder-preview",
+    "images": [
+      {
+        "src": "assets/screens/folder-preview.png",
+        "width": 860,
+        "height": 604,
+        "en": {
+          "title": "Inside a sample folder",
+          "alt": "The folder preview window lists documents, images and media files with a ZIP archive selected.",
+          "caption": "The viewer running under Wine with a test directory. The active row and keyboard hints stay in the same window."
+        },
+        "ko": {
+          "title": "폴더 안을 살펴보는 미리보기 창",
+          "alt": "샘플 폴더 안의 문서와 이미지, 영상이 나열되고 ZIP 파일이 선택된 미리보기 창.",
+          "caption": "Wine에서 테스트용 폴더를 연 화면입니다. 현재 선택한 행과 이동·열기·닫기 단축키를 한 창에서 확인할 수 있습니다."
+        }
+      }
+    ]
+  },
+  {
     project: 'placia',
     images: [
       {
@@ -26,4 +66,15 @@ export const projectMedia = [
   },
 ];
 
-export const publicAssets = ['style.css', 'script.js', 'assets/favicon.svg', ...projectMedia.flatMap((item) => item.images.map((image) => image.src))];
+export const desk = 'assets/pixel-desk.webp';
+export const covers = [
+  { slug: 'pack-job', src: 'assets/pack-job.webp', width: 924, height: 348 },
+  { slug: 'forma', src: 'assets/forma.png', width: 64, height: 64 },
+  { slug: 'folder-preview', src: 'assets/folder-preview.png', width: 64, height: 64 },
+];
+
+export const publicAssets = [
+  'style.css', 'script.js', 'assets/favicon.svg', desk,
+  ...covers.map((cover) => cover.src),
+  ...projectMedia.flatMap((item) => item.images.map((image) => image.src)),
+];

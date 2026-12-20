@@ -1,10 +1,12 @@
 import { posix } from 'node:path';
-import { copy, contactEmail } from '../content/site.mjs';
+import { copy, contactEmail, github, locales } from '../content/site.mjs';
 import { capabilities, investigations } from '../content/engineering.mjs';
 import { projects } from '../content/projects.mjs';
 import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
-import { projectMedia } from '../content/media.mjs';
+import { icon } from './icons.mjs';
+import { engineeringFigure } from './figures.mjs';
+import { covers, desk, projectMedia } from '../content/media.mjs';
 import { implementationEvidence } from '../content/evidence.mjs';
 
 /** @typedef {'en' | 'ko'} Locale */
@@ -43,8 +45,6 @@ function helpers(locale, page, basePath = '/') {
     asset: (asset) => page === 'not-found' ? `${basePath}${asset}` : relativeLink(path, asset),
   };
 }
-const arrow = '<span aria-hidden="true">↗</span>';
-
 /** @param {Project} project @param {Locale} locale */
 function productProfile(project, locale) {
   const profile = productProfiles.find((item) => item.slug === project.slug);
@@ -52,10 +52,18 @@ function productProfile(project, locale) {
   return profile[locale];
 }
 
+/** @param {string} slug */
+function findProject(slug) {
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) throw new Error(`Missing project: ${slug}`);
+  return project;
+}
+
 /** @param {Locale} locale @param {string} page @param {string} content @param {string} title @param {string} description @param {string} basePath */
 function layout(locale, page, content, title, description, basePath = '/') {
   const { c, href, asset } = helpers(locale, page, basePath);
-  const languageLink = /** @param {Locale} lang */ (lang) => page === 'not-found' ? `${basePath}${pagePath(lang, page)}` : relativeLink(pagePath(locale, page), pagePath(lang, page));
+  const languageLink = /** @param {Locale} lang */ (lang) => page === 'not-found'
+    ? `${basePath}${pagePath(lang, page)}` : relativeLink(pagePath(locale, page), pagePath(lang, page));
   const workActive = !['home', 'contact', 'not-found'].includes(page);
   return `<!DOCTYPE html>
 <html lang="${locale}">
@@ -63,7 +71,7 @@ function layout(locale, page, content, title, description, basePath = '/') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(description)}">
-  <meta name="theme-color" content="#f8fafc">
+  <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>${escapeHtml(title)}</title>
@@ -75,64 +83,172 @@ function layout(locale, page, content, title, description, basePath = '/') {
 </head>
 <body id="top" data-page="${escapeHtml(page)}">
   <a class="skip-link" href="#main">${c.skip}</a>
-  <header class="site-header"><div class="container header-inner">
-    <a class="brand" href="${href('home')}" aria-label="JIHOON — ${c.home}">JIHOON<span class="brand-dot" aria-hidden="true">.</span></a>
+  <header class="site-header container">
+    <a class="brand" href="${href('home')}" aria-label="Jihoon Lee — ${c.home}">${icon.cursor}Jihoon Lee</a>
     <nav class="site-nav" id="site-nav" aria-label="${locale === 'en' ? 'Main navigation' : '주요 메뉴'}">
       <a href="${href('projects')}"${workActive ? ' class="is-active"' : ''}${page === 'projects' ? ' aria-current="page"' : ''}>${c.nav[0]}</a>
-      <a href="${href('home')}#approach">${c.nav[1]}</a>
-      <a href="${href('contact')}"${page === 'contact' ? ' aria-current="page"' : ''}>${c.nav[2]} ${arrow}</a>
+      <a href="${href('contact')}"${page === 'contact' ? ' aria-current="page"' : ''}>${c.nav[1]}</a>
     </nav>
-    <div class="header-actions"><div class="language-switch" aria-label="${locale === 'en' ? 'Language' : '언어'}">
-      <a href="${languageLink('en')}" lang="en" hreflang="en"${locale === 'en' ? ' aria-current="true"' : ''}>EN</a>
-      <a href="${languageLink('ko')}" lang="ko" hreflang="ko"${locale === 'ko' ? ' aria-current="true"' : ''}>한국어</a>
-    </div><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="${c.menu}" data-open-label="${c.menu}" data-close-label="${c.closeMenu}"><span></span><span></span></button></div>
-  </div></header>
+    <div class="language-switch" aria-label="${locale === 'en' ? 'Language' : '언어'}">
+      ${locales.map((lang) => `<a href="${languageLink(lang)}" lang="${lang}" hreflang="${lang}" aria-label="${lang === 'ko' ? '한국어' : 'English'}"${locale === lang ? ' aria-current="true" hidden' : ''}>${lang.toUpperCase()}</a>`).join('')}
+    </div>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="${c.menu}" data-open-label="${c.menu}" data-close-label="${c.closeMenu}"><span></span><span></span></button>
+  </header>
   <main id="main" tabindex="-1">${content}</main>
-  <footer class="site-footer container"><a class="brand footer-brand" href="${href('home')}">JIHOON<span class="brand-dot" aria-hidden="true">.</span></a><p>© <span data-current-year>2026</span> Jihoon. ${c.footer}</p><a class="back-top" href="#top">${c.backTop} <span aria-hidden="true">↑</span></a></footer>
+  <footer class="site-footer container">
+    <span>© <span data-current-year>2026</span> Jihoon Lee</span>
+    <a href="mailto:${contactEmail}">${contactEmail}</a>
+    <a href="#top">${c.backTop} <span aria-hidden="true">↑</span></a>
+  </footer>
 </body>
 </html>
-`;
+`.replace(/^[ \t]+\n/gm, '');
 }
-/** @param {Project} project @param {Locale} locale @param {string} page @param {number} index */
-function projectCard(project, locale, page, index) {
-  const { c, href } = helpers(locale, page);
-  const p = project[locale];
-  const product = productProfile(project, locale);
-  return `<article class="project-card"><a class="project-link" href="${href(project.slug)}">
-    <span class="project-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-    <div class="project-identity"><p class="project-category">${escapeHtml(project.category)}</p><h3>${escapeHtml(project.name)}</h3><span class="status-label">${escapeHtml(p.status)}</span><div class="tag-line">${project.tags.map(escapeHtml).join(' · ')}</div></div>
-    <div class="project-copy"><h4>${escapeHtml(product.title)}</h4><p>${escapeHtml(product.summary)}</p><ul class="project-features">${product.workflow.map((item) => `<li>${escapeHtml(item.title)}</li>`).join('')}</ul></div>
-    <span class="project-action"><span>${c.viewProject}</span><span aria-hidden="true">↗</span></span>
-  </a></article>`;
+
+/** @param {Locale} locale @param {string} page @param {Project} project */
+function coverImage(locale, page, project) {
+  const { c, asset } = helpers(locale, page);
+  const cover = covers.find((item) => item.slug === project.slug);
+  if (!cover) return '';
+  const isGame = project.slug === 'pack-job';
+  const caption = project.slug === 'forma'
+    ? (locale === 'en' ? 'Batch file conversion' : '파일 일괄 변환')
+    : (locale === 'en' ? 'File previews for Windows' : 'Windows 파일 미리보기');
+  return `<div class="cover-art ${isGame ? 'capsule' : 'app-cover'}" data-cover="${escapeHtml(project.slug)}">
+    <img src="${asset(cover.src)}" width="${cover.width}" height="${cover.height}" alt="${isGame ? c.gameAlt : ''}">
+    ${isGame ? '' : `<div><strong>${escapeHtml(project.name)}</strong><span>${caption}</span></div>`}
+  </div>`;
 }
+
 /** @param {Locale} locale @param {string} page */
-function cta(locale, page) {
-  const { c, href } = helpers(locale, page);
-  return `<section class="contact-banner container"><div><p class="eyebrow">${c.ctaLabel}</p><h2>${c.ctaTitle}</h2><p>${c.ctaText}</p></div><a class="button button-light" href="${href('contact')}">${c.contact} ${arrow}</a></section>`;
+function deskImage(locale, page) {
+  const { c, asset } = helpers(locale, page);
+  return `<div class="pixel-art">
+    <img src="${asset(desk)}" width="1672" height="941" fetchpriority="high" alt="${c.deskAlt}">
+    <span class="ascii" aria-hidden="true"></span>
+    <button class="art-mode" type="button" aria-label="${c.ascii}" aria-pressed="false" hidden>${icon.ascii}</button>
+  </div>`;
 }
+
+/** @param {Locale} locale */
+function socials(locale) {
+  return `<div class="socials">
+    <a href="${github}" rel="noopener noreferrer" target="_blank">${icon.git}GitHub ${icon.arr}</a>
+    <a href="mailto:${contactEmail}">${icon.letter}${copy[locale].contact}<span class="sr-only"> ${contactEmail}</span></a>
+  </div>`;
+}
+
+/** @param {Locale} locale */
+function notes(locale) {
+  const { c, href } = helpers(locale, 'home');
+  const featured = covers.map((item) => findProject(item.slug));
+  return `<section class="dev-notes container" id="selected-work" aria-labelledby="notes-title">
+    <div class="note-index">
+      <h2 id="notes-title">${c.notes}</h2>
+      <div class="note-links" aria-labelledby="notes-title">
+        ${featured.map(({ name, slug }) => `<a id="topic-${slug}" href="${href(slug)}" data-note="note-${slug}">${escapeHtml(name)}</a>`).join('\n        ')}
+      </div>
+    </div>
+    ${featured.map((project, index) => {
+      const { slug, name, tags } = project;
+      const p = project[locale];
+      return `<article id="note-${slug}" class="note-preview"${index ? ' hidden' : ''}>
+        <a class="preview-art" href="${href(slug)}" aria-label="${escapeHtml(name)} — ${c.viewProject}">${coverImage(locale, 'home', project)}</a>
+        <div class="note-body">
+          <p class="meta">${tags.map(escapeHtml).join(' · ')}</p>
+          <h3>${escapeHtml(p.title)}</h3>
+          <p>${escapeHtml(p.summary)}</p>
+          <a class="text-link" href="${href(slug)}#engineering">${c.readNotes} ${icon.arr}</a>
+        </div>
+      </article>`;
+    }).join('\n    ')}
+  </section>`;
+}
+
+/** @param {Locale} locale */
+function earlierWork(locale) {
+  const { c, href } = helpers(locale, 'home');
+  const others = projects.filter((p) => !covers.some((cover) => cover.slug === p.slug));
+  return `<section class="more-work container" aria-labelledby="more-title">
+    <div class="section-heading">
+      <h2 id="more-title">${c.other}</h2>
+      <a class="text-link" href="${href('projects')}">${c.allWork} ${icon.arr}</a>
+    </div>
+    <ul class="archive">${others.map((project) => `<li><a href="${href(project.slug)}">
+      <strong>${escapeHtml(project.name)}</strong>
+      <span>${escapeHtml(productProfile(project, locale).title)}</span>${icon.arr}
+    </a></li>`).join('')}</ul>
+  </section>`;
+}
+
 /** @param {Locale} locale */
 export function renderHome(locale) {
-  const { c, href } = helpers(locale, 'home');
+  const c = copy[locale];
   return layout(locale, 'home', `
-    <section class="hero container"><p class="eyebrow">${c.eyebrow}</p><h1>${c.headline[0]}<br><span>${c.headline[1]}</span></h1><div class="hero-bottom"><div class="hero-description"><p class="hero-intro">${c.intro}</p><p class="hero-technologies">${c.heroNote}</p></div><div class="hero-actions"><a class="button button-primary" href="#selected-work">${c.viewWork} <span aria-hidden="true">↓</span></a><a class="hero-email" href="mailto:${contactEmail}">${contactEmail} <span aria-hidden="true">↗</span></a></div></div></section>
-    <section class="work-section container" id="selected-work"><div class="section-heading"><div><p class="eyebrow">${c.selectedLabel}</p><h2>${c.selectedTitle}</h2><p>${c.selectedIntro}</p></div><a class="text-link" href="${href('projects')}">${c.allWork} ${arrow}</a></div><div class="project-grid">${projects.filter((project) => project.kind === 'case').map((project, index) => projectCard(project, locale, 'home', index)).join('')}</div></section>
-    <section class="expertise-section" id="approach"><div class="container"><div class="section-heading"><div><p class="eyebrow">${c.approachLabel}</p><h2>${c.approachTitle.split('\n').join('<br>')}</h2></div><p class="section-aside">${c.approachIntro}</p></div><div class="capability-grid">${capabilities.map((item, index) => `<a class="capability" href="${href(item.project)}#${item.anchor}"><span class="capability-index">${String(index + 1).padStart(2, '0')}</span><div><h3>${escapeHtml(item[locale].title)}</h3><p>${escapeHtml(item[locale].detail)}</p><span class="capability-source">${escapeHtml(projects.find((project) => project.slug === item.project)?.name ?? '')} ${arrow}</span></div></a>`).join('')}</div></div></section>
-    <section class="explorations container"><div class="section-heading"><div><p class="eyebrow">${c.moreLabel}</p><h2>${c.moreTitle}</h2><p>${c.moreIntro}</p></div></div><div class="project-rows">${projects.filter((project) => project.kind !== 'case').map((project) => `<a class="project-row" href="${href(project.slug)}"><span class="row-name">${escapeHtml(project.name)}</span><span class="row-summary">${escapeHtml(productProfile(project, locale).summary)}</span><span class="row-status">${escapeHtml(project[locale].status)}</span><span aria-hidden="true">↗</span></a>`).join('')}</div></section>
-    <section class="practice-section container"><div class="practice-heading"><p class="eyebrow">${c.aboutLabel}</p><h2>${c.aboutTitle}</h2><p>${c.aboutText}</p></div><ol class="practice-list">${c.approachItems.map(([title, text], index) => `<li><span>${String(index + 1).padStart(2, '0')}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol><div class="reuse-practice"><p class="eyebrow">${c.reuseLabel}</p><h3>${c.reuseTitle}</h3><p>${c.reuseText}</p><a class="text-link" href="${href('resol-math')}#implementation">${c.reuseLink} ${arrow}</a></div></section>
-    ${cta(locale, 'home')}`, c.siteTitle, c.description);
+    <section class="hero container">
+      ${deskImage(locale, 'home')}
+      <div class="hero-copy">
+        <p class="kicker">Game &amp; Rust Developer</p>
+        <h1>${c.headline[0]}<br>${c.headline[1]}<span>.</span></h1>
+        <p class="intro">${c.intro}</p>
+        ${socials(locale)}
+      </div>
+    </section>
+    ${notes(locale)}
+    ${earlierWork(locale)}
+    ${topics(locale)}`, c.siteTitle, c.description);
+}
+
+/** @param {Locale} locale */
+function topics(locale) {
+  const { c, href } = helpers(locale, 'home');
+  return `<details class="topics container" id="approach">
+    <summary>${c.approachTitle}</summary>
+    <div class="capability-grid">
+      ${capabilities.map((item) => `<a class="capability" href="${href(item.project)}#${item.anchor}">
+        <span class="meta">${escapeHtml(findProject(item.project).name)}</span>
+        <h3>${escapeHtml(item[locale].title)}</h3><p>${escapeHtml(item[locale].detail)}</p>
+      </a>`).join('')}
+    </div>
+    <div class="reuse-practice"><h3>${c.reuseTitle}</h3><p>${c.reuseText}</p><a class="text-link" href="${href('resol-math')}#implementation">${c.reuseLink} ${icon.arr}</a></div>
+  </details>`;
 }
 
 /** @param {Locale} locale */
 export function renderProjects(locale) {
-  const c = copy[locale];
-  return layout(locale, 'projects', `<section class="page-heading container"><p class="eyebrow">SELECTED WORK / ${String(projects.length).padStart(2, '0')} PROJECTS</p><h1>${c.workTitle}</h1><p>${c.workIntro}</p></section><section class="container all-projects" aria-label="${c.nav[0]}"><div class="project-grid">${projects.map((project, index) => projectCard(project, locale, 'projects', index)).join('')}</div></section>${cta(locale, 'projects')}`, `${c.nav[0]} — JIHOON`, c.workIntro);
+  const { c, href } = helpers(locale, 'projects');
+  return layout(locale, 'projects', `
+    <section class="page-heading container">
+      <h1>${c.workTitle}<span>.</span></h1><p>${c.workIntro}</p>
+    </section>
+    <section class="all-projects container" aria-label="${c.allWork}">
+      <h2 class="sr-only">${c.allWork}</h2>
+      ${projects.map((project, index) => {
+        const product = productProfile(project, locale);
+        return `<article class="project-card">
+          <a class="project-link" href="${href(project.slug)}">
+            <div class="identity">
+              <p class="meta">${String(index + 1).padStart(2, '0')} / ${escapeHtml(project.category)}</p>
+              <h3>${escapeHtml(project.name)}</h3>
+              <p class="status">${escapeHtml(project[locale].status)}</p>
+            </div>
+            <div class="project-copy">
+              <h4>${escapeHtml(product.title)}</h4>
+              <p>${escapeHtml(product.summary)}</p>
+              <ul class="project-features">${product.workflow.map((item) => `<li>${escapeHtml(item.title)}</li>`).join('')}</ul>
+            </div>
+            ${icon.arr}
+          </a>
+        </article>`;
+      }).join('')}
+    </section>`, `${c.nav[0]} — JIHOON`, c.workIntro);
 }
 /** @param {Locale} locale @param {Project} project */
 function renderInvestigations(locale, project) {
   const c = copy[locale];
   const notes = investigations.filter((item) => item.project === project.slug);
   if (notes.length === 0) return '';
-  return `<section class="related-engineering" id="related-engineering"><p class="eyebrow">${c.investigationsLabel}</p><h2>${c.investigationsTitle}</h2>${notes.map((item) => `<article class="engineering-note" id="${item.id}"><h3>${escapeHtml(item[locale].title)}</h3><dl><dt>${c.challengeLabel}</dt><dd>${escapeHtml(item[locale].scenario)}</dd><dt>${c.solutionLabel}</dt><dd>${escapeHtml(item[locale].solution)}</dd><dt>${c.checkLabel}</dt><dd>${escapeHtml(item[locale].check)}</dd></dl></article>`).join('')}</section>`;
+  return `<section class="related-engineering" id="related-engineering"><h2>${c.investigationsTitle}</h2>${notes.map((item) => `<article class="engineering-note" id="${item.id}"><h3>${escapeHtml(item[locale].title)}</h3><dl><dt>${c.challengeLabel}</dt><dd>${escapeHtml(item[locale].scenario)}</dd><dt>${c.solutionLabel}</dt><dd>${escapeHtml(item[locale].solution)}</dd><dt>${c.checkLabel}</dt><dd>${escapeHtml(item[locale].check)}</dd></dl></article>`).join('')}</section>`;
 }
 /** @param {Locale} locale @param {Project} project */
 function renderWalkthrough(locale, project) {
@@ -146,7 +262,7 @@ function renderWalkthrough(locale, project) {
 function renderOverview(locale, project) {
   const c = copy[locale];
   const product = productProfile(project, locale);
-  return `<section id="overview" class="case-section product-overview"><p class="eyebrow">${c.productLabel}</p><h2>${c.overview}</h2><p>${escapeHtml(product.context)}</p><h3>${c.workflowLabel}</h3><ol class="product-workflow">${product.workflow.map((step, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h4>${escapeHtml(step.title)}</h4><p>${escapeHtml(step.detail)}</p></div></li>`).join('')}</ol></section>${renderProductScreens(locale, project)}`;
+  return `<section id="overview" class="case-section product-overview"><h2>${c.overview}</h2><p>${escapeHtml(product.context)}</p><h3>${c.workflowLabel}</h3><ol class="product-workflow">${product.workflow.map((step, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h4>${escapeHtml(step.title)}</h4><p>${escapeHtml(step.detail)}</p></div></li>`).join('')}</ol></section>${renderProductScreens(locale, project)}`;
 }
 
 /** @param {Locale} locale @param {Project} project */
@@ -154,7 +270,7 @@ function renderProductScreens(locale, project) {
   const media = projectMedia.find((item) => item.project === project.slug);
   if (!media) return '';
   const { c, asset } = helpers(locale, project.slug);
-  return `<section class="product-screens case-section" id="product-screens"><p class="eyebrow">${c.screensLabel}</p><h2>${c.screensTitle}</h2><div class="screen-gallery ${media.images.length === 1 ? 'screen-gallery-wide' : ''}">${media.images.map((screen) => `<figure><a class="screen-image-link" href="${asset(screen.src)}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${screen[locale].title} — ${c.fullImageLabel}`)}"><img src="${asset(screen.src)}" width="${screen.width}" height="${screen.height}" alt="${escapeHtml(screen[locale].alt)}" loading="lazy" decoding="async"></a><figcaption><strong>${escapeHtml(screen[locale].title)}</strong><p>${escapeHtml(screen[locale].caption)}</p></figcaption></figure>`).join('')}</div></section>`;
+  return `<section class="product-screens case-section" id="product-screens"><h2>${c.screensTitle}</h2><div class="screen-gallery ${media.images.length === 1 ? 'screen-gallery-wide' : ''}">${media.images.map((screen) => `<figure><a class="screen-image-link" href="${asset(screen.src)}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${screen[locale].title} — ${c.fullImageLabel}`)}"><img src="${asset(screen.src)}" width="${screen.width}" height="${screen.height}" alt="${escapeHtml(screen[locale].alt)}" loading="lazy" decoding="async"></a><figcaption><strong>${escapeHtml(screen[locale].title)}</strong><p>${escapeHtml(screen[locale].caption)}</p></figcaption></figure>`).join('')}</div></section>`;
 }
 
 /** @param {Locale} locale @param {Project} project */
@@ -162,7 +278,7 @@ function renderEvidence(locale, project) {
   const evidence = implementationEvidence.find((item) => item.project === project.slug)?.[locale];
   if (!evidence) return '';
   const c = copy[locale];
-  return `<div class="implementation-evidence" id="implementation-evidence"><h3>${c.sourceEvidenceTitle}</h3><p>${escapeHtml(evidence.context)}</p><dl>${evidence.references.map((reference) => `<dt><code>${escapeHtml(reference.path)}</code></dt><dd>${escapeHtml(reference.detail)}</dd>`).join('')}</dl><p class="evidence-boundary">${escapeHtml(evidence.boundary)}</p></div>`;
+  return `<details class="implementation-evidence" id="implementation-evidence"><summary>${c.sourceEvidenceTitle}</summary><p>${escapeHtml(evidence.context)}</p><dl>${evidence.references.map((reference) => `<dt><code>${escapeHtml(reference.path)}</code></dt><dd>${escapeHtml(reference.detail)}</dd>`).join('')}</dl><p class="evidence-boundary">${escapeHtml(evidence.boundary)}</p></details>`;
 }
 /** @param {Locale} locale @param {Project} project */
 export function renderProject(locale, project) {
@@ -170,34 +286,119 @@ export function renderProject(locale, project) {
   const p = project[locale];
   const product = productProfile(project, locale);
   const sections = /** @type {const} */ (['problem', 'decision', 'implementation', 'tradeoff', 'verification', 'boundary']);
-  const toc = [['overview', c.overview], ['engineering', c.technicalLabel], ...sections.map((section) => [section, c[section]])];
   const hasScreens = projectMedia.some((item) => item.project === project.slug);
-  if (hasScreens) toc.splice(1, 0, ['product-screens', c.screensTitle]);
-  if (investigations.some((item) => item.project === project.slug)) toc.splice(toc.length - 1, 0, ['related-engineering', c.investigationsTitle]);
+  const related = investigations.filter((item) => item.project === project.slug);
+  const toc = [['overview', c.overview]];
+  if (hasScreens) toc.push(['product-screens', c.screensTitle]);
+  toc.push(['engineering', c.technicalLabel], ['implementation', c.implementation], ['verification', c.verification]);
+  if (related.length > 0) toc.push(['related-engineering', c.investigationsTitle]);
+  toc.push(['boundary', c.boundary]);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const cover = coverImage(locale, project.slug, project);
+  const jump = (/** @type {string} */ id, /** @type {string} */ label) =>
+    `<a class="text-link" href="#${id}">${escapeHtml(label)} <span aria-hidden="true">↓</span></a>`;
   return layout(locale, project.slug, `
-    <section class="case-heading container"><a class="text-link breadcrumb" href="${href('projects')}"><span aria-hidden="true">←</span> ${c.returnWork}</a><p class="eyebrow">${project.category}</p><h1>${escapeHtml(project.name)}</h1><p class="case-product-title">${escapeHtml(product.title)}</p><p class="case-summary">${escapeHtml(product.summary)}</p><div class="case-meta"><span class="status-label">${p.status}</span>${hasScreens ? `<a class="text-link" href="#product-screens">${c.viewScreens} <span aria-hidden="true">↓</span></a>` : ''}<a class="text-link" href="#engineering">${c.readCase} <span aria-hidden="true">↓</span></a></div></section>
-    <div class="case-layout container"><aside class="case-sidebar"><div class="case-sidebar-inner"><div class="case-identity tone-${project.tone}"><strong>${escapeHtml(project.name)}</strong><span>${project.category}</span></div><dl><dt>${c.status}</dt><dd>${p.status}</dd><dt>${c.stack}</dt><dd>${project.tags.join(' · ')}</dd><dt>${c.process}</dt><dd>${c.processValue}</dd></dl><nav class="case-toc" aria-label="${locale === 'en' ? 'On this page' : '이 페이지의 내용'}">${toc.map(([id, label]) => `<a href="#${id}">${escapeHtml(label)} <span aria-hidden="true">↘</span></a>`).join('')}</nav></div></aside>
-      <article class="case-article">${renderOverview(locale, project)}<section class="engineering-intro" id="engineering"><p class="eyebrow">${project.kind === 'case' ? c.caseLabel : c.projectLabel}</p><h2>${escapeHtml(p.title)}</h2><p>${escapeHtml(p.summary)}</p></section>${sections.map((section, index) => `<section id="${section}" class="case-section"><p class="eyebrow">${String(index + 1).padStart(2, '0')}</p><h2>${c[section]}</h2><p>${escapeHtml(p[section])}</p>${section === 'implementation' ? renderWalkthrough(locale, project) : ''}${section === 'verification' ? `<div class="result-note"><span aria-hidden="true">↗</span><div><strong>${escapeHtml(p.result)}</strong><p>${escapeHtml(p.resultDetail)}</p></div></div>${renderEvidence(locale, project)}` : ''}</section>${section === 'verification' ? renderInvestigations(locale, project) : ''}`).join('')}<div class="evidence-note"><p class="eyebrow">${c.evidenceLabel}</p><p>${c.evidenceNote}</p></div></article>
-    </div><nav class="next-project container" aria-label="${c.nextProject}"><a class="text-link" href="${href('projects')}">← ${c.returnWork}</a><a href="${href(next.slug)}"><span>${c.nextProject}</span><strong>${escapeHtml(next.name)} ${arrow}</strong></a></nav>`, `${project.name} — ${product.title} | JIHOON`, product.summary);
+    <div class="container">
+      <a class="breadcrumb" href="${href('projects')}">${icon.arr} ${c.returnWork}</a>
+      <section class="case-heading${cover ? ' with-cover' : ''}">
+        <div class="case-lead">
+          <p class="kicker">${escapeHtml(project.category)}</p>
+          <h1>${escapeHtml(project.name)}</h1>
+          <p class="case-product-title">${escapeHtml(product.title)}</p>
+          <p class="case-summary">${escapeHtml(product.summary)}</p>
+          <div class="case-meta">
+            ${jump('engineering', c.readCase)}
+            ${hasScreens ? jump('product-screens', c.viewScreens) : ''}
+          </div>
+        </div>
+        ${cover}
+      </section>
+    </div>
+    <div class="case-layout container">
+      <aside class="case-sidebar">
+        <div class="case-sidebar-inner">
+          <strong>${escapeHtml(project.name)}</strong>
+          <dl>
+            <dt>${c.stack}</dt><dd>${project.tags.map(escapeHtml).join(' · ')}</dd>
+            <dt>${c.status}</dt><dd>${escapeHtml(p.status)}</dd>
+            <dt>${c.process}</dt><dd>${c.processValue}</dd>
+          </dl>
+          <nav class="case-toc" aria-label="${c.inPage}">
+            ${toc.map(([id, label]) => `<a href="#${id}">${escapeHtml(label)}</a>`).join('')}
+          </nav>
+        </div>
+      </aside>
+      <article class="case-article">
+        ${renderOverview(locale, project)}
+        <section class="engineering-intro" id="engineering">
+          <p class="kicker"><a href="#top" aria-label="${escapeHtml(project.name)} — ${c.viewProject}">${escapeHtml(project.name)} <span aria-hidden="true">↑</span></a> / ${project.kind === 'case' ? c.caseLabel : c.projectLabel}</p>
+          <h2>${escapeHtml(p.title)}</h2>
+          <p>${escapeHtml(p.summary)}</p>
+          ${engineeringFigure(project.slug, locale)}
+          ${related.length ? `<div class="related-links">${related.map((item) => jump(item.id, item[locale].title)).join('')}</div>` : ''}
+        </section>
+        ${sections.map((section) => `<section id="${section}" class="case-section">
+          <h2>${c[section]}</h2>
+          <p>${escapeHtml(p[section])}</p>
+          ${section === 'implementation' ? renderWalkthrough(locale, project) : ''}
+          ${section === 'verification' ? `<div class="result-note">
+            <strong>${escapeHtml(p.result)}</strong><p>${escapeHtml(p.resultDetail)}</p>
+          </div>${renderEvidence(locale, project)}` : ''}
+        </section>${section === 'verification' ? renderInvestigations(locale, project) : ''}`).join('')}
+      </article>
+    </div>
+    <nav class="next-project container" aria-label="${c.nextProject}">
+      <a class="breadcrumb" href="${href('projects')}">${icon.arr} ${c.returnWork}</a>
+      <a href="${href(next.slug)}"><span>${c.nextProject}</span><strong>${escapeHtml(next.name)} ${icon.arr}</strong></a>
+    </nav>`, `${project.name} — ${product.title} | JIHOON`, product.summary);
 }
+
 /** @param {Locale} locale */
 export function renderContact(locale) {
-  const c = copy[locale];
-  return layout(locale, 'contact', `<section class="contact-page container"><p class="eyebrow">CONTACT / JIHOON</p><h1>${c.contactTitle}</h1><p class="contact-intro">${c.contactIntro}</p><a class="email-card" href="mailto:${contactEmail}"><span>${c.emailLabel}</span><strong>${contactEmail}</strong><span class="email-arrow" aria-hidden="true">↗</span></a><div class="contact-details"><p>${c.contactNote}</p><ul class="focus-tags">${c.contactTopics.map((topic) => `<li>${topic}</li>`).join('')}</ul></div></section>`, `${c.nav[2]} — JIHOON`, c.contactIntro);
+  const { c, href } = helpers(locale, 'contact');
+  return layout(locale, 'contact', `
+    <section class="about container">
+      ${deskImage(locale, 'contact')}
+      <div>
+        <p class="kicker">Game &amp; Rust Developer</p>
+        <h1>${c.contactTitle}</h1>
+        <p class="intro">${c.contactIntro}</p>
+        ${socials(locale)}
+      </div>
+    </section>
+    <section class="about-section container">
+      <h2>${c.practiceTitle}</h2>
+      <div><p>${c.practiceIntro}</p>
+        <ul class="reading-list">
+          ${covers.map(({ slug }) => {
+            const item = findProject(slug);
+            return `<li><a href="${href(slug)}#engineering"><span>${escapeHtml(item.name)}</span>${escapeHtml(item[locale].title)} ${icon.arr}</a></li>`;
+          }).join('')}
+        </ul>
+        <a class="text-link" href="${href('home')}#approach">${c.approachTitle} ${icon.arr}</a>
+      </div>
+    </section>
+    <section class="about-section container" id="contact">
+      <h2>${c.contact}</h2>
+      <div><p>${c.contactNote}</p><a class="email" href="mailto:${contactEmail}">${contactEmail} ${icon.arr}</a></div>
+    </section>`, `${c.nav[1]} — JIHOON`, c.contactIntro);
 }
+
 /** @param {Locale} locale @param {string} basePath */
 export function renderNotFound(locale, basePath = '/') {
   const prefix = normalizeBasePath(basePath);
   const { c, href } = helpers(locale, 'not-found', prefix);
-  return layout(locale, 'not-found', `<section class="contact-page container"><p class="eyebrow">404 / JIHOON</p><h1>${c.notFoundTitle}</h1><p class="contact-intro">${c.notFoundText}</p><a class="button button-primary" href="${href('projects')}">${c.returnWork} ${arrow}</a></section>`, '404 — JIHOON', c.notFoundText, prefix);
+  return layout(locale, 'not-found', `<section class="page-heading container">
+    <p class="kicker">404</p><h1>${c.notFoundTitle}</h1><p>${c.notFoundText}</p>
+    <a class="text-link" href="${href('projects')}">${c.returnWork} ${icon.arr}</a>
+  </section>`, '404 — JIHOON', c.notFoundText, prefix);
 }
 /** @param {string} basePath */
 export function renderAll(basePath = '/') {
   const prefix = normalizeBasePath(basePath);
   /** @type {Map<string, string>} */
   const pages = new Map();
-  for (const locale of /** @type {const} */ (['en', 'ko'])) {
+  for (const locale of locales) {
     pages.set(pagePath(locale, 'home'), renderHome(locale));
     pages.set(pagePath(locale, 'projects'), renderProjects(locale));
     pages.set(pagePath(locale, 'contact'), renderContact(locale));

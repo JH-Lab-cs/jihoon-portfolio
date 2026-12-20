@@ -1,5 +1,128 @@
 export const productProfiles = [
   {
+    "slug": "pack-job",
+    "en": {
+      "title": "Clean the site. Bring the crew home.",
+      "summary": "A first-person co-op game for one to four players. Clean a hazardous site, feed valuables to your shoulder mimic and decide how much to risk before the boat leaves.",
+      "context": "In PACK JOB a cleaning contract turns into a choice between an extra sale and making it back alive. A mimic can carry a valuable or even a teammate. The main mode is co-op cleanup. There’s also an online prop hide-and-seek mode.",
+      "workflow": [
+        {
+          "title": "Clock in at the harbor",
+          "detail": "Pick a difficulty at the terminal and try launching cargo with the mimic before the crew leaves. Solo contracts start with a smaller stain footprint."
+        },
+        {
+          "title": "Split the work",
+          "detail": "One player can scrub the floor while another brings valuables to the counter. A teammate can pick up and sell an item you put down."
+        },
+        {
+          "title": "Call the pickup",
+          "detail": "The exit unlocks at 70%, 80% or 90% clean, depending on difficulty. Once someone calls it, the crew has 20 seconds to get back."
+        }
+      ]
+    },
+    "ko": {
+      "title": "현장을 청소하고 동료와 함께 탈출하기",
+      "summary": "1~4명이 위험한 현장을 청소하는 1인칭 협동 게임입니다. 어깨 위 미믹에 귀중품을 담고, 배가 떠나기 전까지 얼마나 더 챙길지 결정합니다.",
+      "context": "눈앞의 귀중품을 하나 더 팔지, 늦기 전에 동료를 데리러 갈지 선택해야 합니다. 미믹은 물건뿐 아니라 동료도 삼켜서 옮길 수 있습니다. 미믹 청소 협동이 주 모드이며 온라인 사물 숨바꼭질도 개발하고 있습니다.",
+      "workflow": [
+        {
+          "title": "항구에서 출발",
+          "detail": "출근 단말기에서 난이도를 고르고 표적을 향해 미믹 발사를 연습합니다. 혼자 플레이하면 처음부터 닦아야 할 얼룩 면적이 줄어듭니다."
+        },
+        {
+          "title": "현장에서 역할 나누기",
+          "detail": "한 명이 바닥을 닦는 동안 다른 사람은 귀중품을 운반합니다. 내가 내려놓은 물건을 동료가 주워 판매할 수도 있습니다."
+        },
+        {
+          "title": "남은 20초 판단하기",
+          "detail": "철수를 부를 수 있는 청소율은 쉬움 70%, 보통 80%, 어려움 90%입니다. 누군가 조작반을 누르면 출발까지 20초가 주어집니다."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "forma",
+    "en": {
+      "title": "One queue for photos, video, audio and documents.",
+      "summary": "A local batch converter for macOS and Windows. Drop different file types into the same list, apply shared settings and override a single row when it needs a different format.",
+      "context": "A game asset folder might contain a screen recording, a transparent icon and a sound effect. Forma shows the choices that make sense for each file, so a batch can keep the icon transparent and turn just the recording into a GIF.",
+      "workflow": [
+        {
+          "title": "Add a mixed folder",
+          "detail": "Forma identifies supported inputs locally and shows the filename, size and output choice on each row."
+        },
+        {
+          "title": "Check individual files",
+          "detail": "Preview a file, choose a shared preset and change the target on individual rows. Images with transparency have a restricted set of output formats."
+        },
+        {
+          "title": "Save a new copy",
+          "detail": "Convert the queue while keeping the originals. You can retry only the rows that failed."
+        }
+      ]
+    },
+    "ko": {
+      "title": "사진과 영상, 소리와 문서를 한 목록에서 변환",
+      "summary": "macOS와 Windows에서 쓰는 로컬 일괄 변환 앱입니다. 파일 종류가 섞여 있어도 공통 설정을 적용하고 필요한 행만 따로 바꿀 수 있습니다.",
+      "context": "게임 리소스를 정리할 때는 녹화 영상, 배경이 투명한 아이콘, 효과음이 한 폴더에 섞여 있습니다. Forma는 파일마다 가능한 출력 형식을 보여 줍니다. 아이콘의 투명도는 보존하면서 녹화 영상만 GIF로 바꿀 수 있습니다.",
+      "workflow": [
+        {
+          "title": "한꺼번에 추가",
+          "detail": "파일이나 폴더를 넣으면 기기 안에서 형식을 확인하고 이름, 용량, 출력 형식을 한 줄씩 표시합니다."
+        },
+        {
+          "title": "파일마다 설정",
+          "detail": "미리보기로 내용을 확인하고 공통 설정을 적용합니다. 투명 이미지에는 JPG 출력을 제한하고, 필요한 파일만 다른 형식으로 바꿀 수 있습니다."
+        },
+        {
+          "title": "원본과 따로 저장",
+          "detail": "목록을 한 번에 변환해 새 파일로 저장합니다. 일부만 실패하면 해당 행만 골라 다시 시도할 수 있습니다."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "folder-preview",
+    "en": {
+      "title": "Press Space to look inside a file or folder.",
+      "summary": "A Windows utility that previews the current File Explorer selection in a temporary window. Move between files, inspect a folder, then return to your selection.",
+      "context": "When filenames tell you little, opening each item in a different program makes it easy to lose your place. This viewer keeps folders, documents and media in a single window and leaves the default file associations alone.",
+      "workflow": [
+        {
+          "title": "Select an item",
+          "detail": "With focus in the Explorer file list, press Space to inspect a selection. Editing a filename leaves Space available for typing."
+        },
+        {
+          "title": "Browse in place",
+          "detail": "Step through neighboring files or enter a subfolder. Only the rows that fit the current view need to be drawn."
+        },
+        {
+          "title": "Return to Explorer",
+          "detail": "Press Space or Escape to close the viewer. The tray app continues to listen for the next eligible selection."
+        }
+      ]
+    },
+    "ko": {
+      "title": "탐색기에서 스페이스바로 파일과 폴더 미리보기",
+      "summary": "Windows 탐색기에서 선택한 항목을 임시 창으로 열어 보는 도구입니다. 파일을 넘겨 보거나 하위 폴더를 확인한 뒤 원래 작업으로 돌아갑니다.",
+      "context": "이름이 비슷한 자료를 하나씩 열면 프로그램이 바뀔 때마다 보던 위치를 잃기 쉽습니다. 기본 앱 연결을 건드리지 않고 한 창에서 폴더, 문서와 미디어를 확인할 수 있게 만들었습니다.",
+      "workflow": [
+        {
+          "title": "항목 선택",
+          "detail": "탐색기 파일 목록에 포커스가 있을 때 Space를 누릅니다. 이름을 고치는 중에는 스페이스바로 평소처럼 공백을 입력합니다."
+        },
+        {
+          "title": "창 안에서 탐색",
+          "detail": "옆 파일로 이동하거나 하위 폴더를 엽니다. 창 크기가 달라져도 선택한 항목이 보이도록 목록 위치를 맞춥니다."
+        },
+        {
+          "title": "탐색기로 복귀",
+          "detail": "Space나 Esc로 창을 닫으면 트레이 앱만 다음 입력을 기다립니다. 단축키는 트레이 메뉴에서 끌 수도 있습니다."
+        }
+      ]
+    }
+  },
+  {
     slug: 'placia',
     en: {
       title: 'Travel plans and photo memories, organized in one place.',
@@ -88,29 +211,6 @@ export const productProfiles = [
         { title: '공시 자료 준비', detail: 'SEC 공시 패키지를 오프라인 검증 파이프라인에 입력합니다.' },
         { title: '재무 정보 추출', detail: 'XBRL 관측값과 연결된 단위·보고기간을 읽어냅니다.' },
         { title: '연구 입력 보관', detail: '검증한 공시 자료를 후속 분석의 기초 자료로 남깁니다.' },
-      ],
-    },
-  },
-  {
-    slug: 'pack-job',
-    en: {
-      title: 'A cooperative heist built around what you can carry.',
-      summary: 'A Unity game project for one to four players, built around compressing objects, moving loot, and escaping police pursuit.',
-      context: 'PACK JOB explores a first-person cooperative heist in which handling objects is central to play. The reviewed work covers the design and implementation impact of compression, transport, item utility, and camera perspective. The following loop describes the intended game experience.',
-      workflow: [
-        { title: 'Compress objects', detail: 'The design lets players shrink objects to make them easier to transport.' },
-        { title: 'Move the loot', detail: 'Players coordinate carrying and deploying objects during the heist.' },
-        { title: 'Get away together', detail: 'Police pursuit and useful items shape the planned escape.' },
-      ],
-    },
-    ko: {
-      title: '물건을 압축하고 운반하며 함께 탈출하는 협동 게임',
-      summary: '1~4명이 물건을 압축해 옮기고 경찰의 추격을 피해 탈출하는 Unity 기반 게임 프로젝트입니다.',
-      context: 'PACK JOB은 물건을 다루는 행동을 중심에 둔 1인칭 협동 강탈 게임입니다. 확인한 작업은 압축·운반·아이템의 활용과 시점 전환에 대한 설계 및 구현 영향 분석입니다. 아래 흐름은 설계한 게임의 플레이 방식입니다.',
-      workflow: [
-        { title: '물건 압축', detail: '물건의 크기를 줄여 운반하기 쉽게 만드는 플레이를 설계합니다.' },
-        { title: '협력해서 운반', detail: '강탈 중에 물건을 나르고 펼쳐 쓰는 역할을 나눕니다.' },
-        { title: '함께 탈출', detail: '경찰의 추격에 대응하고 아이템을 활용하는 탈출 과정을 구상합니다.' },
       ],
     },
   },
