@@ -594,6 +594,40 @@ test('featured notes work with mouse, keyboard, deep links and the language swit
   }
 });
 
+test('a tap reveals the desk control without toggling the artwork or pinning it for a mouse', async () => {
+  for (const locale of ['en', 'ko']) {
+    for (const page of ['home', 'contact']) {
+      const { document, window } = await uiFixture(locale, page);
+      const image = document.querySelector('.pixel-art img');
+      const mode = document.querySelector('.art-mode');
+      const revealed = () => mode.classList.contains('tap-revealed');
+      const click = (target, pointerType) => {
+        const event = new window.Event('click', { bubbles: true });
+        Object.defineProperty(event, 'pointerType', { value: pointerType });
+        target.dispatchEvent(event);
+      };
+      assert.equal(revealed(), false);
+      click(image, 'mouse');
+      assert.equal(revealed(), false);
+      click(image, 'touch');
+      assert.equal(revealed(), true);
+      assert.equal(mode.getAttribute('aria-pressed'), 'false');
+      assert.equal(document.querySelector('.ascii').textContent, '');
+      click(document.querySelector('h1'), 'touch');
+      assert.equal(revealed(), false);
+
+      click(image, 'touch');
+      click(mode, 'touch');
+      assert.equal(revealed(), false);
+      click(document.querySelector('h1'), 'touch');
+      assert.equal(mode.getAttribute('aria-pressed'), 'true');
+      click(mode, 'touch');
+      assert.equal(mode.getAttribute('aria-pressed'), 'false');
+      assert.equal(revealed(), false);
+    }
+  }
+});
+
 test('the pixel desk toggles a decorative character layer without losing its alternative text', async () => {
   const { document } = await uiFixture('ko');
   const toggle = document.querySelector('.art-mode');

@@ -39,6 +39,13 @@
   const field = art?.querySelector('.ascii');
   if (art && mode instanceof HTMLButtonElement && field instanceof HTMLElement) {
     mode.hidden = false;
+    const image = art.querySelector('img');
+    // A completed tap reveals the control without activating it during a scroll.
+    document.addEventListener('click', (event) => {
+      const tapped = event.target === image &&
+        (event.pointerType === 'touch' || window.matchMedia('(hover: none)').matches);
+      mode.classList.toggle('tap-revealed', tapped);
+    });
     mode.addEventListener('click', () => {
       const active = art.classList.toggle('ascii-mode');
       mode.setAttribute('aria-pressed', String(active));

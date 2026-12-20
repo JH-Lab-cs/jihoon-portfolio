@@ -107,6 +107,14 @@ a:active { opacity: .84; }
   position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center;
   height: 33px; width: 35px; border: 1px solid #ffffff40; border-radius: 7px;
   background: #141429df; color: #fff; font-size: .82rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity .16s, color .16s, background-color .16s;
+}
+@media (hover: hover) {
+  .pixel-art:hover .art-mode { opacity: 1; pointer-events: auto; }
+}
+.art-mode:focus-visible, .art-mode.tap-revealed, .art-mode[aria-pressed="true"] {
+  opacity: 1; pointer-events: auto;
 }
 .art-mode:hover, .art-mode[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
 .hero h1 { margin: .32em 0 .38em; font-size: clamp(2.25rem, 4.15vw, 3.75rem); line-height: 1.14; font-weight: 700; letter-spacing: -.065em; }
