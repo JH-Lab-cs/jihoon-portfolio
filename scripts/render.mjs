@@ -1,5 +1,5 @@
 import { posix } from 'node:path';
-import { copy, contactEmail, github, locales } from '../content/site.mjs';
+import { copy, contactEmail, github, locales, role } from '../content/site.mjs';
 import { capabilities, investigations } from '../content/engineering.mjs';
 import { projects } from '../content/projects.mjs';
 import { productProfiles } from '../content/products.mjs';
@@ -138,6 +138,16 @@ function socials(locale) {
   </div>`;
 }
 
+/** @param {Project} project */
+function projectLanguages(project) {
+  return `<small class="project-languages">${project.languages.map(escapeHtml).join(' · ')}</small>`;
+}
+
+/** @param {Project} project */
+function projectStack(project) {
+  return [...project.languages, ...project.tags].map(escapeHtml).join(' · ');
+}
+
 /** @param {Project} project @param {Locale} locale */
 function featuredStory(project, locale) {
   const c = copy[locale];
@@ -161,12 +171,12 @@ function notes(locale) {
       </div>
     </div>
     ${featured.map((project, index) => {
-      const { slug, name, tags } = project;
+      const { slug, name } = project;
       const p = featuredStory(project, locale);
       return `<article id="note-${slug}" class="note-preview"${index ? ' hidden' : ''}>
         <a class="preview-art" href="${href(slug)}" aria-label="${escapeHtml(name)} — ${c.viewProject}">${coverImage(locale, 'home', project)}</a>
         <div class="note-body">
-          <p class="meta">${tags.map(escapeHtml).join(' · ')}</p>
+          <p class="meta">${projectStack(project)}</p>
           <h3>${escapeHtml(p.title)}</h3>
           <p>${escapeHtml(p.summary)}</p>
           <a class="text-link" href="${href(slug)}${p.anchor}">${escapeHtml(p.action)} ${icon.arr}</a>
@@ -207,7 +217,7 @@ function earlierWork(locale) {
     </div>
     <ul class="archive">${others.map((project) => `<li><a href="${href(project.slug)}">
       <strong>${escapeHtml(project.name)}</strong>
-      <span>${escapeHtml(productProfile(project, locale).title)}</span>${icon.arr}
+      <span>${escapeHtml(productProfile(project, locale).title)}</span>${projectLanguages(project)}${icon.arr}
     </a></li>`).join('')}</ul>
   </section>`;
 }
@@ -219,9 +229,9 @@ export function renderHome(locale) {
     <section class="hero container">
       ${deskImage(locale, 'home')}
       <div class="hero-copy">
-        <p class="kicker">Game &amp; Rust Developer</p>
+        <p class="kicker">${escapeHtml(role)}</p>
         <h1>${c.headline[0]}<br>${c.headline[1]}<span>.</span></h1>
-        <p class="intro">${c.intro}</p>
+        <p class="intro">${escapeHtml(c.intro)}</p>
         ${socials(locale)}
       </div>
     </section>
@@ -263,6 +273,7 @@ export function renderProjects(locale) {
               <p class="meta">${String(index + 1).padStart(2, '0')} / ${escapeHtml(project.category)}</p>
               <h3>${escapeHtml(project.name)}</h3>
               <p class="status">${escapeHtml(project[locale].status)}</p>
+              ${projectLanguages(project)}
             </div>
             <div class="project-copy">
               <h4>${escapeHtml(product.title)}</h4>
@@ -368,7 +379,7 @@ export function renderProject(locale, project) {
         <div class="case-sidebar-inner">
           <strong>${escapeHtml(project.name)}</strong>
           <dl>
-            <dt>${c.stack}</dt><dd>${project.tags.map(escapeHtml).join(' · ')}</dd>
+            <dt>${c.stack}</dt><dd>${projectStack(project)}</dd>
             <dt>${c.status}</dt><dd>${escapeHtml(p.status)}</dd>
             <dt>${c.process}</dt><dd>${editor ? c.editorProcess : c.processValue}</dd>
             ${editor ? `<dt>${c.basedOn}</dt><dd>${escapeHtml(editor.upstream)}</dd>` : ''}
@@ -413,9 +424,10 @@ export function renderContact(locale) {
     <section class="about container">
       ${deskImage(locale, 'contact')}
       <div>
-        <p class="kicker">Game &amp; Rust Developer</p>
+        <p class="kicker">${escapeHtml(role)}</p>
         <h1>${c.contactTitle}</h1>
-        <p class="intro">${c.contactIntro}</p>
+        <p class="intro">${escapeHtml(c.contactIntro)}</p>
+        <p class="intro">${escapeHtml(c.contactRecent)}</p>
         ${socials(locale)}
       </div>
     </section>

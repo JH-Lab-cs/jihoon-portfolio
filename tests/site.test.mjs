@@ -138,11 +138,13 @@ test('HTML text escaping prevents content from creating executable elements', ()
   const malicious = structuredClone(projects[0]);
   malicious.name = '<img src=x onerror=alert(1)>';
   malicious.en.title = '<img src=x onerror=alert(1)>';
+  malicious.languages = ['<img src=x onerror=alert(1)>'];
   malicious.en.overview = '<script>alert(1)</script>';
   const { document } = parseHTML(renderProject('en', malicious));
   assert.equal(document.querySelectorAll('script:not([src])').length, 0);
   assert.equal(document.querySelectorAll('[onerror]').length, 0);
   assert.ok(document.querySelector('h1').textContent.includes('<img'));
+  assert.ok(document.querySelector('.case-sidebar dd').textContent.includes('<img'));
 });
 
 test('project lists introduce each product and details separate the product from its engineering case', () => {
@@ -421,6 +423,52 @@ test('mobile menu closes on navigation, outside clicks, and desktop breakpoint c
     assert.equal(f.toggle.getAttribute('aria-expanded'), 'false');
   }
   assert.equal(f.document.querySelector('[data-current-year]').textContent, String(new Date().getFullYear()));
+});
+
+test('the profile distinguishes recent game and Rust work from earlier app and backend experience', () => {
+  for (const locale of ['en', 'ko']) {
+    const home = documents.get(pagePath(locale, 'home'));
+    const about = documents.get(pagePath(locale, 'contact'));
+    const listing = documents.get(pagePath(locale, 'projects'));
+    const ko = locale === 'ko';
+    assert.match(home.title, ko ? /소프트웨어 개발자/ : /Software Developer/);
+    for (const page of [home, about]) {
+      assert.equal(page.querySelector('.kicker').textContent, 'Software Developer');
+      assert.doesNotMatch(page.documentElement.textContent, /Game & Rust Developer/);
+    }
+    assert.match(home.querySelector('.hero .intro').textContent,
+      ko ? /Python.*TypeScript.*백엔드.*모바일.*요즘.*Unity.*PACK JOB.*Rust/ : /mobile.*Python.*TypeScript.*Right now.*PACK JOB.*Unity.*Rust/);
+    assert.equal(home.querySelector('#more-title').textContent, ko ? '이전 프로젝트' : 'Earlier projects');
+    assert.match(about.querySelector('.about').textContent.replace(/\s+/g, ' '),
+      /Placia.*Swift.*Kotlin.*TypeScript.*Resol Routine.*Dart.*Python.*PACK JOB.*Rust/);
+    assert.match(listing.querySelector('.page-heading').textContent, ko ? /최근.*Unity.*C#.*Rust.*모바일/ : /current.*Unity.*C#.*Rust.*mobile/);
+    assert.equal(home.querySelector('.note-preview:not([hidden])').id, 'note-pack-job');
+  }
+});
+
+test('project language lists stay consistent and separate from frameworks and platforms', () => {
+  const expected = {
+    'pack-job': ['C#'], forma: ['Rust'], 'folder-preview': ['Rust'],
+    'forma-photo': ['Rust'], 'forma-slides': ['Rust'], 'forma-write': ['Rust'],
+    placia: ['Swift', 'Kotlin', 'TypeScript'], whiskory: ['TypeScript'],
+    'resol-routine': ['Dart', 'Python'], 'quant-research': ['Python'], 'resol-math': ['Dart', 'Python'],
+  };
+  for (const locale of ['en', 'ko']) {
+    const home = documents.get(pagePath(locale, 'home'));
+    const listing = documents.get(pagePath(locale, 'projects'));
+    const languageText = (slug) => expected[slug].join(' · ');
+    assert.deepEqual([...home.querySelectorAll('.archive .project-languages')].map((e) => e.textContent), earlier.map(languageText));
+    for (const { slug, languages, tags } of projects) {
+      assert.deepEqual(languages, expected[slug]);
+      const allTags = [...languages, ...tags];
+      assert.equal(new Set(allTags).size, allTags.length);
+      const card = listing.querySelector(`.project-link[href="${slug}/index.html"]`);
+      assert.equal(card.querySelector('.project-languages').textContent, languageText(slug));
+      const detail = documents.get(pagePath(locale, slug));
+      assert.equal(detail.querySelector('.case-sidebar dd').textContent, allTags.join(' · '));
+      if (featured.includes(slug)) assert.equal(home.querySelector(`#note-${slug} .meta`).textContent, allTags.join(' · '));
+    }
+  }
 });
 
 test('the developer desk and the three featured notes have working static links before enhancement', () => {

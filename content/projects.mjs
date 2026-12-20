@@ -3,11 +3,8 @@ export const projects = [
     "slug": "pack-job",
     "name": "PACK JOB",
     "category": "CO-OP GAME",
-    "tags": [
-      "Unity",
-      "C#",
-      "Multiplayer"
-    ],
+    "languages": ["C#"],
+    "tags": ["Unity", "Multiplayer"],
     "kind": "case",
     "en": {
       "status": "In development",
@@ -40,12 +37,8 @@ export const projects = [
     "slug": "forma",
     "name": "Forma",
     "category": "DESKTOP APP",
-    "tags": [
-      "Rust",
-      "Iced",
-      "macOS",
-      "Windows"
-    ],
+    "languages": ["Rust"],
+    "tags": ["Iced", "macOS", "Windows"],
     "kind": "case",
     "en": {
       "status": "Personal build",
@@ -78,11 +71,8 @@ export const projects = [
     "slug": "folder-preview",
     "name": "folder preview",
     "category": "WINDOWS UTILITY",
-    "tags": [
-      "Rust",
-      "Win32",
-      "Iced"
-    ],
+    "languages": ["Rust"],
+    "tags": ["Win32", "Iced"],
     "kind": "case",
     "en": {
       "status": "Personal build",
@@ -115,12 +105,8 @@ export const projects = [
     "slug": "forma-photo",
     "name": "Forma Photo",
     "category": "IMAGE EDITOR",
-    "tags": [
-      "Rust",
-      "egui",
-      "PNG",
-      "PSD"
-    ],
+    "languages": ["Rust"],
+    "tags": ["egui", "PNG", "PSD"],
     "kind": "case",
     "en": {
       "status": "Personal build",
@@ -153,11 +139,8 @@ export const projects = [
     "slug": "forma-slides",
     "name": "Forma Slides",
     "category": "PRESENTATION EDITOR",
-    "tags": [
-      "Rust",
-      "egui",
-      "PPTX"
-    ],
+    "languages": ["Rust"],
+    "tags": ["egui", "PPTX"],
     "kind": "case",
     "en": {
       "status": "Personal build",
@@ -190,12 +173,8 @@ export const projects = [
     "slug": "forma-write",
     "name": "Forma Write",
     "category": "DOCUMENT EDITOR",
-    "tags": [
-      "Rust",
-      "egui",
-      "DOCX",
-      "JSON"
-    ],
+    "languages": ["Rust"],
+    "tags": ["egui", "DOCX", "JSON"],
     "kind": "case",
     "en": {
       "status": "Personal build",
@@ -229,11 +208,8 @@ export const projects = [
     "name": "Placia",
     "category": "TRAVEL & PRIVACY",
     "tone": "blue",
-    "tags": [
-      "PostgreSQL",
-      "TypeScript",
-      "Transactions"
-    ],
+    "languages": ["Swift", "Kotlin", "TypeScript"],
+    "tags": ["PostgreSQL"],
     "kind": "case",
     "flow": [
       "Identity",
@@ -274,11 +250,8 @@ export const projects = [
     "name": "Whiskory",
     "category": "WEB & MOBILE",
     "tone": "violet",
-    "tags": [
-      "Next.js",
-      "Firebase",
-      "React Native"
-    ],
+    "languages": ["TypeScript"],
+    "tags": ["Next.js", "Firebase", "React Native"],
     "kind": "case",
     "flow": [
       "Mobile app",
@@ -319,11 +292,8 @@ export const projects = [
     "name": "Resol Routine",
     "category": "LEARNING & SYNC",
     "tone": "green",
-    "tags": [
-      "Flutter",
-      "Python",
-      "PostgreSQL"
-    ],
+    "languages": ["Dart", "Python"],
+    "tags": ["Flutter", "PostgreSQL"],
     "kind": "case",
     "flow": [
       "Learning event",
@@ -364,11 +334,8 @@ export const projects = [
     "name": "Quant Research",
     "category": "DATA & VERIFICATION",
     "tone": "orange",
-    "tags": [
-      "Python",
-      "XBRL",
-      "Mutation testing"
-    ],
+    "languages": ["Python"],
+    "tags": ["XBRL", "Mutation testing"],
     "kind": "case",
     "flow": [
       "Filing",
@@ -409,11 +376,8 @@ export const projects = [
     "name": "Resol App — Math",
     "category": "ARCHIVED EXPLORATION",
     "tone": "gray",
-    "tags": [
-      "Python",
-      "PostgreSQL",
-      "Learning tools"
-    ],
+    "languages": ["Dart", "Python"],
+    "tags": ["Flutter", "PostgreSQL"],
     "kind": "archive",
     "flow": [
       "Explore",

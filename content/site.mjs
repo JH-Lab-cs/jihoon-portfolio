@@ -1,11 +1,12 @@
 export const contactEmail = 'dev.wlgns@gmail.com';
+export const role = 'Software Developer';
 export const github = 'https://github.com/JH-Lab-cs';
 export const locales = /** @type {const} */ (['en', 'ko']);
 
 export const copy = {
   "en": {
-    "siteTitle": "Jihoon Lee — Game & Rust Developer | JIHOON",
-    "description": "Jihoon Lee’s development notes on making PACK JOB in Unity, building Rust desktop apps and testing backend systems.",
+    "siteTitle": "Jihoon Lee — Software Developer | JIHOON",
+    "description": "Jihoon Lee’s software portfolio spans mobile apps, web services and backend systems. Recent projects include PACK JOB, a co-op game in Unity, and Rust desktop tools.",
     "skip": "Skip to content",
     "home": "Home",
     "menu": "Open menu",
@@ -20,7 +21,7 @@ export const copy = {
       "Hey, I’m ",
       "Jihoon"
     ],
-    "intro": "I’m building PACK JOB, a co-op cleanup game in Unity. I also build Rust tools for my own projects.",
+    "intro": "I’ve built mobile apps and written backends in Python and TypeScript. Right now I’m building PACK JOB, a co-op game in Unity, and desktop tools in Rust.",
     "deskAlt": "A developer in headphones, seen from behind at a desk overlooking the city at dusk.",
     "ascii": "ASCII view",
     "gameAlt": "PACK JOB — a cleaner and a wide-eyed chest mimic.",
@@ -32,7 +33,7 @@ export const copy = {
     "gameNotes": "Building co-op play",
     "gameNetwork": "Keeping the floor in sync",
     "allWork": "All projects",
-    "other": "More projects",
+    "other": "Earlier projects",
     "editors": "Forma editors",
     "editorsIntro": "Three open-source Rust editors I adapted for game development.",
     "editorProcess": "Personal edition · AI-assisted",
@@ -44,9 +45,10 @@ export const copy = {
     "localFilesDetail": "The bundled media tool accepts local files and pipes. I built it with networking disabled. Forma keeps presets and the theme in preferences, leaving out the file queue and source paths. Results are saved separately from the originals.",
     "viewProject": "View project",
     "workTitle": "Projects",
-    "workIntro": "My main project is PACK JOB, a first-person co-op cleanup game I’m building in Unity. My other projects include Rust desktop tools, mobile apps and backend systems.",
+    "workIntro": "My current focus is PACK JOB, a co-op cleanup game built with Unity and C#, alongside desktop tools written in Rust. My earlier work includes mobile apps, web services and data analysis.",
     "contactTitle": "Hi, I’m Jihoon Lee.",
-    "contactIntro": "I’m building PACK JOB in Unity. I designed the cleanup tools, the mimic that can carry a teammate, and the crew’s last 20 seconds before departure. I also built Forma in Rust to convert photos without uploading them and adapted three open-source editors for game development.",
+    "contactIntro": "I build mobile apps, web services and the backends behind them. For Placia, I used Swift on iOS, Kotlin on Android and TypeScript on the server. For Resol Routine, I built a Flutter app in Dart and a Python API to sync study records.",
+    "contactRecent": "I’m now building PACK JOB, a co-op cleanup game in Unity and C#. I also use Rust for desktop tools like Forma, which converts photos without uploading them.",
     "contactNote": "For questions about my work or opportunities to collaborate, email me.",
     "practiceTitle": "How I work",
     "practiceIntro": "I start with the moment a player or user would notice a problem. I use AI for implementation, debugging and review, then check the changes against the original behavior and record the limits of the tests.",
@@ -90,8 +92,8 @@ export const copy = {
     "inPage": "On this page"
   },
   "ko": {
-    "siteTitle": "이지훈 — 게임과 Rust 도구 개발 | JIHOON",
-    "description": "개발자 이지훈의 포트폴리오입니다. 협동 게임 PACK JOB과 Rust 데스크톱 앱, 백엔드 프로젝트에서 직접 내린 설계 결정과 검증 과정을 소개합니다.",
+    "siteTitle": "이지훈 — 소프트웨어 개발자 | JIHOON",
+    "description": "소프트웨어 개발자 이지훈의 포트폴리오입니다. 웹·모바일 앱과 백엔드를 개발해 왔고, 최근에는 Unity로 협동 게임 PACK JOB을, Rust로 데스크톱 도구를 만들고 있습니다.",
     "skip": "본문으로 바로가기",
     "home": "홈",
     "menu": "메뉴 열기",
@@ -106,7 +108,7 @@ export const copy = {
       "안녕하세요, ",
       "이지훈입니다"
     ],
-    "intro": "Unity로 협동 청소 게임 PACK JOB을 만들고 있어요. 직접 쓰는 도구는 Rust로 개발해요.",
+    "intro": "Python과 TypeScript로 백엔드를 개발하고 모바일 앱도 만들어 왔어요. 요즘은 Unity로 협동 게임 PACK JOB을 만들고 Rust로 데스크톱 도구를 개발해요.",
     "deskAlt": "해 질 무렵 도시가 내려다보이는 작업실에서 헤드폰을 끼고 코딩하는 개발자의 뒷모습.",
     "ascii": "문자 그래픽",
     "gameAlt": "PACK JOB 로고 옆에 청소부와 눈이 커다란 상자 미믹이 있는 캡슐 아트.",
@@ -118,7 +120,7 @@ export const copy = {
     "gameNotes": "협동 플레이 개발기",
     "gameNetwork": "청소 상태 동기화",
     "allWork": "전체 프로젝트",
-    "other": "다른 프로젝트",
+    "other": "이전 프로젝트",
     "editors": "Forma 편집 도구",
     "editorsIntro": "게임 개발에 맞게 기능을 더한 Rust 오픈소스 편집기 세 가지입니다.",
     "editorProcess": "개인용 수정판 · AI 활용",
@@ -130,9 +132,10 @@ export const copy = {
     "localFilesDetail": "변환에 쓰는 미디어 도구는 네트워크 기능을 끄고 로컬 파일과 파이프만 읽도록 빌드했습니다. 테마와 프리셋은 설정에 저장하지만 작업 목록과 원본 경로는 저장하지 않습니다. 원본은 그대로 두고, 변환한 파일은 사용자가 지정한 위치에 따로 저장합니다.",
     "viewProject": "프로젝트 보기",
     "workTitle": "프로젝트",
-    "workIntro": "대표작은 Unity로 개발 중인 1인칭 협동 청소 게임 PACK JOB입니다. 직접 쓰려고 만든 Rust 도구와 그동안 작업한 앱, 백엔드 프로젝트도 모았습니다.",
+    "workIntro": "최근에는 Unity와 C#으로 협동 청소 게임 PACK JOB을, Rust로 데스크톱 도구를 만들고 있습니다. 그보다 먼저 시작한 모바일 앱과 웹 서비스, 데이터 분석 프로젝트도 모았습니다.",
     "contactTitle": "안녕하세요, 이지훈입니다.",
-    "contactIntro": "Unity로 협동 청소 게임 PACK JOB을 개발하고 있습니다. 청소 도구로 얼룩을 지우는 순간부터 미믹에 동료를 태우고 배로 탈출하는 과정까지 구현했습니다. 개인 사진을 업로드 없이 변환하려고 Rust로 Forma를 만들었고, 오픈소스 편집기 세 개에 게임 개발용 기능도 더했습니다.",
+    "contactIntro": "웹과 모바일 앱, 백엔드를 개발해 왔습니다. 여행 앱 Placia는 iOS에 Swift, Android에 Kotlin, 서버에 TypeScript를 썼습니다. 영어 학습 앱 Resol Routine은 Dart와 Flutter로 만들고 학습 기록을 동기화하는 API는 Python으로 구현했습니다.",
+    "contactRecent": "요즘은 Unity와 C#으로 협동 청소 게임 PACK JOB을 개발하고 있습니다. 사진을 업로드 없이 변환하는 Forma처럼 직접 쓰는 데스크톱 도구는 Rust로 만듭니다.",
     "contactNote": "개발 관련 질문이나 협업 제안은 이메일로 보내 주세요.",
     "practiceTitle": "개발하는 방식",
     "practiceIntro": "사용자가 어느 순간 불편을 느끼는지부터 살펴봅니다. 구현과 디버깅, 코드 리뷰에 AI를 활용하고 변경 전후의 동작과 검증 범위를 기록합니다.",
