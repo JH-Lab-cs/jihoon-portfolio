@@ -113,7 +113,7 @@ a:active { opacity: .84; }
 @media (hover: hover) {
   .pixel-art:hover .art-mode { opacity: 1; pointer-events: auto; }
 }
-.art-mode:focus-visible, .art-mode.tap-revealed, .art-mode[aria-pressed="true"] {
+.art-mode:focus-visible, .art-mode.tap-revealed {
   opacity: 1; pointer-events: auto;
 }
 .art-mode:hover, .art-mode[aria-pressed="true"] { background: var(--accent); color: var(--paper); }

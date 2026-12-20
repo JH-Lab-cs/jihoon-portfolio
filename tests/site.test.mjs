@@ -594,6 +594,17 @@ test('featured notes work with mouse, keyboard, deep links and the language swit
   }
 });
 
+test('leaving the artwork hides the control in both modes', async () => {
+  const css = await readFile(new URL('../style.css', import.meta.url), 'utf8');
+  const rules = [...css.matchAll(/([^{}]*\.art-mode[^{}]*)\{([^{}]*)\}/g)];
+  const reveal = rules.filter(([, , body]) => /opacity:\s*1\b|pointer-events:\s*auto\b/.test(body))
+    .map(([, selector]) => selector).join(',');
+  assert.match(reveal, /\.pixel-art:hover\s+\.art-mode/);
+  assert.match(reveal, /\.art-mode:focus-visible/);
+  assert.match(reveal, /\.art-mode\.tap-revealed/);
+  assert.doesNotMatch(reveal, /aria-pressed|ascii-mode/);
+});
+
 test('a tap reveals the desk control without toggling the artwork or pinning it for a mouse', async () => {
   for (const locale of ['en', 'ko']) {
     for (const page of ['home', 'contact']) {

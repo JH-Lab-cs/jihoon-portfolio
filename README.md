@@ -86,9 +86,10 @@ The home and About pages share a dusk illustration with a railway that
 continues onto the developer's monitor. A separate pixel mimic sits beside
 the plant on the left windowsill. The overlay uses the illustration's
 1672 × 941 coordinates so both layers crop together on smaller screens.
-Hover over the artwork, tab to the control, or tap the picture to reveal
-the ASCII toggle. Tapping elsewhere dismisses it. While ASCII view is on,
-the toggle stays visible so visitors can restore the illustration.
+Hover over the artwork to reveal the ASCII toggle in either view. Moving
+the pointer away hides the button and keeps the current view. Keyboard
+users can tab to the button. On touchscreens, tap the picture to reveal
+the button each time.
 
 The PACK JOB project uses the game's supplied capsule art. Neither image
 is gameplay evidence. The Rust tool covers use the apps' own icons. Their screenshots
