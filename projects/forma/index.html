@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I often convert game icons to WebP and phone photos from HEIC to JPG. I built Forma so I could do that without sending unreleased artwork or photos containing personal information to a server.">
+  <meta name="description" content="I worried a hacked conversion site could leak personal information in my photos. I built Forma so I could convert photos on my computer without uploading them to a server.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -35,7 +35,7 @@
           <p class="kicker">DESKTOP APP</p>
           <h1>Forma</h1>
           <p class="case-product-title">Convert photos, video, audio and documents on your own computer.</p>
-          <p class="case-summary">I often convert game icons to WebP and phone photos from HEIC to JPG. I built Forma so I could do that without sending unreleased artwork or photos containing personal information to a server.</p>
+          <p class="case-summary">I worried a hacked conversion site could leak personal information in my photos. I built Forma so I could convert photos on my computer without uploading them to a server.</p>
           <div class="case-meta">
             <a class="text-link" href="#engineering">Read the dev notes <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#product-screens">See screenshots <span aria-hidden="true">↓</span></a>
@@ -63,7 +63,7 @@
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>One folder might hold a screen recording, a transparent icon and a sound effect. I can turn the recording into a GIF and keep the icon’s transparency in WebP, all in one queue. Forma identifies each file locally and offers formats that work for that input.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Add a mixed folder</h4><p>Forma identifies supported inputs locally and shows the filename, size and output choice on each row.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Check individual files</h4><p>Preview a file, choose a shared preset and change the target on individual rows. Images with transparency have a restricted set of output formats.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Save a new copy</h4><p>Forma checks a temporary output before saving a new copy in Converted by default. You can retry individual failed rows.</p></div></li></ol><nav class="editor-strip" id="forma-editors" aria-labelledby="editors-title">
+        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>I often convert game icons to WebP and HEIC photos from my phone to JPG. Forma runs on macOS and Windows and suggests formats for each file. In one batch I can turn a gameplay recording into a GIF and convert an icon to WebP while preserving its transparency.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Add a mixed folder</h4><p>Forma identifies supported inputs locally and shows the filename, size and output choice on each row.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Check individual files</h4><p>Preview a file, choose a shared preset and change the target on individual rows. Images with transparency have a restricted set of output formats.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Save a new copy</h4><p>Forma checks a temporary output before saving a new copy in Converted by default. You can retry individual failed rows.</p></div></li></ol><nav class="editor-strip" id="forma-editors" aria-labelledby="editors-title">
     <div>
       <h3 id="editors-title">Forma editors</h3>
       <p>Three open-source Rust editors I adapted for game development.</p>
@@ -86,8 +86,8 @@
   </nav></section><section class="product-screens case-section" id="product-screens"><h2>Screenshots</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../assets/screens/forma-queue.png" target="_blank" rel="noopener" aria-label="Six inputs, one conversion queue — Open full size"><img src="../../assets/screens/forma-queue.png" width="1120" height="728" alt="Forma in dark mode with images, video and audio in a queue and per-file format controls." loading="lazy" decoding="async"></a><figcaption><strong>Six inputs, one conversion queue</strong><p>Windows build under Wine with six sample files. The MOV row uses GIF while other rows retain their own formats.</p></figcaption></figure></div></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Forma — View project">Forma <span aria-hidden="true">↑</span></a> / Dev notes</p>
-          <h2>Why I built a converter that skips the upload</h2>
-          <p>I wanted game assets and personal photos to stay on my computer. I chose Rust to keep large batches responsive without filling memory with previews.</p>
+          <h2>Why I convert game art and photos locally</h2>
+          <p>I worried a hack could expose personal information in photos I uploaded. I built Forma to convert files locally and chose Rust to keep large batches fast and memory use low.</p>
           <h3 id="local-files">What Forma saves</h3><p>The bundled media tool accepts local files and pipes. I built it with networking disabled. Forma keeps presets and the theme in preferences, leaving out the file queue and source paths. Results are saved separately from the originals.</p>
           <h3 id="why-rust">Why Rust?</h3><p>With local conversion, large previews compete with the rest of the app for memory. I chose Rust so I could control how long those buffers lived and move decoding off the UI thread. I grouped up to 16 header reads at a time and sampled eligible PNGs one row at a time for previews. The measurements below compare two Rust builds.</p>
           <figure class="study">

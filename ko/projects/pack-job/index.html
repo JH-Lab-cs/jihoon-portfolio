@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="1~4명이 위험한 현장을 청소하는 1인칭 협동 게임입니다. 어깨 위 미믹에 귀중품을 담고, 배가 떠나기 전까지 얼마나 더 챙길지 결정합니다.">
+  <meta name="description" content="1~4명이 위험한 현장을 청소하고 배로 탈출하는 1인칭 게임을 만들고 있습니다. 어깨 위의 미믹이 귀중품은 물론 뒤처진 동료까지 통째로 삼켜 옮깁니다.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>PACK JOB — 현장을 청소하고 동료와 함께 탈출하기 | JIHOON</title>
+  <title>PACK JOB — 미믹과 함께하는 협동 청소 게임 | JIHOON</title>
   <link rel="alternate" hreflang="en" href="../../../projects/pack-job/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
@@ -34,10 +34,11 @@
         <div class="case-lead">
           <p class="kicker">CO-OP GAME</p>
           <h1>PACK JOB</h1>
-          <p class="case-product-title">현장을 청소하고 동료와 함께 탈출하기</p>
-          <p class="case-summary">1~4명이 위험한 현장을 청소하는 1인칭 협동 게임입니다. 어깨 위 미믹에 귀중품을 담고, 배가 떠나기 전까지 얼마나 더 챙길지 결정합니다.</p>
+          <p class="case-product-title">미믹과 함께하는 협동 청소 게임</p>
+          <p class="case-summary">1~4명이 위험한 현장을 청소하고 배로 탈출하는 1인칭 게임을 만들고 있습니다. 어깨 위의 미믹이 귀중품은 물론 뒤처진 동료까지 통째로 삼켜 옮깁니다.</p>
           <div class="case-meta">
-            <a class="text-link" href="#engineering">개발 노트 읽기 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#overview">한 판의 흐름 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#related-engineering">협동 플레이 개발기 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="cover-art capsule" data-cover="pack-job">
@@ -55,16 +56,46 @@
             <dt>개발 방식</dt><dd>개인 프로젝트 · AI 활용</dd>
           </dl>
           <nav class="case-toc" aria-label="이 페이지에서">
-            <a href="#overview">프로젝트 개요</a><a href="#engineering">기술 사례</a><a href="#implementation">구현 방식</a><a href="#verification">검증 결과</a><a href="#related-engineering">함께 풀어 본 문제들</a><a href="#boundary">확인한 범위와 한계</a>
+            <a href="#overview">한 판의 흐름</a><a href="#related-engineering">협동 플레이 개발기</a><a href="#engineering">청소 상태 동기화</a><a href="#implementation">구현 방식</a><a href="#verification">검증 결과</a><a href="#boundary">확인한 범위와 한계</a>
           </nav>
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>프로젝트 개요</h2><p>눈앞의 귀중품을 하나 더 팔지, 늦기 전에 동료를 데리러 갈지 선택해야 합니다. 미믹은 물건뿐 아니라 동료도 삼켜서 옮길 수 있습니다. 미믹 청소 협동이 주 모드이며 온라인 사물 숨바꼭질도 개발하고 있습니다.</p><h3>사용 흐름</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>항구에서 출발</h4><p>출근 단말기에서 난이도를 고르고 표적을 향해 미믹 발사를 연습합니다. 혼자 플레이하면 처음부터 닦아야 할 얼룩 면적이 줄어듭니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>현장에서 역할 나누기</h4><p>한 명이 바닥을 닦는 동안 다른 사람은 귀중품을 운반합니다. 내가 내려놓은 물건을 동료가 주워 판매할 수도 있습니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>남은 20초 판단하기</h4><p>철수를 부를 수 있는 청소율은 쉬움 70%, 보통 80%, 어려움 90%입니다. 누군가 조작반을 누르면 출발까지 20초가 주어집니다.</p></div></li></ol></section>
+        <section id="overview" class="case-section product-overview"><h2>한 판의 흐름</h2><p>배가 떠나기까지 20초. 눈앞의 귀중품을 하나 더 팔까요, 아직 돌아오지 않은 동료를 데리러 갈까요? 마지막 순간까지 팀원들과 상의할 일이 생기도록 청소와 운반, 탈출을 한 판에 엮었습니다. 협동 청소가 주 모드이고, 온라인 사물 숨바꼭질도 개발하고 있습니다.</p><h3>직접 구현한 게임 시스템</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>청소 도구로 얼룩 지우기</h4><p>대걸레와 스펀지, 고압 세척기로 바닥을 닦을 수 있게 만들었습니다. 혼자서도 감당할 수 있도록 시작할 때의 오염량을 협동 플레이의 60%로 맞췄습니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>미믹으로 물건과 동료 나르기</h4><p>미믹이 삼킨 귀중품을 바닥에 내려놓으면 동료가 주워 대신 팔 수 있습니다. 동료를 삼켰을 때는 가까이 내려주거나 멀리 발사할 수도 있습니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>남은 20초 안에 탈출하기</h4><p>청소율이 쉬움 70%, 보통 80%, 어려움 90%에 도달하면 배를 부를 수 있습니다. 출발할 때까지 청소와 판매를 계속할 수 있고, 미믹에 탄 동료도 함께 탈출합니다.</p></div></li></ol><figure class="study mimic-load" id="mimic-load">
+    <figcaption>미믹에 동료를 태울 자리가 있을까?</figcaption>
+    <p>미믹에 작은 귀중품 세 개를 담으면 다섯 칸 중 두 칸이 남습니다. 동료 한 명을 태우려면 세 칸이 필요합니다.</p>
+    <div class="cargo-slots" aria-hidden="true"><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span></span><span></span></div>
+    <details id="mimic-seat">
+      <summary>귀중품 하나를 내려놓으면?</summary>
+      <div class="cargo-slots" aria-hidden="true"><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span class="cargo-rider">동료 1명</span></div>
+      <p>두 개만 챙기면 동료 한 명을 태울 자리가 생깁니다. 두고 간 귀중품은 다른 팀원이 주워 팔 수도 있습니다.</p>
+    </details>
+  </figure></section>
+        <section class="related-engineering" id="related-engineering"><h2>협동 플레이 개발기</h2><article class="engineering-note" id="mimic-cargo"><h3>미믹이 뱉을 자리를 동료가 막았다면?</h3><dl><dt>상황</dt><dd>게스트가 귀중품을 삼킨 뒤 내려놓으려는 순간 동료가 앞을 가로막습니다. 먼저 보관함에서 꺼내면 배치 실패 시 원래 상태까지 되돌려야 합니다.</dd><dt>해결 방식</dt><dd>호스트가 물건을 놓을 공간부터 확인합니다. 자리가 막히면 원래 물건을 미믹 안에 그대로 둡니다. 빈 곳에 내려놓은 뒤에는 다른 플레이어가 집어 팔 수 있습니다.</dd><dt>확인 결과</dt><dd>호스트와 게스트가 삼키는 도중 조준을 끊고 다시 시도한 뒤, 막힌 곳과 빈 곳에 차례로 내려놓습니다. 판매한 사람만 한 번 정산받고 최초 수집자에게 중복 지급되지 않는지 확인했습니다.</dd></dl></article><article class="engineering-note" id="voice-doors"><h3>거리는 같은데 문을 열면 왜 더 잘 들릴까?</h3><dl><dt>상황</dt><dd>옆방의 동료가 열린 복도 끝의 동료보다 가까울 때가 있습니다. 거리만으로 계산하면 벽 뒤의 목소리가 오히려 더 또렷해집니다.</dd><dt>해결 방식</dt><dd>호스트가 현재 맵의 방과 출입구를 바탕으로 직선 경로, 열린 문을 통한 우회, 벽을 가로지르는 경로를 구분합니다. 출입구는 방 안의 좌표로 기록해 방이 회전하거나 이동해도 따라가게 했습니다.</dd><dt>확인 결과</dt><dd>로컬 멀티플레이에서 문을 닫고 열고 다시 닫자 합성 음성의 근거리 음량이 50% → 100% → 50%로 바뀌었습니다. 검수용 방 84종의 출입구 200곳을 대조했습니다. 실제 마이크 청취는 별도 검증 대상입니다.</dd></dl></article><article class="engineering-note" id="crew-bucket"><h3>물통을 들고 있던 동료가 쓰러지면</h3><dl><dt>상황</dt><dd>공용 물통을 든 동료가 죽거나 미믹에 타면 더 이상 움직일 수 없는 사람이 물통을 계속 들고 있는 상태가 남을 수 있습니다.</dd><dt>해결 방식</dt><dd>먼저 운반 상태를 풀고 안전하게 돌려놓을 곳을 찾습니다. 반환 지점이 모두 막혀도 동료에게 현재 상태를 보낼 수 있고 자리가 생기면 물통을 복구합니다.</dd><dt>확인 결과</dt><dd>모든 반환 지점을 막고 운반자가 사망하는 조건을 PlayMode에서 확인했습니다. 별도로 리팩터링 전후에 같은 초기 오염으로 계약 1,728건을 진행해 청소·판매·구매·정산 결과를 대조했습니다.</dd></dl></article></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="PACK JOB — 프로젝트 보기">PACK JOB <span aria-hidden="true">↑</span></a> / 개발 노트</p>
-          <h2>얼룩 다섯 칸을 22비트에 담는 법</h2>
-          <p>동료가 지운 얼룩이 내 화면에만 남지 않도록, 협동 청소 게임의 바닥 전체와 네 명의 상태를 1,024바이트에 담았습니다.</p>
+          <h2>동료가 닦은 바닥을 모두에게 똑같이 보여주려면</h2>
+          <p>동료가 방금 지운 얼룩이 내 화면에만 남아 있으면 둘이 같은 바닥을 또 닦게 됩니다. 이 문제를 풀기 위해 얼룩 다섯 칸을 22비트로 묶어, 네 명의 상태와 바닥 전체를 1,024바이트 안에 담았습니다.</p>
           <figure class="study" id="packet-budget">
     <figcaption>4인 플레이 정보를 한 번에 보내려면 몇 바이트가 필요할까?</figcaption>
     <div class="budget-controls" hidden>
@@ -85,7 +116,6 @@
     <p class="difference" aria-live="polite">104바이트 절약 · 한도까지 0바이트</p>
     <p>한도는 1,024바이트입니다. 헤더와 나머지 상태에 258바이트를 쓰고, 바닥 오염도를 두 방식으로 담을 때 필요한 크기를 비교했습니다. 맵 생성 규칙으로 계산한 상한은 1,392칸입니다.</p>
   </figure>
-          <div class="related-links"><a class="text-link" href="#mimic-cargo">미믹이 뱉을 자리를 동료가 막았다면? <span aria-hidden="true">↓</span></a><a class="text-link" href="#voice-doors">거리는 같은데 문을 열면 왜 더 잘 들릴까? <span aria-hidden="true">↓</span></a><a class="text-link" href="#crew-bucket">물통을 들고 있던 동료가 쓰러지면 <span aria-hidden="true">↓</span></a></div>
         </section>
         <section id="problem" class="case-section">
           <h2>어떤 문제가 있었나</h2>
@@ -106,7 +136,7 @@
           <div class="result-note">
             <strong>최대 구성에서 정확히 1,024바이트</strong><p>4인 기준 1,392칸의 오염도 766바이트와 나머지 상태 및 헤더 258바이트를 합한 값입니다. 한 칸에 5비트씩 할당하면 같은 데이터에 1,128바이트가 필요합니다.</p>
           </div><details class="implementation-evidence" id="implementation-evidence"><summary>구현과 테스트 근거</summary><p>맵 크기 상한과 전송 코드를 4인 PlayMode 테스트에 대조했습니다.</p><dl><dt><code>CleanupSitePlan.cs</code></dt><dd>오염도의 50단위 간격과 최대 1,392칸을 계산하는 규칙입니다.</dd><dt><code>CleanupCrewWire.cs</code></dt><dd>WriteDirt와 ReadDirt에서 비트 순서, 마지막 묶음의 크기와 유효성 검사를 확인할 수 있습니다.</dd><dt><code>SteamOnlineRecipientDatagrams.cs</code></dt><dd>외부 헤더를 포함한 패킷 한도를 1,024바이트로 설정합니다.</dd><dt><code>CleanupCrewProductPlayModeTests.cs</code></dt><dd>4인 상태를 썼다가 다시 읽는 검사, 유효하지 않은 상태, 물건을 내려놓을 자리가 막힌 경우를 다룹니다.</dd></dl><p class="evidence-boundary">2026년 12월 20일 기준 Unity 로컬 검사입니다.</p></details>
-        </section><section class="related-engineering" id="related-engineering"><h2>함께 풀어 본 문제들</h2><article class="engineering-note" id="mimic-cargo"><h3>미믹이 뱉을 자리를 동료가 막았다면?</h3><dl><dt>상황</dt><dd>게스트가 귀중품을 삼킨 뒤 내려놓으려는 순간 동료가 앞을 가로막습니다. 먼저 보관함에서 꺼내면 배치 실패 시 원래 상태까지 되돌려야 합니다.</dd><dt>해결 방식</dt><dd>호스트가 물건을 놓을 공간부터 확인합니다. 자리가 막히면 원래 물건을 미믹 안에 그대로 둡니다. 빈 곳에 내려놓은 뒤에는 다른 플레이어가 집어 팔 수 있습니다.</dd><dt>확인 결과</dt><dd>호스트와 게스트가 삼키는 도중 조준을 끊고 다시 시도한 뒤, 막힌 곳과 빈 곳에 차례로 내려놓습니다. 판매한 사람만 한 번 정산받고 최초 수집자에게 중복 지급되지 않는지 확인했습니다.</dd></dl></article><article class="engineering-note" id="voice-doors"><h3>거리는 같은데 문을 열면 왜 더 잘 들릴까?</h3><dl><dt>상황</dt><dd>옆방의 동료가 열린 복도 끝의 동료보다 가까울 때가 있습니다. 거리만으로 계산하면 벽 뒤의 목소리가 오히려 더 또렷해집니다.</dd><dt>해결 방식</dt><dd>호스트가 현재 맵의 방과 출입구를 바탕으로 직선 경로, 열린 문을 통한 우회, 벽을 가로지르는 경로를 구분합니다. 출입구는 방 안의 좌표로 기록해 방이 회전하거나 이동해도 따라가게 했습니다.</dd><dt>확인 결과</dt><dd>로컬 멀티플레이에서 문을 닫고 열고 다시 닫자 합성 음성의 근거리 음량이 50% → 100% → 50%로 바뀌었습니다. 검수용 방 84종의 출입구 200곳을 대조했습니다. 실제 마이크 청취는 별도 검증 대상입니다.</dd></dl></article><article class="engineering-note" id="crew-bucket"><h3>물통을 들고 있던 동료가 쓰러지면</h3><dl><dt>상황</dt><dd>공용 물통을 든 동료가 죽거나 미믹에 타면 더 이상 움직일 수 없는 사람이 물통을 계속 들고 있는 상태가 남을 수 있습니다.</dd><dt>해결 방식</dt><dd>먼저 운반 상태를 풀고 안전하게 돌려놓을 곳을 찾습니다. 반환 지점이 모두 막혀도 동료에게 현재 상태를 보낼 수 있고 자리가 생기면 물통을 복구합니다.</dd><dt>확인 결과</dt><dd>모든 반환 지점을 막고 운반자가 사망하는 조건을 PlayMode에서 확인했습니다. 별도로 리팩터링 전후에 같은 초기 오염으로 계약 1,728건을 진행해 청소·판매·구매·정산 결과를 대조했습니다.</dd></dl></article></section><section id="boundary" class="case-section">
+        </section><section id="boundary" class="case-section">
           <h2>확인한 범위와 한계</h2>
           <p>위 수치는 코드에 정의된 최대 크기로 계산했고, 직렬화 동작은 로컬에서 검증했습니다. 누락된 상태를 복구하려면 이후 정상 패킷이 도착해야 합니다. 실제 Steam 환경에서의 지연 시간과 전달률은 이 검사로 알 수 없습니다.</p>
         </section>

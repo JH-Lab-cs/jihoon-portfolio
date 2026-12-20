@@ -3,6 +3,26 @@ import { sprite } from '../content/media.mjs';
 /** @typedef {'en'|'ko'} Locale */
 
 /** @param {Locale} locale */
+export function mimicFigure(locale) {
+  const ko = locale === 'ko';
+  const treasure = `<span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span>`;
+  return `<figure class="study mimic-load" id="mimic-load">
+    <figcaption>${ko ? '미믹에 동료를 태울 자리가 있을까?' : 'Is there room in the mimic for a teammate?'}</figcaption>
+    <p>${ko ? '미믹에 작은 귀중품 세 개를 담으면 다섯 칸 중 두 칸이 남습니다. 동료 한 명을 태우려면 세 칸이 필요합니다.' : 'Three small valuables take up three of the mimic’s five slots. A teammate needs three free slots.'}</p>
+    <div class="cargo-slots" aria-hidden="true">${treasure.repeat(3)}<span></span><span></span></div>
+    <details id="mimic-seat">
+      <summary>${ko ? '귀중품 하나를 내려놓으면?' : 'What if you put one item down?'}</summary>
+      <div class="cargo-slots" aria-hidden="true">${treasure.repeat(2)}<span class="cargo-rider">${ko ? '동료 1명' : '1 teammate'}</span></div>
+      <p>${ko ? '두 개만 챙기면 동료 한 명을 태울 자리가 생깁니다. 두고 간 귀중품은 다른 팀원이 주워 팔 수도 있습니다.' : 'Keeping two leaves just enough space for a teammate. Someone else can pick up the item you dropped and sell it.'}</p>
+    </details>
+  </figure>`;
+}
+
+/** @param {Locale} locale */
 function packetFigure(locale) {
   const ko = locale === 'ko';
   const row = (/** @type {string} */ label, /** @type {number} */ size) => `

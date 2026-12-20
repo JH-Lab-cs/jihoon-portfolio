@@ -11,8 +11,8 @@ export const projects = [
     "kind": "case",
     "en": {
       "status": "In development",
-      "title": "Five dirty tiles in 22 bits",
-      "summary": "In my co-op cleanup game, one missed update can leave a stain on your screen. A single 1,024-byte packet can bring the whole floor back in sync.",
+      "title": "Keeping the floor in sync for the whole crew",
+      "summary": "If I can still see a stain my teammate just scrubbed away, we end up cleaning the same spot twice. I packed five dirt levels into 22 bits so the entire floor and all four players fit in one 1,024-byte update.",
       "problem": "Sending only the tiles that changed is cheap on a quiet floor. But if the update that clears a stain goes missing, a client can keep drawing it until another change arrives. Rejoining players also need a complete starting point. The crew packet has room for 1,024 bytes, including its header.",
       "decision": "I send a full copy of the dirt levels with each crew update. The host decides what each tool actually cleaned. Guests can rebuild the floor from a single valid snapshot of the current contract. Only the encoding of the dirt levels needs to change.",
       "implementation": "The simulation already uses 21 dirt levels per tile. A separate field needs five bits, leaving 11 unused values. Treating five adjacent entries as digits in base 21 gives 4,084,101 possible groups. All of them fit in 22 bits. This preserves every level while saving three bits per full group.",
@@ -24,8 +24,8 @@ export const projects = [
     },
     "ko": {
       "status": "개발 중",
-      "title": "얼룩 다섯 칸을 22비트에 담는 법",
-      "summary": "동료가 지운 얼룩이 내 화면에만 남지 않도록, 협동 청소 게임의 바닥 전체와 네 명의 상태를 1,024바이트에 담았습니다.",
+      "title": "동료가 닦은 바닥을 모두에게 똑같이 보여주려면",
+      "summary": "동료가 방금 지운 얼룩이 내 화면에만 남아 있으면 둘이 같은 바닥을 또 닦게 됩니다. 이 문제를 풀기 위해 얼룩 다섯 칸을 22비트로 묶어, 네 명의 상태와 바닥 전체를 1,024바이트 안에 담았습니다.",
       "problem": "바뀐 칸만 보내면 청소하는 사람이 적을 때는 전송량이 작습니다. 그런데 얼룩이 사라지는 순간의 패킷을 놓치면, 아무도 그 자리를 다시 닦지 않는 한 내 화면에 얼룩이 남을 수 있습니다. 재접속한 사람에게도 현재 바닥 전체를 알려 줘야 합니다. 헤더를 포함해 한 번에 보낼 수 있는 크기는 1,024바이트입니다.",
       "decision": "호스트가 각 도구로 얼마나 닦았는지 판정하고, 매번 모든 칸의 오염도를 함께 보냅니다. 게스트는 현재 계약에 맞는 상태를 한 번만 받아도 바닥을 복원할 수 있습니다. 문제는 청소 감각을 그대로 두고 전송 크기를 줄이는 일이었습니다.",
       "implementation": "게임에서 한 칸의 오염도는 이미 21단계입니다. 한 칸에 5비트를 쓰면 표현 가능한 32개 값 중 11개가 남습니다. 그래서 다섯 칸을 21진수의 다섯 자리로 묶었습니다. 가능한 조합은 4,084,101개로, 22비트 안에 전부 들어갑니다. 오염도를 한 단계도 버리지 않고 다섯 칸마다 3비트를 아낍니다.",
@@ -49,8 +49,8 @@ export const projects = [
     "kind": "case",
     "en": {
       "status": "Personal build",
-      "title": "Why I built a converter that skips the upload",
-      "summary": "I wanted game assets and personal photos to stay on my computer. I chose Rust to keep large batches responsive without filling memory with previews.",
+      "title": "Why I convert game art and photos locally",
+      "summary": "I worried a hack could expose personal information in photos I uploaded. I built Forma to convert files locally and chose Rust to keep large batches fast and memory use low.",
       "problem": "If you drop 100 images onto a converter, you need to see the filenames and choose an output format first. Starting a helper for each quick header read and decoding large images just to draw tiny previews made that first interaction expensive.",
       "decision": "I kept file inspection separate from rendering. The queue can use the metadata to pick formats, and the UI requests thumbnails for visible rows. Conversion still reads the original file at full quality.",
       "implementation": "One worker handles up to 16 short header checks per batch. The scheduler prioritizes inspection, then looks for missing thumbnails in the visible range. For large PNGs that support the fast path, it samples one scanline at a time instead of holding a full decoded image for a small preview.",
@@ -62,8 +62,8 @@ export const projects = [
     },
     "ko": {
       "status": "개인용 빌드",
-      "title": "업로드 없는 파일 변환기를 만든 이유",
-      "summary": "게임 이미지든 개인 사진이든 원본은 내 컴퓨터에 두고 싶었습니다. 여러 파일을 한꺼번에 변환할 때 처리 속도를 높이고 메모리 사용량을 줄이려고 Rust를 선택했습니다.",
+      "title": "게임 이미지와 사진을 로컬에서 변환하는 이유",
+      "summary": "변환 사이트가 해킹당해 사진 속 개인정보가 유출될까 걱정됐습니다. 그래서 업로드 없이 제 컴퓨터에서 돌아가는 Forma를 만들었습니다. 처리 속도를 높이고 메모리 사용량을 줄이려고 Rust를 선택했습니다.",
       "problem": "사진을 한꺼번에 넣으면 파일 형식을 판별하는 짧은 작업에도 보조 프로세스를 시작하는 비용이 반복됐습니다. 목록에 작게 표시할 이미지 한 장을 위해 큰 원본 전체를 메모리에 펼치는 일도 있었습니다. 파일 수가 늘수록 첫 조작이 늦어졌습니다.",
       "decision": "파일 정보 확인과 화면에 표시할 축소판 생성을 분리했습니다. 형식을 고르는 데 필요한 정보부터 읽고, 보이는 행의 축소판은 뒤에 채웁니다. 최종 변환은 원본 파일로 진행합니다.",
       "implementation": "한 프로세스에서 헤더를 최대 16개씩 읽습니다. 검사할 파일이 더 없으면 화면 범위 안에서 축소판이 필요한 행을 찾습니다. 조건에 맞는 대형 PNG는 한 줄씩 읽어 필요한 픽셀만 추려서 축소판을 만듭니다.",

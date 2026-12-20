@@ -41,7 +41,11 @@ Edit the source modules and commit the regenerated HTML together.
   interactive packet and rehearsal examples.
 
 On desktop the developer introduction and the selected project sit in two
-aligned rows. On narrow screens the artwork and copy stack. With JavaScript
+aligned rows. PACK JOB opens with the game itself on the homepage and About
+page. Its project page shows a round, the mimic's five slots and the co-op
+development notes before the network case study. Forma leads with the
+privacy concern that prompted local conversion, then explains the Rust
+implementation. On narrow screens the artwork and copy stack. With JavaScript
 disabled, the project tabs link directly to full articles and the packet
 comparison still shows the four-player calculation. The language switch
 keeps the current page and, with JavaScript, the selected note or section.
@@ -60,7 +64,9 @@ Tests cover both languages, the eleven product routes, both 404 pages, static
 asset boundaries, local links, keyboard behavior, all 1,392 sizes in the
 PACK JOB figure and the 49 selectable reading speeds in Forma Slides. The HTTP test starts a temporary server on `127.0.0.1:4174`.
 For visual review, check both homepages at a desktop width and a phone width,
-switch notes and languages, and follow each link into the engineering section.
+switch notes and languages, and follow each featured link. Check that the
+game opens at its introduction, the cargo example expands, and the tools
+open their respective notes.
 
 The `Verify and deploy portfolio` workflow runs the checks on pull requests
 and pushes to `main`. Only pushes to `main` and manual runs on `main` publish

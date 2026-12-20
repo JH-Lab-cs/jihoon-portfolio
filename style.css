@@ -300,6 +300,19 @@ code { font: .94em var(--mono); overflow-wrap: anywhere; }
 .study { padding: clamp(18px, 2.1vw, 30px); margin-top: 1.45em; background: var(--panel); border-radius: 12px; font-size: .93em; }
 .study p { font-size: .92em; line-height: 1.65; margin-top: 1em; }
 .study .difference { color: var(--accent); font-weight: 550; font-size: 1em; }
+.cargo-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4em; margin-top: 1em; max-width: 26em; }
+.cargo-slots span {
+  display: grid; place-items: center; background: var(--paper); min-height: 3.1em;
+  border: 1px dashed #64647d; border-radius: 6px;
+}
+.cargo-slots .cargo-item { background: #332c29; border: 1px solid #996534; }
+.cargo-item svg { width: 2em; max-width: 90%; }
+.cargo-slots .cargo-rider {
+  grid-column: span 3; color: #d9d3ff; background: #353050; border: 1px solid var(--accent);
+  font-weight: 600; text-align: center;
+}
+.mimic-load summary { color: var(--accent); margin-top: .65em; padding-block: .5em; min-height: 44px; }
+.mimic-load details .cargo-slots { margin-top: .35em; }
 .study :is(output, strong, td) { font-variant-numeric: tabular-nums; }
 .budget-row, .budget-controls { display: grid; align-items: center; grid-template-columns: 5.5em 1fr 4.7em; gap: 1em; margin-top: .5em; }
 .budget-row strong, output { text-align: right; font-weight: 550; white-space: nowrap; }

@@ -2,40 +2,40 @@ export const productProfiles = [
   {
     "slug": "pack-job",
     "en": {
-      "title": "Clean the site. Bring the crew home.",
-      "summary": "A first-person co-op game for one to four players. Clean a hazardous site, feed valuables to your shoulder mimic and decide how much to risk before the boat leaves.",
-      "context": "In PACK JOB a cleaning contract turns into a choice between an extra sale and making it back alive. A mimic can carry a valuable or even a teammate. The main mode is co-op cleanup. There’s also an online prop hide-and-seek mode.",
+      "title": "A co-op cleanup game with a hungry mimic",
+      "summary": "I’m building a first-person game for one to four players. Clean a hazardous site and get back to the boat. The mimic on your shoulder can swallow valuables or give a teammate a ride.",
+      "context": "The boat leaves in 20 seconds. Do you sell one more valuable or go back for a teammate? I tied cleaning, hauling and extraction together so the crew still has a decision to make in the final seconds. The main mode is co-op cleanup. I’m also developing online prop hide-and-seek.",
       "workflow": [
         {
-          "title": "Clock in at the harbor",
-          "detail": "Pick a difficulty at the terminal and try launching cargo with the mimic before the crew leaves. Solo contracts start with a smaller stain footprint."
+          "title": "Scrub the floor",
+          "detail": "I designed the cleaning tools so players could mop, scrub with a sponge or blast stains with a pressure washer. A solo player starts with 60% of the dirt a crew would face on the same job."
         },
         {
-          "title": "Split the work",
-          "detail": "One player can scrub the floor while another brings valuables to the counter. A teammate can pick up and sell an item you put down."
+          "title": "Carry cargo or a teammate",
+          "detail": "Your mimic can spit out a valuable for a teammate to pick up and sell. If it swallows a teammate, you can set them down nearby or launch them across the room."
         },
         {
-          "title": "Call the pickup",
-          "detail": "The exit unlocks at 70%, 80% or 90% clean, depending on difficulty. Once someone calls it, the crew has 20 seconds to get back."
+          "title": "Get back in 20 seconds",
+          "detail": "The crew can call the boat at 70% clean on easy, 80% on normal and 90% on hard. You can keep cleaning and selling until departure. A teammate riding in your mimic escapes with you."
         }
       ]
     },
     "ko": {
-      "title": "현장을 청소하고 동료와 함께 탈출하기",
-      "summary": "1~4명이 위험한 현장을 청소하는 1인칭 협동 게임입니다. 어깨 위 미믹에 귀중품을 담고, 배가 떠나기 전까지 얼마나 더 챙길지 결정합니다.",
-      "context": "눈앞의 귀중품을 하나 더 팔지, 늦기 전에 동료를 데리러 갈지 선택해야 합니다. 미믹은 물건뿐 아니라 동료도 삼켜서 옮길 수 있습니다. 미믹 청소 협동이 주 모드이며 온라인 사물 숨바꼭질도 개발하고 있습니다.",
+      "title": "미믹과 함께하는 협동 청소 게임",
+      "summary": "1~4명이 위험한 현장을 청소하고 배로 탈출하는 1인칭 게임을 만들고 있습니다. 어깨 위의 미믹이 귀중품은 물론 뒤처진 동료까지 통째로 삼켜 옮깁니다.",
+      "context": "배가 떠나기까지 20초. 눈앞의 귀중품을 하나 더 팔까요, 아직 돌아오지 않은 동료를 데리러 갈까요? 마지막 순간까지 팀원들과 상의할 일이 생기도록 청소와 운반, 탈출을 한 판에 엮었습니다. 협동 청소가 주 모드이고, 온라인 사물 숨바꼭질도 개발하고 있습니다.",
       "workflow": [
         {
-          "title": "항구에서 출발",
-          "detail": "출근 단말기에서 난이도를 고르고 표적을 향해 미믹 발사를 연습합니다. 혼자 플레이하면 처음부터 닦아야 할 얼룩 면적이 줄어듭니다."
+          "title": "청소 도구로 얼룩 지우기",
+          "detail": "대걸레와 스펀지, 고압 세척기로 바닥을 닦을 수 있게 만들었습니다. 혼자서도 감당할 수 있도록 시작할 때의 오염량을 협동 플레이의 60%로 맞췄습니다."
         },
         {
-          "title": "현장에서 역할 나누기",
-          "detail": "한 명이 바닥을 닦는 동안 다른 사람은 귀중품을 운반합니다. 내가 내려놓은 물건을 동료가 주워 판매할 수도 있습니다."
+          "title": "미믹으로 물건과 동료 나르기",
+          "detail": "미믹이 삼킨 귀중품을 바닥에 내려놓으면 동료가 주워 대신 팔 수 있습니다. 동료를 삼켰을 때는 가까이 내려주거나 멀리 발사할 수도 있습니다."
         },
         {
-          "title": "남은 20초 판단하기",
-          "detail": "철수를 부를 수 있는 청소율은 쉬움 70%, 보통 80%, 어려움 90%입니다. 누군가 조작반을 누르면 출발까지 20초가 주어집니다."
+          "title": "남은 20초 안에 탈출하기",
+          "detail": "청소율이 쉬움 70%, 보통 80%, 어려움 90%에 도달하면 배를 부를 수 있습니다. 출발할 때까지 청소와 판매를 계속할 수 있고, 미믹에 탄 동료도 함께 탈출합니다."
         }
       ]
     }
@@ -44,8 +44,8 @@ export const productProfiles = [
     "slug": "forma",
     "en": {
       "title": "Convert photos, video, audio and documents on your own computer.",
-      "summary": "I often convert game icons to WebP and phone photos from HEIC to JPG. I built Forma so I could do that without sending unreleased artwork or photos containing personal information to a server.",
-      "context": "One folder might hold a screen recording, a transparent icon and a sound effect. I can turn the recording into a GIF and keep the icon’s transparency in WebP, all in one queue. Forma identifies each file locally and offers formats that work for that input.",
+      "summary": "I worried a hacked conversion site could leak personal information in my photos. I built Forma so I could convert photos on my computer without uploading them to a server.",
+      "context": "I often convert game icons to WebP and HEIC photos from my phone to JPG. Forma runs on macOS and Windows and suggests formats for each file. In one batch I can turn a gameplay recording into a GIF and convert an icon to WebP while preserving its transparency.",
       "workflow": [
         {
           "title": "Add a mixed folder",
@@ -63,8 +63,8 @@ export const productProfiles = [
     },
     "ko": {
       "title": "사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환",
-      "summary": "게임을 만들 때는 아이콘을 WebP로, 일상에서는 휴대폰으로 찍은 HEIC 사진을 JPG로 바꿀 일이 많았습니다. 파일 형식만 바꾸려고 미공개 게임 이미지나 개인정보가 담긴 사진을 외부 서버에 올리기가 꺼려져서 Forma를 만들었습니다.",
-      "context": "macOS와 Windows에서 쓰는 로컬 변환기입니다. 게임을 녹화한 영상과 투명한 아이콘, 효과음이 한 폴더에 섞여 있어도 파일마다 맞는 형식을 고를 수 있습니다. 같은 목록에서 영상은 GIF로, 아이콘은 투명도를 유지한 WebP로 바꿉니다.",
+      "summary": "변환 사이트가 해킹당하면 제가 올린 사진 속 개인정보까지 유출될까 걱정됐습니다. 그래서 외부 서버에 사진을 올리지 않고 제 컴퓨터에서 바로 변환할 수 있는 Forma를 만들었습니다.",
+      "context": "게임을 만들 때는 아이콘을 WebP로, 일상에서는 휴대폰으로 찍은 HEIC 사진을 JPG로 자주 바꿨습니다. macOS와 Windows에서 쓰는 Forma는 파일마다 맞는 형식을 제안합니다. 한 번에 게임 녹화 영상은 GIF로, 아이콘은 투명도를 유지한 WebP로 바꿀 수 있습니다.",
       "workflow": [
         {
           "title": "한꺼번에 추가",

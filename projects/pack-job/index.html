@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A first-person co-op game for one to four players. Clean a hazardous site, feed valuables to your shoulder mimic and decide how much to risk before the boat leaves.">
+  <meta name="description" content="I’m building a first-person game for one to four players. Clean a hazardous site and get back to the boat. The mimic on your shoulder can swallow valuables or give a teammate a ride.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>PACK JOB — Clean the site. Bring the crew home. | JIHOON</title>
+  <title>PACK JOB — A co-op cleanup game with a hungry mimic | JIHOON</title>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/pack-job/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -34,10 +34,11 @@
         <div class="case-lead">
           <p class="kicker">CO-OP GAME</p>
           <h1>PACK JOB</h1>
-          <p class="case-product-title">Clean the site. Bring the crew home.</p>
-          <p class="case-summary">A first-person co-op game for one to four players. Clean a hazardous site, feed valuables to your shoulder mimic and decide how much to risk before the boat leaves.</p>
+          <p class="case-product-title">A co-op cleanup game with a hungry mimic</p>
+          <p class="case-summary">I’m building a first-person game for one to four players. Clean a hazardous site and get back to the boat. The mimic on your shoulder can swallow valuables or give a teammate a ride.</p>
           <div class="case-meta">
-            <a class="text-link" href="#engineering">Read the dev notes <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#overview">How a round plays out <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#related-engineering">Building co-op play <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="cover-art capsule" data-cover="pack-job">
@@ -55,16 +56,46 @@
             <dt>Development</dt><dd>Independent · AI-assisted</dd>
           </dl>
           <nav class="case-toc" aria-label="On this page">
-            <a href="#overview">Overview</a><a href="#engineering">Engineering</a><a href="#implementation">Implementation</a><a href="#verification">Verification</a><a href="#related-engineering">Other problems I worked through</a><a href="#boundary">Scope and limits</a>
+            <a href="#overview">How a round plays out</a><a href="#related-engineering">Building co-op play</a><a href="#engineering">Keeping the floor in sync</a><a href="#implementation">Implementation</a><a href="#verification">Verification</a><a href="#boundary">Scope and limits</a>
           </nav>
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>In PACK JOB a cleaning contract turns into a choice between an extra sale and making it back alive. A mimic can carry a valuable or even a teammate. The main mode is co-op cleanup. There’s also an online prop hide-and-seek mode.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Clock in at the harbor</h4><p>Pick a difficulty at the terminal and try launching cargo with the mimic before the crew leaves. Solo contracts start with a smaller stain footprint.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Split the work</h4><p>One player can scrub the floor while another brings valuables to the counter. A teammate can pick up and sell an item you put down.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Call the pickup</h4><p>The exit unlocks at 70%, 80% or 90% clean, depending on difficulty. Once someone calls it, the crew has 20 seconds to get back.</p></div></li></ol></section>
+        <section id="overview" class="case-section product-overview"><h2>How a round plays out</h2><p>The boat leaves in 20 seconds. Do you sell one more valuable or go back for a teammate? I tied cleaning, hauling and extraction together so the crew still has a decision to make in the final seconds. The main mode is co-op cleanup. I’m also developing online prop hide-and-seek.</p><h3>Gameplay systems I built</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Scrub the floor</h4><p>I designed the cleaning tools so players could mop, scrub with a sponge or blast stains with a pressure washer. A solo player starts with 60% of the dirt a crew would face on the same job.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Carry cargo or a teammate</h4><p>Your mimic can spit out a valuable for a teammate to pick up and sell. If it swallows a teammate, you can set them down nearby or launch them across the room.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Get back in 20 seconds</h4><p>The crew can call the boat at 70% clean on easy, 80% on normal and 90% on hard. You can keep cleaning and selling until departure. A teammate riding in your mimic escapes with you.</p></div></li></ol><figure class="study mimic-load" id="mimic-load">
+    <figcaption>Is there room in the mimic for a teammate?</figcaption>
+    <p>Three small valuables take up three of the mimic’s five slots. A teammate needs three free slots.</p>
+    <div class="cargo-slots" aria-hidden="true"><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span></span><span></span></div>
+    <details id="mimic-seat">
+      <summary>What if you put one item down?</summary>
+      <div class="cargo-slots" aria-hidden="true"><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span class="cargo-item"><svg viewBox="0 0 24 18" fill="none">
+    <path fill="#b16d30" d="M2 10h20v5H2z"/><path fill="#f3ae3b" d="M4 6h16v2h2v5H2V8h2z"/>
+    <path fill="#ffe19a" d="M6 3h12v2h2v3H4V5h2z"/><path fill="#fff5d5" d="M7 4h6v2H7z"/>
+    <path fill="#d98a31" d="M16 8h4v4h-4z"/>
+  </svg></span><span class="cargo-rider">1 teammate</span></div>
+      <p>Keeping two leaves just enough space for a teammate. Someone else can pick up the item you dropped and sell it.</p>
+    </details>
+  </figure></section>
+        <section class="related-engineering" id="related-engineering"><h2>Building co-op play</h2><article class="engineering-note" id="mimic-cargo"><h3>What if the mimic has nowhere to spit out an item?</h3><dl><dt>Situation</dt><dd>A guest swallows a valuable. A teammate steps in front of them just as they press release. Removing the item first would leave the host trying to undo a failed placement.</dd><dt>Decision</dt><dd>I check the proposed spot before changing ownership. If it is occupied, the same item stays in the mimic. If the spot is clear, the original item returns to the floor and another player can sell it.</dd><dt>Check</dt><dd>A host and a guest interrupt the swallow, retry it, attempt a blocked release and then use an open spot. The sale credits the seller once. The first collector receives no duplicate payout.</dd></dl></article><article class="engineering-note" id="voice-doors"><h3>Same distance, different sides of a door</h3><dl><dt>Situation</dt><dd>A player in the next room can be closer than someone down an open hallway. A distance check alone would make the player behind the wall sound clearer.</dd><dt>Decision</dt><dd>The host uses the active rooms and doorways to distinguish a clear path, an open detour and intervening walls. Room-local doorway coordinates follow a room when it rotates or moves.</dd><dt>Check</dt><dd>In local multiplayer a synthetic voice at close range went from 50% to 100% and back to 50% as a door opened and closed. Checks covered 200 entrances across 84 room variants. These were test assemblies, with live microphone testing still pending.</dd></dl></article><article class="engineering-note" id="crew-bucket"><h3>When the bucket carrier leaves the floor</h3><dl><dt>Situation</dt><dd>If a player dies or rides in a mimic while holding the shared bucket, the crew can receive a state in which an unavailable player still owns it.</dd><dt>Decision</dt><dd>I release the carrier before looking for a safe return spot. If every spot is occupied, the crew can still receive updates. The bucket recovers when a spot opens.</dd><dt>Check</dt><dd>A PlayMode case occupies every return spot when the carrier dies. A separate comparison replayed 1,728 contracts from matching dirt states and compared cleaning, sale, purchase and payout results during the refactor.</dd></dl></article></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="PACK JOB — View project">PACK JOB <span aria-hidden="true">↑</span></a> / Dev notes</p>
-          <h2>Five dirty tiles in 22 bits</h2>
-          <p>In my co-op cleanup game, one missed update can leave a stain on your screen. A single 1,024-byte packet can bring the whole floor back in sync.</p>
+          <h2>Keeping the floor in sync for the whole crew</h2>
+          <p>If I can still see a stain my teammate just scrubbed away, we end up cleaning the same spot twice. I packed five dirt levels into 22 bits so the entire floor and all four players fit in one 1,024-byte update.</p>
           <figure class="study" id="packet-budget">
     <figcaption>How large is one four-player snapshot?</figcaption>
     <div class="budget-controls" hidden>
@@ -85,7 +116,6 @@
     <p class="difference" aria-live="polite">104 B saved · 0 B left</p>
     <p>The limit is 1,024 bytes. Both calculations include 258 bytes of headers and other state. The layout formula allows up to 1,392 tiles.</p>
   </figure>
-          <div class="related-links"><a class="text-link" href="#mimic-cargo">What if the mimic has nowhere to spit out an item? <span aria-hidden="true">↓</span></a><a class="text-link" href="#voice-doors">Same distance, different sides of a door <span aria-hidden="true">↓</span></a><a class="text-link" href="#crew-bucket">When the bucket carrier leaves the floor <span aria-hidden="true">↓</span></a></div>
         </section>
         <section id="problem" class="case-section">
           <h2>What went wrong</h2>
@@ -106,7 +136,7 @@
           <div class="result-note">
             <strong>1,024 bytes at the layout limit</strong><p>For 1,392 tiles and four players, 766 bytes of dirt data plus 258 bytes of other state and headers fit exactly. Individual five-bit fields would require 1,128 bytes in total.</p>
           </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>I checked the serializer against the layout limits and the four-player PlayMode test.</p><dl><dt><code>CleanupSitePlan.cs</code></dt><dd>Defines the 50-unit density step and the maximum of 1,392 cells.</dd><dt><code>CleanupCrewWire.cs</code></dt><dd>WriteDirt and ReadDirt specify the bit order, final group and validity checks.</dd><dt><code>SteamOnlineRecipientDatagrams.cs</code></dt><dd>Limits the packet, including its outer header, to 1,024 bytes.</dd><dt><code>CleanupCrewProductPlayModeTests.cs</code></dt><dd>Covers the four-player round trip, invalid state and releasing stored cargo into occupied space.</dd></dl><p class="evidence-boundary">Local Unity verification · December 20, 2026.</p></details>
-        </section><section class="related-engineering" id="related-engineering"><h2>Other problems I worked through</h2><article class="engineering-note" id="mimic-cargo"><h3>What if the mimic has nowhere to spit out an item?</h3><dl><dt>Situation</dt><dd>A guest swallows a valuable. A teammate steps in front of them just as they press release. Removing the item first would leave the host trying to undo a failed placement.</dd><dt>Decision</dt><dd>I check the proposed spot before changing ownership. If it is occupied, the same item stays in the mimic. If the spot is clear, the original item returns to the floor and another player can sell it.</dd><dt>Check</dt><dd>A host and a guest interrupt the swallow, retry it, attempt a blocked release and then use an open spot. The sale credits the seller once. The first collector receives no duplicate payout.</dd></dl></article><article class="engineering-note" id="voice-doors"><h3>Same distance, different sides of a door</h3><dl><dt>Situation</dt><dd>A player in the next room can be closer than someone down an open hallway. A distance check alone would make the player behind the wall sound clearer.</dd><dt>Decision</dt><dd>The host uses the active rooms and doorways to distinguish a clear path, an open detour and intervening walls. Room-local doorway coordinates follow a room when it rotates or moves.</dd><dt>Check</dt><dd>In local multiplayer a synthetic voice at close range went from 50% to 100% and back to 50% as a door opened and closed. Checks covered 200 entrances across 84 room variants. These were test assemblies, with live microphone testing still pending.</dd></dl></article><article class="engineering-note" id="crew-bucket"><h3>When the bucket carrier leaves the floor</h3><dl><dt>Situation</dt><dd>If a player dies or rides in a mimic while holding the shared bucket, the crew can receive a state in which an unavailable player still owns it.</dd><dt>Decision</dt><dd>I release the carrier before looking for a safe return spot. If every spot is occupied, the crew can still receive updates. The bucket recovers when a spot opens.</dd><dt>Check</dt><dd>A PlayMode case occupies every return spot when the carrier dies. A separate comparison replayed 1,728 contracts from matching dirt states and compared cleaning, sale, purchase and payout results during the refactor.</dd></dl></article></section><section id="boundary" class="case-section">
+        </section><section id="boundary" class="case-section">
           <h2>Scope and limits</h2>
           <p>This is a size calculation and a local serialization test. A full snapshot repairs dropped dirt updates once a valid packet arrives. It cannot guarantee delivery or prove live Steam performance.</p>
         </section>
