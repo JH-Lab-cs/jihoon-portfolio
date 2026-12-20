@@ -1,3 +1,5 @@
+import { sprite } from '../content/media.mjs';
+
 /** @typedef {'en'|'ko'} Locale */
 
 /** @param {Locale} locale */
@@ -57,10 +59,71 @@ function previewFigure(locale) {
   </figure>`;
 }
 
-/** @param {string} slug @param {Locale} locale */
-export function engineeringFigure(slug, locale) {
+/** @param {Locale} locale @param {(path: string) => string} asset */
+function spriteFigure(locale, asset) {
+  const ko = locale === 'ko';
+  return `<figure class="study" id="sprite-example">
+    <figcaption>${ko ? '기름병 하나를 원래 칸에 다시 놓기' : 'Placing a bottle back in its cell'}</figcaption>
+    <div class="sprite-demo">
+      <div class="sprite-cell"><img src="${asset(sprite)}" width="104" height="138" loading="lazy" alt="${ko ? '투명한 여백을 잘라낸 등불 기름 아이콘' : 'Cropped lamp oil bottle'}"></div>
+      <div>
+        <dl>
+          <dt>${ko ? '원래 칸' : 'Original cell'}</dt><dd>192 × 192 px</dd>
+          <dt>${ko ? '저장한 PNG' : 'Cropped PNG'}</dt><dd>104 × 138 px</dd>
+          <dt>${ko ? '왼쪽 위에서 이동한 거리' : 'Offset from the top left'}</dt><dd>x = 44, y = 24</dd>
+        </dl>
+        <label><input type="checkbox" checked>${ko ? '원래 칸 표시' : 'Show the original cell'}</label>
+      </div>
+    </div>
+    <p>${ko ? '예제에서 내보낸 첫 번째 PNG입니다. 보라색 점선은 잘라낸 그림의 경계입니다.' : 'The first PNG from the sample export. The purple outline marks the cropped bounds.'}</p>
+  </figure>`;
+}
+
+/** @param {Locale} locale */
+function rehearsalFigure(locale) {
+  const ko = locale === 'ko';
+  return `<figure class="study" id="rehearsal" data-characters="193">
+    <figcaption>${ko ? '다섯 장의 대본을 읽는 데 걸리는 시간' : 'How long will five slides take to read?'}</figcaption>
+    <div class="reading-rate" hidden>
+      <label for="reading-speed">${ko ? '분당 글자 수' : 'Characters per minute'}</label>
+      <input type="range" id="reading-speed" min="120" max="600" step="10" value="300">
+      <span>300</span>
+    </div>
+    <div class="duration"><span>${ko ? '대본 193자' : '193 characters'}</span>
+      <output for="reading-speed" aria-label="${ko ? '예상 낭독 시간' : 'Estimated reading time'}">${ko ? '39초' : '39 sec'}</output>
+    </div>
+    <p>${ko ? '예제의 발표자 노트에서 공백과 숨긴 장을 뺐습니다. 실제 발표 중에 쉬거나 시연하는 시간은 따로 잡아야 합니다.' : 'The estimate skips whitespace and hidden slides. Allow extra time for pauses and demonstrations.'}</p>
+  </figure>`;
+}
+
+/** @param {Locale} locale */
+function dialogueFigure(locale) {
+  const ko = locale === 'ko';
+  return `<figure class="study dialogue" id="dialogue-example">
+    <figcaption>${ko ? '같은 ID를 쓴 두 문단' : 'Two paragraphs with the same ID'}</figcaption>
+    <p>${ko ? '3문단' : 'Paragraph 3'}</p>
+    <code lang="ko">garden.001 | 여울 | 여기, 바닥을 비춰 봐.</code>
+    <p>${ko ? '8문단' : 'Paragraph 8'}</p>
+    <code lang="ko"><mark>garden.001</mark> | 여울 | 저건 우리 그림자야.</code>
+    <details id="dialogue-fix">
+      <summary>${ko ? '중복을 고친 뒤의 JSON 보기' : 'See the corrected JSON entry'}</summary>
+      <p>${ko ? '마지막 줄의 ID를 bridge.002로 되돌리면 다섯 줄을 모두 내보낼 수 있습니다. 배열의 마지막 항목입니다.' : 'Restoring bridge.002 lets all five lines export. This is the last entry in the array.'}</p>
+      <pre><code>{
+  "id": "bridge.002",
+  "speaker": "여울",
+  "text": "저건 우리 그림자야."
+}</code></pre>
+    </details>
+  </figure>`;
+}
+
+/** @param {string} slug @param {Locale} locale @param {(path: string) => string} asset */
+export function engineeringFigure(slug, locale, asset) {
   if (slug === 'pack-job') return packetFigure(locale);
   if (slug === 'forma') return formaFigure(locale);
   if (slug === 'folder-preview') return previewFigure(locale);
+  if (slug === 'forma-photo') return spriteFigure(locale, asset);
+  if (slug === 'forma-slides') return rehearsalFigure(locale);
+  if (slug === 'forma-write') return dialogueFigure(locale);
   return '';
 }

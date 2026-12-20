@@ -43,9 +43,9 @@ export const productProfiles = [
   {
     "slug": "forma",
     "en": {
-      "title": "One queue for photos, video, audio and documents.",
-      "summary": "A local batch converter for macOS and Windows. Drop different file types into the same list, apply shared settings and override a single row when it needs a different format.",
-      "context": "A game asset folder might contain a screen recording, a transparent icon and a sound effect. Forma shows the choices that make sense for each file, so a batch can keep the icon transparent and turn just the recording into a GIF.",
+      "title": "Convert photos, video, audio and documents on your own computer.",
+      "summary": "I often convert game icons to WebP and phone photos from HEIC to JPG. I built Forma so I could do that without sending unreleased artwork or photos containing personal information to a server.",
+      "context": "One folder might hold a screen recording, a transparent icon and a sound effect. I can turn the recording into a GIF and keep the icon’s transparency in WebP, all in one queue. Forma identifies each file locally and offers formats that work for that input.",
       "workflow": [
         {
           "title": "Add a mixed folder",
@@ -57,14 +57,14 @@ export const productProfiles = [
         },
         {
           "title": "Save a new copy",
-          "detail": "Convert the queue while keeping the originals. You can retry only the rows that failed."
+          "detail": "Forma checks a temporary output before saving a new copy in Converted by default. You can retry individual failed rows."
         }
       ]
     },
     "ko": {
-      "title": "사진과 영상, 소리와 문서를 한 목록에서 변환",
-      "summary": "macOS와 Windows에서 쓰는 로컬 일괄 변환 앱입니다. 파일 종류가 섞여 있어도 공통 설정을 적용하고 필요한 행만 따로 바꿀 수 있습니다.",
-      "context": "게임 리소스를 정리할 때는 녹화 영상, 배경이 투명한 아이콘, 효과음이 한 폴더에 섞여 있습니다. Forma는 파일마다 가능한 출력 형식을 보여 줍니다. 아이콘의 투명도는 보존하면서 녹화 영상만 GIF로 바꿀 수 있습니다.",
+      "title": "사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환",
+      "summary": "게임을 만들 때는 아이콘을 WebP로, 일상에서는 휴대폰으로 찍은 HEIC 사진을 JPG로 바꿀 일이 많았습니다. 파일 형식만 바꾸려고 미공개 게임 이미지나 개인정보가 담긴 사진을 외부 서버에 올리기가 꺼려져서 Forma를 만들었습니다.",
+      "context": "macOS와 Windows에서 쓰는 로컬 변환기입니다. 게임을 녹화한 영상과 투명한 아이콘, 효과음이 한 폴더에 섞여 있어도 파일마다 맞는 형식을 고를 수 있습니다. 같은 목록에서 영상은 GIF로, 아이콘은 투명도를 유지한 WebP로 바꿉니다.",
       "workflow": [
         {
           "title": "한꺼번에 추가",
@@ -76,7 +76,7 @@ export const productProfiles = [
         },
         {
           "title": "원본과 따로 저장",
-          "detail": "목록을 한 번에 변환해 새 파일로 저장합니다. 일부만 실패하면 해당 행만 골라 다시 시도할 수 있습니다."
+          "detail": "임시 결과를 검사한 뒤 기본 폴더인 Converted에 새 파일로 저장합니다. 실패한 항목만 다시 시도할 수 있습니다."
         }
       ]
     }
@@ -118,6 +118,129 @@ export const productProfiles = [
         {
           "title": "탐색기로 복귀",
           "detail": "Space나 Esc로 창을 닫으면 트레이 앱만 다음 입력을 기다립니다. 단축키는 트레이 메뉴에서 끌 수도 있습니다."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "forma-photo",
+    "en": {
+      "title": "Cut a sprite sheet into game-ready images.",
+      "summary": "I wanted to edit one item on a sheet without disturbing the rest. I added a game image panel to PhotoCraft so I could split the sheet into layers or export individual PNGs with their original positions.",
+      "context": "PhotoCraft 0.24.6 provides the Rust image engine, layer editor and PSD support. My changes add transparent canvas presets, a grid preview and two ways to extract sprites. The original document stays open with its edit history intact.",
+      "workflow": [
+        {
+          "title": "Choose a grid",
+          "detail": "Open the six-item sample or your own sheet. Set the rows and columns and preview cell boundaries over the canvas."
+        },
+        {
+          "title": "Edit one item",
+          "detail": "Copy each cell into its own layer in a new document. Changing an item leaves the source untouched."
+        },
+        {
+          "title": "Export PNGs",
+          "detail": "Trim fully transparent edges and save the PNGs with a sprites.json file that records where each piece belongs."
+        }
+      ]
+    },
+    "ko": {
+      "title": "아이템 시트 한 장을 레이어와 PNG로 나누기",
+      "summary": "아이템을 한 장에 모아 그려도 게임에서는 한 개씩 씁니다. 매번 영역을 선택해 복사하고 여백을 자르는 일을 줄이려고 PhotoCraft에 게임 이미지 도구를 추가했습니다.",
+      "context": "PhotoCraft 0.24.6의 Rust 이미지 엔진과 레이어 편집, PSD 입출력을 활용했습니다. 여기에 게임 아이콘용 투명 캔버스와 격자 미리보기를 만들고, 원본의 편집 이력을 유지한 채 아이템을 꺼내는 두 가지 방법을 더했습니다.",
+      "workflow": [
+        {
+          "title": "격자 맞추기",
+          "detail": "소지품 여섯 개가 든 예제나 직접 그린 시트를 열고, 가로·세로 칸 수를 정해 캔버스에서 분할선을 확인합니다."
+        },
+        {
+          "title": "아이템 따로 편집하기",
+          "detail": "각 칸을 새 문서의 개별 레이어로 복사합니다. 한 아이템을 숨기거나 수정해도 원본은 그대로 남습니다."
+        },
+        {
+          "title": "좌표와 함께 저장하기",
+          "detail": "완전히 투명한 테두리를 잘라낸 뒤 PNG와 각 조각의 원래 위치를 담은 sprites.json을 함께 저장합니다."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "forma-slides",
+    "en": {
+      "title": "Rehearse a pitch without leaving the slide editor.",
+      "summary": "When I move slides around, I need the script to follow. I added a rehearsal panel to DeckCraft that spots missing notes, estimates speaking time and saves the script in presentation order.",
+      "context": "DeckCraft 0.20.0 supplies the Rust presentation editor and PPTX support. I added Korean templates, including an editable five-slide game pitch. The rehearsal panel uses the notes attached to each slide as the script.",
+      "workflow": [
+        {
+          "title": "Start with a pitch",
+          "detail": "Replace the sample artwork, the first playable decision and the playtest questions with your own."
+        },
+        {
+          "title": "Check the talk",
+          "detail": "Jump to visible slides missing a title or notes and adjust the reading speed to estimate the length of the talk."
+        },
+        {
+          "title": "Take the script",
+          "detail": "Copy the script or save it as a new text file. Hidden slides stay out of the rehearsal."
+        }
+      ]
+    },
+    "ko": {
+      "title": "슬라이드를 고치며 발표 대본까지 점검하기",
+      "summary": "게임 기획 발표를 준비하다 슬라이드 순서를 바꾸면 따로 적어 둔 대본도 다시 맞춰야 합니다. 발표자 노트를 그대로 대본으로 쓸 수 있도록 DeckCraft에 발표 점검 패널을 추가했습니다.",
+      "context": "DeckCraft 0.20.0의 Rust 편집기와 PPTX 입출력을 기반으로 한글 서식과 발표 점검 기능을 만들었습니다. 게임의 첫 선택과 플레이 테스트 질문을 담은 다섯 장짜리 예제도 직접 편집할 수 있습니다.",
+      "workflow": [
+        {
+          "title": "기획 발표 열기",
+          "detail": "게임 기획 발표 서식에서 그림과 문장을 내 게임에 맞게 바꿉니다. 각 장에서 할 말은 발표자 노트에 씁니다."
+        },
+        {
+          "title": "비어 있는 장 찾기",
+          "detail": "제목이나 노트가 빠진 장으로 바로 이동합니다. 분당 낭독 글자 수를 조절하면 전체 예상 시간이 바뀝니다."
+        },
+        {
+          "title": "대본 가져가기",
+          "detail": "숨긴 장을 제외하고 현재 순서대로 대본을 복사하거나 새 TXT 파일로 저장합니다."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "forma-write",
+    "en": {
+      "title": "Turn a dialogue draft into game data.",
+      "summary": "Copying lines from a script into a second file makes it easy to mix up speakers or reuse an ID. I added a manuscript panel to WordCraft that checks dialogue as I write and exports it to JSON.",
+      "context": "WordCraft 0.21.0 provides the Rust document editor and DOCX support. I added templates for a game design brief and a dialogue script, plus speaker totals, recording time estimates and links from errors back to the original paragraphs.",
+      "workflow": [
+        {
+          "title": "Write the scene",
+          "detail": "Use a heading for the scene, then give each line an ID, a speaker and the text to record."
+        },
+        {
+          "title": "Fix issues in place",
+          "detail": "Select an issue to jump back to the paragraph. Check the line count and estimated recording time for each speaker."
+        },
+        {
+          "title": "Export in order",
+          "detail": "Save the draft as DOCX. Export the checked dialogue as a separate UTF-8 JSON array in document order."
+        }
+      ]
+    },
+    "ko": {
+      "title": "대사집에서 게임용 JSON 내보내기",
+      "summary": "대사를 문서에 쓰고 게임용 데이터에 다시 옮기다 보면 화자가 바뀌거나 같은 ID를 두 번 쓰기 쉽습니다. 원고에서 오류를 바로 고칠 수 있도록 WordCraft에 대사 검사와 JSON 내보내기를 추가했습니다.",
+      "context": "WordCraft 0.21.0의 Rust 문서 편집기와 DOCX 입출력을 바탕으로 게임 기획서와 대사집 서식을 만들었습니다. 원고 도구에서 화자별 분량과 예상 녹음 시간을 보고 문제가 있는 문단으로 이동할 수 있습니다.",
+      "workflow": [
+        {
+          "title": "장면과 대사 쓰기",
+          "detail": "장면 제목 아래에 ID, 화자, 대사를 세로줄로 구분해 한 문단씩 씁니다."
+        },
+        {
+          "title": "원문에서 바로 고치기",
+          "detail": "중복 ID 안내를 누르면 해당 문단으로 이동합니다. 수정하면 화자별 대사 수와 예상 녹음 시간을 다시 계산합니다."
+        },
+        {
+          "title": "순서대로 내보내기",
+          "detail": "편집할 원본은 DOCX로 남기고 검사를 통과한 대사는 문서 순서대로 UTF-8 JSON 배열에 담아 별도 파일로 저장합니다."
         }
       ]
     }

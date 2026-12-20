@@ -49,8 +49,8 @@ export const projects = [
     "kind": "case",
     "en": {
       "status": "Personal build",
-      "title": "From 11.06 to 2.86 seconds for 100 files",
-      "summary": "To make Forma’s conversion queue usable sooner, I read file headers in batches and generated thumbnails only for the rows in view.",
+      "title": "Why I built a converter that skips the upload",
+      "summary": "I wanted game assets and personal photos to stay on my computer. I chose Rust to keep large batches responsive without filling memory with previews.",
       "problem": "If you drop 100 images onto a converter, you need to see the filenames and choose an output format first. Starting a helper for each quick header read and decoding large images just to draw tiny previews made that first interaction expensive.",
       "decision": "I kept file inspection separate from rendering. The queue can use the metadata to pick formats, and the UI requests thumbnails for visible rows. Conversion still reads the original file at full quality.",
       "implementation": "One worker handles up to 16 short header checks per batch. The scheduler prioritizes inspection, then looks for missing thumbnails in the visible range. For large PNGs that support the fast path, it samples one scanline at a time instead of holding a full decoded image for a small preview.",
@@ -58,12 +58,12 @@ export const projects = [
       "verification": "On an Apple Silicon Mac I compared one run per build with 100 hard links to one 4,096 × 4,096 PNG. The 1,120 × 728 window used Retina scaling. Each list timing includes the same 0.6-second readiness wait. The optimized first view held 15 thumbnails.",
       "result": "The list was ready 8.202 seconds sooner",
       "resultDetail": "The time to use the list fell from 11.061 to 2.859 seconds. On the first scroll to the bottom, peak combined resident memory fell from 247.7 to 178.7 MiB.",
-      "boundary": "These are single-run measurements on repeated input. The timer stops before conversion. Mixed files, other machines and native Windows can behave differently. The macOS package is locally signed for personal use."
+      "boundary": "These are single-run measurements on repeated input. The timer stops before conversion. Other inputs or machines can behave differently. A separate sync client can still upload files saved into a synced folder."
     },
     "ko": {
       "status": "개인용 빌드",
-      "title": "파일 목록 준비 시간을 11.06초에서 2.86초로",
-      "summary": "파일 100개를 넣고 바로 출력 형식을 고를 수 있도록, 파일 정보는 묶어서 읽고 축소판은 화면에 보이는 행부터 만들었습니다.",
+      "title": "업로드 없는 파일 변환기를 만든 이유",
+      "summary": "게임 이미지든 개인 사진이든 원본은 내 컴퓨터에 두고 싶었습니다. 여러 파일을 한꺼번에 변환할 때 처리 속도를 높이고 메모리 사용량을 줄이려고 Rust를 선택했습니다.",
       "problem": "사진을 한꺼번에 넣으면 파일 형식을 판별하는 짧은 작업에도 보조 프로세스를 시작하는 비용이 반복됐습니다. 목록에 작게 표시할 이미지 한 장을 위해 큰 원본 전체를 메모리에 펼치는 일도 있었습니다. 파일 수가 늘수록 첫 조작이 늦어졌습니다.",
       "decision": "파일 정보 확인과 화면에 표시할 축소판 생성을 분리했습니다. 형식을 고르는 데 필요한 정보부터 읽고, 보이는 행의 축소판은 뒤에 채웁니다. 최종 변환은 원본 파일로 진행합니다.",
       "implementation": "한 프로세스에서 헤더를 최대 16개씩 읽습니다. 검사할 파일이 더 없으면 화면 범위 안에서 축소판이 필요한 행을 찾습니다. 조건에 맞는 대형 PNG는 한 줄씩 읽어 필요한 픽셀만 추려서 축소판을 만듭니다.",
@@ -71,7 +71,7 @@ export const projects = [
       "verification": "Apple Silicon Mac에서 4,096 × 4,096 PNG 한 장의 하드 링크 100개를 넣고 변경 전후를 한 번씩 실행했습니다. Retina 배율에서 창 크기는 1,120 × 728로 맞췄고 두 측정값 모두 준비 상태를 확인하기 위한 대기 시간 0.6초를 포함합니다. 개선 후 첫 화면에 보관한 축소판은 15개였습니다.",
       "result": "목록을 쓸 수 있을 때까지 8.202초 단축",
       "resultDetail": "목록 준비 시간은 11.061초에서 2.859초로 줄었습니다. 처음 맨 아래까지 스크롤할 때 측정한 최대 합산 상주 메모리는 247.7 MiB에서 178.7 MiB로 줄었습니다.",
-      "boundary": "한 파일을 반복한 단발 측정이며 실제 변환 작업을 시작하기 전까지 잰 시간입니다. 여러 종류의 파일이 섞인 작업이나 Windows 실기에서 같은 결과가 나온다고 볼 수 없습니다. Mac용 패키지는 개인용 로컬 서명 상태입니다."
+      "boundary": "한 파일을 반복한 단발 측정이며 실제 변환 작업을 시작하기 전까지 잰 시간입니다. 파일 종류와 기기에 따라 결과는 달라집니다. 변환은 로컬에서 이뤄지지만, 동기화 폴더를 저장 위치로 고르면 별도의 동기화 앱이 파일을 전송할 수 있습니다."
     }
   },
   {
@@ -109,6 +109,119 @@ export const projects = [
       "result": "세 가지 닫기 동작에서 모두 정상 종료",
       "resultDetail": "닫기 요청부터 프로세스가 끝날 때까지 폴더는 347ms, 동영상은 314ms, 일반 창은 269ms가 걸렸습니다. 창을 여는 속도와는 구분해서 측정했습니다.",
       "boundary": "Mac에서 교차 빌드한 Windows 실행 파일을 Wine과 테스트 창으로 확인했습니다. 실제 Windows 탐색기의 여러 탭과 항목 선택, 기기별 동작은 별도 확인이 필요합니다."
+    }
+  },
+  {
+    "slug": "forma-photo",
+    "name": "Forma Photo",
+    "category": "IMAGE EDITOR",
+    "tags": [
+      "Rust",
+      "egui",
+      "PNG",
+      "PSD"
+    ],
+    "kind": "case",
+    "en": {
+      "status": "Personal build",
+      "title": "Trim the empty space and keep the position",
+      "summary": "Cropping away transparent pixels changes the origin of a sprite. I kept the crop coordinates alongside each PNG so the game can place it back in the original cell.",
+      "problem": "A bottle and a cloak can share the same size cell but have different amounts of transparent padding. If I center both cropped PNGs, their positions change. Dropping a blank cell would also shift the numbering of every frame after it.",
+      "decision": "I export a rectangle for the original cell and a second rectangle for the visible pixels inside it. Even an empty frame gets a file and an index. The guide lines are drawn over the canvas and stay out of the output.",
+      "implementation": "A background job reads a snapshot of the visible layers. For each cell, it scans the alpha channel for the outermost nonzero pixels. It encodes one PNG at a time and writes the cell, crop and texture dimensions to sprites.json.",
+      "tradeoff": "The export keeps a full composite in memory, and encoding one image at a time limits parallelism. In return, I avoid holding every encoded sprite at once. The tool accepts only a grid that divides the source exactly.",
+      "verification": "I split a 576 × 384 inventory sheet into six images and assembled them again using the recorded coordinates. I compared alpha and visible color at every pixel. I also reopened the six-layer PSD with a separate reader.",
+      "result": "All 221,184 pixel positions checked",
+      "resultDetail": "The six PNGs reconstructed the sample sheet. Each of the six layers read with psd-tools also matched its corresponding cropped image.",
+      "boundary": "These checks cover the sample artwork and ordinary pixel layers. Editing in Photoshop and preservation of smart objects and complex effects remain unverified."
+    },
+    "ko": {
+      "status": "개인용 빌드",
+      "title": "투명 여백을 잘라도 아이템 위치가 바뀌지 않게",
+      "summary": "빈 공간을 잘라내면 PNG의 왼쪽 위 기준점도 달라집니다. 잘라낸 조각을 원래 위치에 놓을 수 있도록 이미지와 함께 좌표를 저장했습니다.",
+      "problem": "같은 크기의 칸에 담긴 기름병과 망토도 투명한 여백의 크기는 다릅니다. 잘라낸 그림을 칸 가운데에 놓으면 원래 자리에서 어긋납니다. 빈 칸을 건너뛰면 뒤에 있는 프레임의 번호까지 달라집니다.",
+      "decision": "원래 칸의 위치와 칸 안에서 그림이 시작하는 위치를 나눠 기록합니다. 빈 칸에도 파일과 번호를 남깁니다. 분할선은 화면에만 그려서 저장한 이미지에 섞이지 않게 했습니다.",
+      "implementation": "백그라운드 작업이 화면에 보이는 레이어를 합친 사본을 읽습니다. 각 칸을 한 줄씩 훑어 알파값이 0보다 큰 픽셀의 범위를 찾습니다. 한 번에 PNG 한 장씩 압축하고 칸과 잘라낸 영역, 출력 크기를 sprites.json에 기록합니다.",
+      "tradeoff": "합성한 원본 한 장은 메모리에 남고, 순서대로 압축하기 때문에 병렬 처리에는 한계가 있습니다. 대신 모든 조각의 압축 결과를 한꺼번에 보관할 필요가 없습니다. 격자는 원본 크기를 정확히 나눌 수 있을 때만 허용합니다.",
+      "verification": "576 × 384 크기의 소지품 예제를 여섯 장으로 나눈 다음, 저장한 좌표대로 다시 조립했습니다. 모든 픽셀에서 투명도와 눈에 보이는 색을 비교하고, 별도 판독기로 PSD의 여섯 레이어도 다시 열었습니다.",
+      "result": "원본의 221,184개 픽셀을 모두 대조",
+      "resultDetail": "PNG 여섯 장으로 예제 시트를 복원했습니다. psd-tools로 읽은 PSD 레이어 여섯 개도 각 조각과 일치했습니다.",
+      "boundary": "예제 그림과 일반 픽셀 레이어를 확인했습니다. Photoshop에서 직접 열고 편집하는 과정이나 스마트 개체와 복잡한 효과의 보존 여부는 확인하지 않았습니다."
+    }
+  },
+  {
+    "slug": "forma-slides",
+    "name": "Forma Slides",
+    "category": "PRESENTATION EDITOR",
+    "tags": [
+      "Rust",
+      "egui",
+      "PPTX"
+    ],
+    "kind": "case",
+    "en": {
+      "status": "Personal build",
+      "title": "Why reread 100 slides after one edit?",
+      "summary": "A change to slide two should not require reading the other 99 scripts. I reused per-slide summaries while keeping the rehearsal time in sync with the deck.",
+      "problem": "Slide order, hidden slides and missing notes all affect rehearsal. A count saved under a slide number can point to the wrong content after a reorder. Reading every note on every redraw wastes work while the presenter is thinking.",
+      "decision": "I keep a short label, a character count, an issue flag and a weak reference to the slide at each position. I skip the update when the document identity and revision are unchanged.",
+      "implementation": "When the revision changes, I walk the current slide order. If a position still points to the same slide, its summary is reusable. Otherwise I inspect its title and notes again. I total the characters of visible slides and draw only the rows in view.",
+      "tradeoff": "Reordering the deck can invalidate several summaries. I still traverse the list to total the counts, but I keep no second copy of the full script. I build the text when the presenter asks to copy or save it.",
+      "verification": "I changed slide two’s notes, saved a PPTX and reopened it. I compared titles and notes against the five-slide source. I then opened a 100-slide copy made by repeating the sample 20 times on a Mac.",
+      "result": "Five slides retained their titles and notes",
+      "resultDetail": "An independent PPTX reader found all 88 shapes in the example. The repeated file opened with 100 slides and 1,760 shapes. The text export also preserved an existing file when the same name was chosen twice.",
+      "boundary": "The time estimate uses character counts. Pauses, demonstrations and questions can change the actual duration. The sample was checked with the editor, python-pptx and LibreOffice. Native PowerPoint compatibility remains unverified."
+    },
+    "ko": {
+      "status": "개인용 빌드",
+      "title": "노트 한 줄을 고칠 때 100장을 다시 읽지 않으려면",
+      "summary": "두 번째 슬라이드의 노트만 고쳤다면 나머지 99장의 대본까지 다시 셀 필요는 없습니다. 슬라이드마다 요약을 남기고 바뀐 부분만 다시 읽도록 만들었습니다.",
+      "problem": "발표 순서를 바꾸거나 장을 숨기면 시간과 점검 목록도 달라져야 합니다. 장 번호만 믿으면 순서를 바꾼 뒤 이전 내용이 남고, 화면을 그릴 때마다 모든 노트를 읽으면 편집을 멈춘 순간에도 연산이 반복됩니다.",
+      "decision": "각 위치에 짧은 제목과 글자 수, 누락 여부, 원본 슬라이드에 대한 약한 참조를 저장합니다. 문서 식별자와 수정 번호가 같으면 갱신을 건너뜁니다.",
+      "implementation": "문서가 바뀌면 현재 순서로 슬라이드를 순회합니다. 같은 위치에 같은 슬라이드가 남아 있으면 저장한 요약을 쓰고, 달라진 장만 제목과 노트를 다시 읽습니다. 숨기지 않은 장의 글자 수를 합산하고 화면에 보이는 목록만 그립니다.",
+      "tradeoff": "순서를 크게 바꾸면 여러 장을 다시 검사하고, 합계를 구할 때는 전체 목록을 순회합니다. 대신 대본 전문을 한 벌 더 보관할 필요가 없습니다. 전체 텍스트는 복사하거나 저장할 때 만듭니다.",
+      "verification": "두 번째 장의 노트를 수정해 PPTX로 저장하고 다시 열었습니다. 다섯 장의 제목과 노트를 편집 원본과 대조한 뒤, 예제를 20회 반복한 100장짜리 파일도 Mac에서 열어 봤습니다.",
+      "result": "다섯 장의 제목과 노트가 모두 일치",
+      "resultDetail": "별도 판독기에서 예제의 도형 88개를 확인했습니다. 예제를 반복해 만든 도형 1,760개짜리 파일도 열렸고, 대본을 같은 이름으로 재저장하려 할 때 기존 파일이 보존됐습니다.",
+      "boundary": "예상 시간은 글자 수를 기준으로 계산합니다. 멈춤이나 시연, 질의응답 시간은 포함하지 않습니다. 편집기와 python-pptx, LibreOffice에서 예제를 확인했고 PowerPoint에서 직접 편집하는 과정은 검증하지 않았습니다."
+    }
+  },
+  {
+    "slug": "forma-write",
+    "name": "Forma Write",
+    "category": "DOCUMENT EDITOR",
+    "tags": [
+      "Rust",
+      "egui",
+      "DOCX",
+      "JSON"
+    ],
+    "kind": "case",
+    "en": {
+      "status": "Personal build",
+      "title": "Catch a duplicate line ID before export",
+      "summary": "I wanted to find a broken dialogue line while I could still see the scene around it. The editor points to the offending paragraph and checks the current draft again before writing JSON.",
+      "problem": "The same ID can appear in two different scenes after a line is copied. Skipping the second one silently drops dialogue. Exporting an earlier valid version after the script has changed creates a different problem.",
+      "decision": "I use the document as the source for both the issue list and the final export. An error takes the writer back to a paragraph. A single invalid line blocks the entire JSON export.",
+      "implementation": "I split a paragraph at the first two vertical bars. That leaves punctuation and any later bars inside the dialogue. I track IDs against their original paragraph numbers, ignore headings and empty paragraphs, and scan the current text once more at export.",
+      "tradeoff": "A writer must fix every error first. The format accepts plain dialogue paragraphs, so a table or embedded object cannot silently turn into a line. The panel shows the first 12 issues to keep navigation manageable.",
+      "verification": "I reused the ID from paragraph three in paragraph eight, selected the warning and checked that the cursor moved to paragraph eight. Undo cleared the issue. I also compared a larger export against its original script, line by line.",
+      "result": "5,000 dialogue lines checked in order",
+      "resultDetail": "The larger example produced 486,002 bytes of JSON. Every ID, speaker and line matched the source. A repeated save under the same name left the existing file intact.",
+      "boundary": "The check reads top-level body paragraphs. Tables, headers and footnotes are outside the dialogue format. The tests covered the editor and sample files. Native Word behavior and live Korean input composition still need separate checks."
+    },
+    "ko": {
+      "status": "개인용 빌드",
+      "title": "대사 ID가 겹치면 저장 전에 원문에서 찾기",
+      "summary": "대사 한 줄을 복사하면서 ID까지 복사하기 쉽습니다. 어떤 장면에서 문제가 생겼는지 바로 찾을 수 있게 원문 문단으로 연결하고, 저장 직전에 현재 원고를 다시 검사합니다.",
+      "problem": "서로 다른 장면에 같은 ID가 있을 때 두 번째 줄을 조용히 건너뛰면 대사 하나가 사라집니다. 화면에 오류가 없다고 표시된 직후에 원고가 달라지면, 이전 검사 결과를 믿고 저장하는 것도 위험합니다.",
+      "decision": "오류 목록과 최종 내보내기가 같은 원고를 읽도록 만들었습니다. 오류를 선택하면 해당 문단으로 돌아갑니다. 한 줄이라도 잘못되면 JSON 전체를 저장하지 않습니다.",
+      "implementation": "문단에서 처음 두 개의 세로줄만 구분자로 씁니다. 나머지 세로줄과 문장 부호는 대사 안에 보존합니다. ID마다 처음 등장한 문단 번호를 기록하고 제목과 빈 줄은 건너뜁니다. 내보낼 때 현재 원문을 다시 읽습니다.",
+      "tradeoff": "오류가 있으면 모두 고쳐야 다음 단계로 넘어갈 수 있습니다. 표나 삽입 개체가 뜻하지 않은 대사로 바뀌지 않도록 일반 문단만 허용합니다. 한 번에 찾아가기 쉽도록 앞에서부터 오류 12개까지 보여 줍니다.",
+      "verification": "8문단의 ID를 3문단과 같게 바꾸고 안내를 눌러 커서가 8문단으로 이동하는지 확인했습니다. 실행 취소 후 오류가 사라졌습니다. 긴 대사집도 별도로 만들어 내보낸 결과를 한 줄씩 대조했습니다.",
+      "result": "대사 5,000개의 ID·화자·내용과 순서를 확인",
+      "resultDetail": "486,002바이트의 JSON을 다시 읽어 원고 순서대로 모든 항목을 대조했습니다. 같은 파일 이름으로 저장을 재시도해도 기존 내용은 바뀌지 않았습니다.",
+      "boundary": "본문의 최상위 문단을 대상으로 합니다. 표와 머리글, 각주는 대사 형식에서 제외합니다. 예제 파일과 편집기 화면을 확인했으며 Word에서의 동작과 실제 한글 입력기 조합은 별도 검증이 필요합니다."
     }
   },
   {

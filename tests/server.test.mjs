@@ -58,6 +58,9 @@ test('HTTP delivery serves both languages and enforces static-file boundaries', 
   for (const [path, type] of [
     ['/assets/screens/placia-atlas.webp', 'image/webp'], ['/assets/screens/placia-capsules.webp', 'image/webp'],
     ['/assets/screens/whiskory-collection.png', 'image/png'], ['/assets/screens/forma-queue.png', 'image/png'],
+    ['/assets/screens/forma-photo.png', 'image/png'], ['/assets/screens/forma-slides.png', 'image/png'],
+    ['/assets/screens/forma-write.png', 'image/png'], ['/assets/forma-sprite.png', 'image/png'],
+    ['/assets/forma-photo.png', 'image/png'], ['/assets/forma-slides.png', 'image/png'], ['/assets/forma-write.png', 'image/png'],
     ['/assets/screens/folder-preview.png', 'image/png'], ['/assets/pack-job.webp', 'image/webp'],
     ['/assets/pixel-desk.webp', 'image/webp'], ['/assets/forma.png', 'image/png'], ['/assets/folder-preview.png', 'image/png'],
   ]) {

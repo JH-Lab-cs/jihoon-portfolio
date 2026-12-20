@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When I move slides around, I need the script to follow. I added a rehearsal panel to DeckCraft that spots missing notes, estimates speaking time and saves the script in presentation order.">
+  <meta name="theme-color" content="#171823">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Forma Slides — Rehearse a pitch without leaving the slide editor. | JIHOON</title>
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="ko" href="../../ko/projects/forma-slides/index.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../script.js" defer></script>
+</head>
+<body id="top" data-page="forma-slides">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container">
+    <a class="brand" href="../../index.html" aria-label="Jihoon Lee — Home"><svg aria-hidden="true" class="icon cursor" viewBox="0 0 28 26"><path fill="currentColor" d="M3 0h4v3h3v3h3v3h3v3h3v3h3v3h-7v2h2v4h-4v-3h-2v-3H9v1H7v2H5v2H3Z"/><path fill="#ffb474" d="M22 0h3v3h3v2h-3v3h-3V5h-3V3h3Z"/></svg>Jihoon Lee</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="../index.html" class="is-active">Projects</a>
+      <a href="../../contact/index.html">About</a>
+    </nav>
+    <div class="language-switch" aria-label="Language">
+      <a href="index.html" lang="en" hreflang="en" aria-label="English" aria-current="true" hidden>EN</a><a href="../../ko/projects/forma-slides/index.html" lang="ko" hreflang="ko" aria-label="한국어">KO</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" data-open-label="Open menu" data-close-label="Close menu"><span></span><span></span></button>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> All projects</a>
+      <section class="case-heading with-cover">
+        <div class="case-lead">
+          <p class="kicker">PRESENTATION EDITOR</p>
+          <h1>Forma Slides</h1>
+          <p class="case-product-title">Rehearse a pitch without leaving the slide editor.</p>
+          <p class="case-summary">When I move slides around, I need the script to follow. I added a rehearsal panel to DeckCraft that spots missing notes, estimates speaking time and saves the script in presentation order.</p>
+          <div class="case-meta">
+            <a class="text-link" href="#engineering">Read the dev notes <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#product-screens">See screenshots <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="cover-art app-cover" data-cover="forma-slides">
+    <img src="../../assets/forma-slides.png" width="128" height="128" alt="">
+    <div><strong>Forma Slides</strong><span>Pitch rehearsal · PPTX</span></div>
+  </div>
+      </section>
+    </div>
+    <div class="case-layout container">
+      <aside class="case-sidebar">
+        <div class="case-sidebar-inner">
+          <strong>Forma Slides</strong>
+          <dl>
+            <dt>Built with</dt><dd>Rust · egui · PPTX</dd>
+            <dt>Status</dt><dd>Personal build</dd>
+            <dt>Development</dt><dd>Personal edition · AI-assisted</dd>
+            <dt>Based on</dt><dd>DeckCraft 0.20.0</dd>
+          </dl>
+          <nav class="case-toc" aria-label="On this page">
+            <a href="#overview">Overview</a><a href="#product-screens">Screenshots</a><a href="#engineering">Engineering</a><a href="#implementation">Implementation</a><a href="#verification">Verification</a><a href="#boundary">Scope and limits</a>
+          </nav>
+        </div>
+      </aside>
+      <article class="case-article">
+        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>DeckCraft 0.20.0 supplies the Rust presentation editor and PPTX support. I added Korean templates, including an editable five-slide game pitch. The rehearsal panel uses the notes attached to each slide as the script.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Start with a pitch</h4><p>Replace the sample artwork, the first playable decision and the playtest questions with your own.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Check the talk</h4><p>Jump to visible slides missing a title or notes and adjust the reading speed to estimate the length of the talk.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Take the script</h4><p>Copy the script or save it as a new text file. Hidden slides stay out of the rehearsal.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>Screenshots</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../assets/screens/forma-slides.png" target="_blank" rel="noopener" aria-label="Checking a five-slide pitch — Open full size"><img src="../../assets/screens/forma-slides.png" width="1380" height="900" alt="Forma Slides shows an illustrated game pitch with speaker notes and a rehearsal panel on the right." loading="lazy" decoding="async"></a><figcaption><strong>Checking a five-slide pitch</strong><p>At 300 characters per minute, the five slides have an estimated reading time of 39 seconds. The rehearsal panel shows no missing titles or notes.</p></figcaption></figure></div></section>
+        <section class="engineering-intro" id="engineering">
+          <p class="kicker"><a href="#top" aria-label="Forma Slides — View project">Forma Slides <span aria-hidden="true">↑</span></a> / Dev notes</p>
+          <h2>Why reread 100 slides after one edit?</h2>
+          <p>A change to slide two should not require reading the other 99 scripts. I reused per-slide summaries while keeping the rehearsal time in sync with the deck.</p>
+          <figure class="study" id="rehearsal" data-characters="193">
+    <figcaption>How long will five slides take to read?</figcaption>
+    <div class="reading-rate" hidden>
+      <label for="reading-speed">Characters per minute</label>
+      <input type="range" id="reading-speed" min="120" max="600" step="10" value="300">
+      <span>300</span>
+    </div>
+    <div class="duration"><span>193 characters</span>
+      <output for="reading-speed" aria-label="Estimated reading time">39 sec</output>
+    </div>
+    <p>The estimate skips whitespace and hidden slides. Allow extra time for pauses and demonstrations.</p>
+  </figure>
+        </section>
+        <section id="problem" class="case-section">
+          <h2>What went wrong</h2>
+          <p>Slide order, hidden slides and missing notes all affect rehearsal. A count saved under a slide number can point to the wrong content after a reorder. Reading every note on every redraw wastes work while the presenter is thinking.</p>
+        </section><section id="decision" class="case-section">
+          <h2>Design choice</h2>
+          <p>I keep a short label, a character count, an issue flag and a weak reference to the slide at each position. I skip the update when the document identity and revision are unchanged.</p>
+        </section><section id="implementation" class="case-section">
+          <h2>Implementation</h2>
+          <p>When the revision changes, I walk the current slide order. If a position still points to the same slide, its summary is reusable. Otherwise I inspect its title and notes again. I total the characters of visible slides and draw only the rows in view.</p>
+          <div class="implementation-walkthrough" id="execution-flow"><div class="invariant-note"><h3>What must stay true</h3><p>The time estimate, issue list and exported script must agree on which slides are part of the talk.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Check the revision</h4><p>Use the document ID together with its revision so two different decks cannot share a stale result.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Reuse the unchanged rows</h4><p>Compare each slide with the weak reference at that position. Keep its label and count when they match.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Estimate the duration</h4><p>Count non-whitespace characters in visible notes. Multiply by 60, divide by the chosen reading speed and round up once.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Write in slide order</h4><p>Read the current deck when copying or exporting. Include the title and notes of each visible slide and preserve the slide numbers.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>What happens at the edges</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">A slide is hidden</th><td>Omit it from estimated time, missing-note checks and the script.</td></tr><tr><th scope="row">A visible slide has no title</th><td>Flag it and let the presenter jump straight to it.</td></tr><tr><th scope="row">An existing file is selected</th><td>Keep the original file and ask for another name.</td></tr></tbody></table></div><p class="walkthrough-scope">Reading speed ranges from 120 to 600 characters per minute. Changing speed reuses the same character count.</p></div>
+        </section><section id="tradeoff" class="case-section">
+          <h2>Trade-offs</h2>
+          <p>Reordering the deck can invalidate several summaries. I still traverse the list to total the counts, but I keep no second copy of the full script. I build the text when the presenter asks to copy or save it.</p>
+        </section><section id="verification" class="case-section">
+          <h2>Verification</h2>
+          <p>I changed slide two’s notes, saved a PPTX and reopened it. I compared titles and notes against the five-slide source. I then opened a 100-slide copy made by repeating the sample 20 times on a Mac.</p>
+          <div class="result-note">
+            <strong>Five slides retained their titles and notes</strong><p>An independent PPTX reader found all 88 shapes in the example. The repeated file opened with 100 slides and 1,760 shapes. The text export also preserved an existing file when the same name was chosen twice.</p>
+          </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>I checked the additions to DeckCraft 0.20.0 against the sample pitch, its notes and the exported text.</p><dl><dt><code>crates/ui-egui/src/rehearsal.rs</code></dt><dd>Reuses unchanged slide summaries and excludes hidden slides from the script and timing.</dd><dt><code>crates/engine/src/templates/personal.rs</code></dt><dd>Provides editable templates, including the five-slide game pitch.</dd><dt><code>Studio/tests/office_read.py · Studio/tests/slides_load.py</code></dt><dd>Check the example with independent readers and build a larger deck to exercise the editor.</dd></dl><p class="evidence-boundary">Apple Silicon · December 20, 2026 · Sample presentation and repeated deck.</p></details>
+        </section><section id="boundary" class="case-section">
+          <h2>Scope and limits</h2>
+          <p>The time estimate uses character counts. Pauses, demonstrations and questions can change the actual duration. The sample was checked with the editor, python-pptx and LibreOffice. Native PowerPoint compatibility remains unverified.</p>
+        </section>
+      </article>
+    </div>
+    <nav class="next-project container" aria-label="Next project">
+      <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> All projects</a>
+      <a href="../forma-write/index.html"><span>Next project</span><strong>Forma Write <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></strong></a>
+    </nav></main>
+  <footer class="site-footer container">
+    <span>© <span data-current-year>2026</span> Jihoon Lee</span>
+    <a href="mailto:dev.wlgns@gmail.com">dev.wlgns@gmail.com</a>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

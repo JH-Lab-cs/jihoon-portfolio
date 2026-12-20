@@ -6,11 +6,13 @@ import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
 import { icon } from './icons.mjs';
 import { engineeringFigure } from './figures.mjs';
-import { covers, desk, projectMedia } from '../content/media.mjs';
+import { covers, desk, editors, projectMedia } from '../content/media.mjs';
 import { implementationEvidence } from '../content/evidence.mjs';
 
 /** @typedef {'en' | 'ko'} Locale */
 /** @typedef {typeof projects[number]} Project */
+const illustratedProjects = [...covers, ...editors];
+
 /** @param {string} value */
 export function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character] ?? character);
@@ -108,12 +110,10 @@ function layout(locale, page, content, title, description, basePath = '/') {
 /** @param {Locale} locale @param {string} page @param {Project} project */
 function coverImage(locale, page, project) {
   const { c, asset } = helpers(locale, page);
-  const cover = covers.find((item) => item.slug === project.slug);
+  const cover = illustratedProjects.find((item) => item.slug === project.slug);
   if (!cover) return '';
   const isGame = project.slug === 'pack-job';
-  const caption = project.slug === 'forma'
-    ? (locale === 'en' ? 'Batch file conversion' : '파일 일괄 변환')
-    : (locale === 'en' ? 'File previews for Windows' : 'Windows 파일 미리보기');
+  const caption = escapeHtml(cover[locale]);
   return `<div class="cover-art ${isGame ? 'capsule' : 'app-cover'}" data-cover="${escapeHtml(project.slug)}">
     <img src="${asset(cover.src)}" width="${cover.width}" height="${cover.height}" alt="${isGame ? c.gameAlt : ''}">
     ${isGame ? '' : `<div><strong>${escapeHtml(project.name)}</strong><span>${caption}</span></div>`}
@@ -165,10 +165,30 @@ function notes(locale) {
   </section>`;
 }
 
+/** @param {Locale} locale @param {'home' | 'forma'} page */
+function editorLinks(locale, page) {
+  const { c, asset, href } = helpers(locale, page);
+  const home = page === 'home';
+  const heading = home ? 'h2' : 'h3';
+  return `<nav class="editor-strip${home ? ' container' : ''}" id="forma-editors" aria-labelledby="editors-title">
+    <div>
+      <${heading} id="editors-title">${escapeHtml(c.editors)}</${heading}>
+      <p>${escapeHtml(c.editorsIntro)}</p>
+    </div>
+    <ul class="editor-links">
+      ${editors.map((item) => `<li><a href="${href(item.slug)}">
+        <img src="${asset(item.src)}" loading="lazy" alt="" width="${item.width}" height="${item.height}">
+        <div><strong>${escapeHtml(findProject(item.slug).name)}</strong><span>${escapeHtml(item[locale])}</span></div>
+        ${icon.arr}
+      </a></li>`).join('')}
+    </ul>
+  </nav>`;
+}
+
 /** @param {Locale} locale */
 function earlierWork(locale) {
   const { c, href } = helpers(locale, 'home');
-  const others = projects.filter((p) => !covers.some((cover) => cover.slug === p.slug));
+  const others = projects.filter((p) => !illustratedProjects.some((cover) => cover.slug === p.slug));
   return `<section class="more-work container" aria-labelledby="more-title">
     <div class="section-heading">
       <h2 id="more-title">${c.other}</h2>
@@ -195,6 +215,7 @@ export function renderHome(locale) {
       </div>
     </section>
     ${notes(locale)}
+    ${editorLinks(locale, 'home')}
     ${earlierWork(locale)}
     ${topics(locale)}`, c.siteTitle, c.description);
 }
@@ -262,7 +283,7 @@ function renderWalkthrough(locale, project) {
 function renderOverview(locale, project) {
   const c = copy[locale];
   const product = productProfile(project, locale);
-  return `<section id="overview" class="case-section product-overview"><h2>${c.overview}</h2><p>${escapeHtml(product.context)}</p><h3>${c.workflowLabel}</h3><ol class="product-workflow">${product.workflow.map((step, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h4>${escapeHtml(step.title)}</h4><p>${escapeHtml(step.detail)}</p></div></li>`).join('')}</ol></section>${renderProductScreens(locale, project)}`;
+  return `<section id="overview" class="case-section product-overview"><h2>${c.overview}</h2><p>${escapeHtml(product.context)}</p><h3>${c.workflowLabel}</h3><ol class="product-workflow">${product.workflow.map((step, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h4>${escapeHtml(step.title)}</h4><p>${escapeHtml(step.detail)}</p></div></li>`).join('')}</ol>${project.slug === 'forma' ? editorLinks(locale, 'forma') : ''}</section>${renderProductScreens(locale, project)}`;
 }
 
 /** @param {Locale} locale @param {Project} project */
@@ -282,15 +303,19 @@ function renderEvidence(locale, project) {
 }
 /** @param {Locale} locale @param {Project} project */
 export function renderProject(locale, project) {
-  const { c, href } = helpers(locale, project.slug);
+  const { c, href, asset } = helpers(locale, project.slug);
   const p = project[locale];
   const product = productProfile(project, locale);
   const sections = /** @type {const} */ (['problem', 'decision', 'implementation', 'tradeoff', 'verification', 'boundary']);
   const hasScreens = projectMedia.some((item) => item.project === project.slug);
   const related = investigations.filter((item) => item.project === project.slug);
+  const editor = editors.find((item) => item.slug === project.slug);
+  const isForma = project.slug === 'forma';
   const toc = [['overview', c.overview]];
   if (hasScreens) toc.push(['product-screens', c.screensTitle]);
-  toc.push(['engineering', c.technicalLabel], ['implementation', c.implementation], ['verification', c.verification]);
+  toc.push(['engineering', isForma ? c.motivation : c.technicalLabel]);
+  if (isForma) toc.push(['why-rust', c.whyRust]);
+  toc.push(['implementation', c.implementation], ['verification', c.verification]);
   if (related.length > 0) toc.push(['related-engineering', c.investigationsTitle]);
   toc.push(['boundary', c.boundary]);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
@@ -309,6 +334,7 @@ export function renderProject(locale, project) {
           <div class="case-meta">
             ${jump('engineering', c.readCase)}
             ${hasScreens ? jump('product-screens', c.viewScreens) : ''}
+            ${isForma ? jump('forma-editors', c.editors) : ''}
           </div>
         </div>
         ${cover}
@@ -321,7 +347,8 @@ export function renderProject(locale, project) {
           <dl>
             <dt>${c.stack}</dt><dd>${project.tags.map(escapeHtml).join(' · ')}</dd>
             <dt>${c.status}</dt><dd>${escapeHtml(p.status)}</dd>
-            <dt>${c.process}</dt><dd>${c.processValue}</dd>
+            <dt>${c.process}</dt><dd>${editor ? c.editorProcess : c.processValue}</dd>
+            ${editor ? `<dt>${c.basedOn}</dt><dd>${escapeHtml(editor.upstream)}</dd>` : ''}
           </dl>
           <nav class="case-toc" aria-label="${c.inPage}">
             ${toc.map(([id, label]) => `<a href="#${id}">${escapeHtml(label)}</a>`).join('')}
@@ -334,7 +361,9 @@ export function renderProject(locale, project) {
           <p class="kicker"><a href="#top" aria-label="${escapeHtml(project.name)} — ${c.viewProject}">${escapeHtml(project.name)} <span aria-hidden="true">↑</span></a> / ${project.kind === 'case' ? c.caseLabel : c.projectLabel}</p>
           <h2>${escapeHtml(p.title)}</h2>
           <p>${escapeHtml(p.summary)}</p>
-          ${engineeringFigure(project.slug, locale)}
+          ${isForma ? `<h3 id="local-files">${c.localFiles}</h3><p>${escapeHtml(c.localFilesDetail)}</p>
+          <h3 id="why-rust">${c.whyRust}</h3><p>${escapeHtml(c.whyRustDetail)}</p>` : ''}
+          ${engineeringFigure(project.slug, locale, asset)}
           ${related.length ? `<div class="related-links">${related.map((item) => jump(item.id, item[locale].title)).join('')}</div>` : ''}
         </section>
         ${sections.map((section) => `<section id="${section}" class="case-section">

@@ -170,6 +170,31 @@
     schedule();
   }
 
+  const rehearsal = document.getElementById('rehearsal');
+  const rate = rehearsal?.querySelector('input');
+  const controls = rehearsal?.querySelector('.reading-rate');
+  const speedLabel = controls?.querySelector('span');
+  const duration = rehearsal?.querySelector('output');
+  if (rehearsal && rate instanceof HTMLInputElement && controls instanceof HTMLElement && speedLabel && duration) {
+    const characters = Number(rehearsal.dataset.characters);
+    const updateTime = () => {
+      const speed = rate.valueAsNumber;
+      if (!Number.isInteger(speed) || speed < 120 || speed > 600 || speed % 10 !== 0) return;
+      const total = Math.ceil(characters * 60 / speed);
+      const minutes = Math.floor(total / 60);
+      const seconds = total % 60;
+      const ko = document.documentElement.lang === 'ko';
+      const prefix = minutes ? minutes + (ko ? '분 ' : ' min ') : '';
+      speedLabel.textContent = String(speed);
+      duration.textContent = prefix + seconds + (ko ? '초' : ' sec');
+    };
+    if (Number.isSafeInteger(characters) && characters > 0) {
+      updateTime();
+      controls.hidden = false;
+      rate.addEventListener('input', updateTime);
+    }
+  }
+
   const budget = document.getElementById('packet-budget');
   const tiles = budget?.querySelector('input');
   const control = budget?.querySelector('.budget-controls');

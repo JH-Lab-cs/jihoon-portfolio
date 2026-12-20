@@ -40,6 +40,66 @@ export const projectMedia = [
     ]
   },
   {
+    "project": "forma-photo",
+    "images": [
+      {
+        "src": "assets/screens/forma-photo.png",
+        "width": 1450,
+        "height": 930,
+        "en": {
+          "title": "Splitting an inventory sheet",
+          "alt": "Forma Photo displays six illustrated items on a transparent grid next to the game image panel.",
+          "caption": "The three-by-two grid divides a 576 × 384 sheet into six 192-pixel cells. Each item can become a layer or a separate PNG."
+        },
+        "ko": {
+          "title": "게임 이미지 도구로 소지품 여섯 개 분리",
+          "alt": "투명 배경 위의 소지품 여섯 개와 가로 3칸, 세로 2칸을 지정한 Forma Photo 게임 이미지 패널.",
+          "caption": "576 × 384 크기의 시트를 192픽셀 정사각형 여섯 칸으로 나눴습니다. 아이템마다 레이어를 만들거나 PNG로 따로 저장할 수 있습니다."
+        }
+      }
+    ]
+  },
+  {
+    "project": "forma-slides",
+    "images": [
+      {
+        "src": "assets/screens/forma-slides.png",
+        "width": 1380,
+        "height": 900,
+        "en": {
+          "title": "Checking a five-slide pitch",
+          "alt": "Forma Slides shows an illustrated game pitch with speaker notes and a rehearsal panel on the right.",
+          "caption": "At 300 characters per minute, the five slides have an estimated reading time of 39 seconds. The rehearsal panel shows no missing titles or notes."
+        },
+        "ko": {
+          "title": "기획 발표 다섯 장을 한눈에 점검",
+          "alt": "Forma Slides에서 게임 기획 발표를 열고 오른쪽 패널에 노트 193자와 낭독 시간 39초를 표시한 모습.",
+          "caption": "다섯 장의 제목과 노트를 모두 채웠습니다. 분당 300자로 읽으면 대본 193자의 예상 낭독 시간은 39초입니다."
+        }
+      }
+    ]
+  },
+  {
+    "project": "forma-write",
+    "images": [
+      {
+        "src": "assets/screens/forma-write.png",
+        "width": 1440,
+        "height": 960,
+        "en": {
+          "title": "Finding a repeated ID",
+          "alt": "The manuscript panel highlights a duplicate dialogue ID in paragraphs three and eight and disables JSON export.",
+          "caption": "For this test I copied the first ID to the last line. The issue points to both paragraphs, and the JSON controls stay disabled until I fix it."
+        },
+        "ko": {
+          "title": "중복된 ID를 문서 안에서 찾기",
+          "alt": "Forma Write 원고 도구가 8문단과 3문단의 ID 중복을 표시하고 대사 JSON 저장 버튼을 비활성화한 모습.",
+          "caption": "마지막 줄의 ID를 첫 대사와 같게 바꾼 테스트 화면입니다. 두 문단 번호를 확인하고 오류를 고칠 때까지 JSON 저장과 복사를 할 수 없습니다."
+        }
+      }
+    ]
+  },
+  {
     project: 'placia',
     images: [
       {
@@ -68,13 +128,21 @@ export const projectMedia = [
 
 export const desk = 'assets/pixel-desk.webp';
 export const covers = [
-  { slug: 'pack-job', src: 'assets/pack-job.webp', width: 924, height: 348 },
-  { slug: 'forma', src: 'assets/forma.png', width: 64, height: 64 },
-  { slug: 'folder-preview', src: 'assets/folder-preview.png', width: 64, height: 64 },
+  { slug: 'pack-job', src: 'assets/pack-job.webp', width: 924, height: 348, en: '', ko: '' },
+  { slug: 'forma', src: 'assets/forma.png', width: 64, height: 64, en: 'Batch file conversion', ko: '파일 일괄 변환' },
+  { slug: 'folder-preview', src: 'assets/folder-preview.png', width: 64, height: 64, en: 'File previews for Windows', ko: 'Windows 파일 미리보기' },
 ];
+
+export const editors = [
+  { slug: 'forma-photo', src: 'assets/forma-photo.png', width: 128, height: 128, upstream: 'PhotoCraft 0.24.6', en: 'Sprite sheets · PSD', ko: '게임 이미지 분할 · PSD' },
+  { slug: 'forma-slides', src: 'assets/forma-slides.png', width: 128, height: 128, upstream: 'DeckCraft 0.20.0', en: 'Pitch rehearsal · PPTX', ko: '발표 대본 점검 · PPTX' },
+  { slug: 'forma-write', src: 'assets/forma-write.png', width: 128, height: 128, upstream: 'WordCraft 0.21.0', en: 'Game dialogue · DOCX', ko: '게임 대사 편집 · DOCX' },
+];
+export const sprite = 'assets/forma-sprite.png';
 
 export const publicAssets = [
   'style.css', 'script.js', 'assets/favicon.svg', desk,
   ...covers.map((cover) => cover.src),
+  ...editors.map((editor) => editor.src), sprite,
   ...projectMedia.flatMap((item) => item.images.map((image) => image.src)),
 ];

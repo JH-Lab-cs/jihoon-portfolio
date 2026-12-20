@@ -16,6 +16,7 @@ const pages = renderAll();
 const documents = new Map([...pages].map(([path, html]) => [path, parseHTML(html).document]));
 const assets = new Set(publicAssets);
 const featured = ['pack-job', 'forma', 'folder-preview'];
+const editorSlugs = ['forma-photo', 'forma-slides', 'forma-write'];
 const earlier = ['placia', 'whiskory', 'resol-routine', 'quant-research', 'resol-math'];
 
 function isContactLink(element, value) {
@@ -29,8 +30,8 @@ function isContactLink(element, value) {
 }
 
 test('both languages include every project and the existing public routes', () => {
-  assert.equal(pages.size, 24);
-  assert.deepEqual(projects.map((project) => project.slug), [...featured, ...earlier]);
+  assert.equal(pages.size, 30);
+  assert.deepEqual(projects.map((project) => project.slug), [...featured, ...editorSlugs, ...earlier]);
   for (const locale of ['en', 'ko']) {
     for (const page of ['home', 'projects', 'contact', 'not-found', ...projects.map((project) => project.slug)]) {
       const doc = documents.get(pagePath(locale, page));
@@ -42,11 +43,11 @@ test('both languages include every project and the existing public routes', () =
       assert.ok(doc.querySelector('meta[name="description"]').content.length > 30);
     }
     const home = documents.get(pagePath(locale, 'home'));
-    assert.equal(documents.get(pagePath(locale, 'projects')).querySelectorAll('.project-card').length, 8);
+    assert.equal(documents.get(pagePath(locale, 'projects')).querySelectorAll('.project-card').length, 11);
     assert.equal(home.querySelectorAll('.note-preview').length, 3);
     assert.equal(home.querySelectorAll('.archive li').length, 5);
-    assert.deepEqual([...home.querySelectorAll('.note-links a, .archive a')].map((link) => link.getAttribute('href')),
-      [...featured, ...earlier].map((slug) => `projects/${slug}/index.html`));
+    assert.deepEqual([...home.querySelectorAll('.note-links a, .editor-links a, .archive a')].map((link) => link.getAttribute('href')),
+      [...featured, ...editorSlugs, ...earlier].map((slug) => `projects/${slug}/index.html`));
   }
 });
 
@@ -235,6 +236,7 @@ test('one design is published and retired edition links are removed', () => {
 test('product screens have local assets, dimensions, captions, and explicit image links', async () => {
   assert.deepEqual(projectMedia.flatMap((item) => item.images.map((image) => image.src)), [
     'assets/screens/forma-queue.png', 'assets/screens/folder-preview.png',
+    'assets/screens/forma-photo.png', 'assets/screens/forma-slides.png', 'assets/screens/forma-write.png',
     'assets/screens/placia-atlas.webp', 'assets/screens/placia-capsules.webp', 'assets/screens/whiskory-collection.png',
   ]);
   for (const group of projectMedia) {
@@ -575,4 +577,109 @@ test('the desktop reading guide marks one section and batches fast scroll events
   f.window.dispatchEvent(new f.window.Event('resize'));
   f.frames.shift()();
   assert.deepEqual(active(), ['#implementation']);
+});
+
+test('Forma connects the privacy motivation and Rust choice to the measured work in both languages', () => {
+  for (const locale of ['en', 'ko']) {
+    const ko = locale === 'ko';
+    const home = documents.get(pagePath(locale, 'home'));
+    const forma = documents.get(pagePath(locale, 'forma'));
+    const summary = forma.querySelector('.case-summary').textContent;
+    assert.match(summary, ko ? /게임.*HEIC.*개인정보.*서버/ : /game.*HEIC.*personal information.*server/);
+    assert.match(home.querySelector('#note-forma .note-body').textContent, ko ? /게임.*사진.*메모리.*Rust/ : /game.*photos.*Rust.*memory/);
+    for (const [section, heading] of [['local-files', 'localFiles'], ['why-rust', 'whyRust']]) {
+      const label = forma.querySelector(`#engineering #${section}`);
+      assert.equal(label.textContent, copy[locale][heading]);
+      assert.equal(label.nextElementSibling.textContent, copy[locale][heading + 'Detail']);
+    }
+    assert.ok(forma.querySelector('.case-toc a[href="#why-rust"]'));
+    assert.match(forma.querySelector('#implementation-evidence').textContent, /preferences\.rs.*codec\.sh/);
+    assert.deepEqual([...forma.querySelectorAll('.bench td')].map((cell) => cell.textContent),
+      ['11.061 s', '2.859 s', '247.7 MiB', '178.7 MiB']);
+  }
+});
+
+test('the editor group links to all three attributed editions with reviewed, local icons and captures', async () => {
+  const upstream = ['PhotoCraft 0.24.6', 'DeckCraft 0.20.0', 'WordCraft 0.21.0'];
+  const formats = ['PSD', 'PPTX', 'DOCX'];
+  for (const locale of ['en', 'ko']) {
+    for (const page of ['home', 'forma']) {
+      const path = pagePath(locale, page);
+      const links = [...documents.get(path).querySelectorAll('#forma-editors .editor-links a')];
+      assert.equal(links.length, 3);
+      for (const [index, slug] of editorSlugs.entries()) {
+        const link = links[index];
+        const url = new URL(link.getAttribute('href'), `https://portfolio.test/${path}`);
+        assert.equal(url.pathname, '/' + pagePath(locale, slug));
+        assert.ok(link.textContent.includes(formats[index]));
+        const image = link.querySelector('img');
+        assert.ok(image.getAttribute('src').endsWith(`assets/${slug}.png`));
+        assert.equal(image.getAttribute('alt'), '');
+        const detail = documents.get(pagePath(locale, slug));
+        assert.ok(detail.querySelector('.case-sidebar').textContent.includes(upstream[index]));
+        assert.ok(detail.querySelector('#overview').textContent.includes(upstream[index]));
+        assert.ok(detail.querySelector('#product-screens img').getAttribute('src').endsWith(`assets/screens/${slug}.png`));
+      }
+    }
+  }
+  const pixels = new Map([
+    ['assets/forma-sprite.png', [104, 138]], ...editorSlugs.map((slug) => [`assets/${slug}.png`, [128, 128]]),
+    ['assets/screens/forma-photo.png', [1450, 930]], ['assets/screens/forma-slides.png', [1380, 900]],
+    ['assets/screens/forma-write.png', [1440, 960]],
+  ]);
+  for (const [file, dimensions] of pixels) {
+    const data = await readFile(new URL('../' + file, import.meta.url));
+    assert.equal(data.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], dimensions, file);
+    for (let start = 8; start < data.length; start += data.readUInt32BE(start) + 12) {
+      const chunk = data.subarray(start + 4, start + 8).toString('ascii');
+      assert.ok(!['eXIf', 'tEXt', 'iTXt', 'zTXt'].includes(chunk), `Review metadata in ${file}`);
+    }
+  }
+});
+
+test('sprite and dialogue examples match the packaged data without requiring JavaScript', () => {
+  for (const locale of ['en', 'ko']) {
+    const photo = documents.get(pagePath(locale, 'forma-photo')).getElementById('sprite-example');
+    assert.deepEqual([...photo.querySelectorAll('dd')].map((e) => e.textContent),
+      ['192 × 192 px', '104 × 138 px', 'x = 44, y = 24']);
+    assert.ok(photo.querySelector('label input[type="checkbox"][checked]'));
+    assert.ok(photo.querySelector('img').getAttribute('src').endsWith('assets/forma-sprite.png'));
+    const write = documents.get(pagePath(locale, 'forma-write')).getElementById('dialogue-example');
+    assert.equal(write.querySelector('mark').textContent, 'garden.001');
+    assert.deepEqual(JSON.parse(write.querySelector('details pre code').textContent),
+      { id: 'bridge.002', speaker: '여울', text: '저건 우리 그림자야.' });
+  }
+});
+
+test('slide rehearsal follows the source range, rounds up once and rejects invalid speeds', async () => {
+  for (const locale of ['en', 'ko']) {
+    const ko = locale === 'ko';
+    const staticView = documents.get(pagePath(locale, 'forma-slides')).getElementById('rehearsal');
+    assert.equal(staticView.querySelector('.reading-rate').hidden, true);
+    assert.equal(staticView.querySelector('output').textContent, ko ? '39초' : '39 sec');
+    const { document, window } = await uiFixture(locale, 'forma-slides', '#engineering');
+    const figure = document.getElementById('rehearsal');
+    assert.equal(figure.querySelector('.reading-rate').hidden, false);
+    const input = figure.querySelector('input');
+    const duration = figure.querySelector('output');
+    assert.deepEqual(['min', 'max', 'step', 'value'].map((a) => input.getAttribute(a)), ['120', '600', '10', '300']);
+    const update = (speed) => {
+      Object.defineProperty(input, 'valueAsNumber', { configurable: true, value: speed });
+      input.dispatchEvent(new window.Event('input'));
+    };
+    const noteCharacters = 39 + 43 + 32 + 45 + 34;
+    for (let speed = 120; speed <= 600; speed += 10) {
+      update(speed);
+      const seconds = Math.ceil(60 * noteCharacters / speed);
+      const expected = seconds < 60 ? (ko ? `${seconds}초` : `${seconds} sec`)
+        : (ko ? `1분 ${seconds - 60}초` : `1 min ${seconds - 60} sec`);
+      assert.equal(duration.textContent, expected);
+      assert.equal(figure.querySelector('.reading-rate span').textContent, String(speed));
+    }
+    for (const invalid of [0, 100, 121, 300.1, 601, Infinity, NaN]) {
+      update(invalid);
+      assert.equal(duration.textContent, ko ? '20초' : '20 sec');
+    }
+  }
 });

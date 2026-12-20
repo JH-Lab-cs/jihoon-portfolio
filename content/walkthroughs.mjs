@@ -225,6 +225,231 @@ export const walkthroughs = [
     }
   },
   {
+    "project": "forma-photo",
+    "en": {
+      "invariant": "The exported files must retain the order and placement of every original cell, including empty ones.",
+      "steps": [
+        {
+          "title": "Check the grid",
+          "detail": "Require equal cells and bound the total number of frames before creating a destination."
+        },
+        {
+          "title": "Read one cell",
+          "detail": "Scan the visible image row by row. Include pixels with any nonzero alpha, even a faint shadow."
+        },
+        {
+          "title": "Record both origins",
+          "detail": "Keep the cell position in the sheet and the crop offset within that cell. Store output padding separately."
+        },
+        {
+          "title": "Finish the batch",
+          "detail": "Write the manifest after the PNGs. If the operation stops, remove only the new files created during this run."
+        }
+      ],
+      "checks": [
+        [
+          "The width is not divisible by the column count",
+          "Stop before exporting a partial column."
+        ],
+        [
+          "One cell has no visible pixels",
+          "Keep its index and export a transparent image with an empty content rectangle."
+        ],
+        [
+          "The output folder already exists",
+          "Choose a numbered folder and preserve the original files."
+        ]
+      ],
+      "scope": "The current export accepts up to 64 rows and 64 columns, with a combined limit of 1,024 frames."
+    },
+    "ko": {
+      "invariant": "그림이 없는 칸까지 포함해 원래 순서와 위치를 복원할 수 있어야 합니다.",
+      "steps": [
+        {
+          "title": "격자 검사",
+          "detail": "저장 폴더를 만들기 전에 모든 칸의 크기가 같은지, 전체 프레임 수가 한도 안에 있는지 확인합니다."
+        },
+        {
+          "title": "한 칸씩 읽기",
+          "detail": "화면에 보이는 그림을 한 줄씩 읽습니다. 희미한 그림자도 남도록 알파가 0보다 큰 픽셀을 포함합니다."
+        },
+        {
+          "title": "두 기준점 기록",
+          "detail": "시트에서 칸이 시작하는 위치와 칸 안에서 그림이 시작하는 위치를 기록합니다. 출력할 때 더한 여백도 별도로 적습니다."
+        },
+        {
+          "title": "일괄 저장 마치기",
+          "detail": "PNG를 모두 내보낸 뒤 좌표 목록을 씁니다. 중간에 멈추면 이번 작업이 새로 만든 파일만 정리합니다."
+        }
+      ],
+      "checks": [
+        [
+          "가로 길이가 열 수로 나누어떨어지지 않을 때",
+          "불완전한 칸이 생기지 않도록 내보내기 전에 중단합니다."
+        ],
+        [
+          "한 칸 전체가 투명할 때",
+          "프레임 번호를 유지하고 투명한 이미지와 크기가 0인 내용 영역을 기록합니다."
+        ],
+        [
+          "같은 이름의 폴더가 있을 때",
+          "새 폴더에 번호를 붙여 기존 파일을 그대로 둡니다."
+        ]
+      ],
+      "scope": "가로와 세로는 각각 64칸까지, 전체는 1,024칸까지 내보낼 수 있습니다."
+    }
+  },
+  {
+    "project": "forma-slides",
+    "en": {
+      "invariant": "The time estimate, issue list and exported script must agree on which slides are part of the talk.",
+      "steps": [
+        {
+          "title": "Check the revision",
+          "detail": "Use the document ID together with its revision so two different decks cannot share a stale result."
+        },
+        {
+          "title": "Reuse the unchanged rows",
+          "detail": "Compare each slide with the weak reference at that position. Keep its label and count when they match."
+        },
+        {
+          "title": "Estimate the duration",
+          "detail": "Count non-whitespace characters in visible notes. Multiply by 60, divide by the chosen reading speed and round up once."
+        },
+        {
+          "title": "Write in slide order",
+          "detail": "Read the current deck when copying or exporting. Include the title and notes of each visible slide and preserve the slide numbers."
+        }
+      ],
+      "checks": [
+        [
+          "A slide is hidden",
+          "Omit it from estimated time, missing-note checks and the script."
+        ],
+        [
+          "A visible slide has no title",
+          "Flag it and let the presenter jump straight to it."
+        ],
+        [
+          "An existing file is selected",
+          "Keep the original file and ask for another name."
+        ]
+      ],
+      "scope": "Reading speed ranges from 120 to 600 characters per minute. Changing speed reuses the same character count."
+    },
+    "ko": {
+      "invariant": "예상 시간, 누락 목록, 내보낸 대본이 같은 발표 순서와 숨김 설정을 따라야 합니다.",
+      "steps": [
+        {
+          "title": "문서와 수정 번호 확인",
+          "detail": "다른 발표 파일의 수정 번호가 우연히 같아도 섞이지 않게 문서 식별자를 함께 확인합니다."
+        },
+        {
+          "title": "변경 없는 행 재사용",
+          "detail": "해당 위치에 저장해 둔 약한 참조와 현재 슬라이드를 대조합니다. 같으면 짧은 제목과 글자 수를 재사용합니다."
+        },
+        {
+          "title": "발표 시간 계산",
+          "detail": "보이는 장의 노트에서 공백을 뺀 글자 수에 60을 곱하고 분당 낭독 글자 수로 나눈 뒤 초 단위로 올림합니다."
+        },
+        {
+          "title": "현재 순서대로 저장",
+          "detail": "복사하거나 내보낼 때 현재 발표 파일을 읽습니다. 원래 장 번호를 유지한 채 보이는 장의 제목과 노트를 순서대로 담습니다."
+        }
+      ],
+      "checks": [
+        [
+          "슬라이드를 숨겼을 때",
+          "예상 시간과 노트 누락 검사, 대본에서 모두 제외합니다."
+        ],
+        [
+          "발표할 장의 제목이 비었을 때",
+          "점검 목록에 표시하고 누르면 바로 그 장으로 이동합니다."
+        ],
+        [
+          "기존 파일 이름으로 저장할 때",
+          "원래 파일을 그대로 두고 다른 이름을 선택하도록 안내합니다."
+        ]
+      ],
+      "scope": "낭독 속도는 분당 120~600자 사이에서 바꿀 수 있습니다. 속도만 바꾸면 기존 글자 수로 시간을 다시 계산합니다."
+    }
+  },
+  {
+    "project": "forma-write",
+    "en": {
+      "invariant": "Either the current draft exports in full or the existing files stay untouched.",
+      "steps": [
+        {
+          "title": "Find dialogue paragraphs",
+          "detail": "Skip headings beginning with # and empty lines. Track the original paragraph number."
+        },
+        {
+          "title": "Validate three fields",
+          "detail": "Check the ID and speaker, preserve punctuation in the line, and keep the first paragraph number for each ID."
+        },
+        {
+          "title": "Link issues to the draft",
+          "detail": "Jump to the selected issue in the current document. Recalculate the speaker totals after edits."
+        },
+        {
+          "title": "Recheck at export",
+          "detail": "Wait until text composition finishes, scan the current draft and save a new JSON file only when the entire script is valid."
+        }
+      ],
+      "checks": [
+        [
+          "Paragraphs three and eight share an ID",
+          "Point from paragraph eight to the first occurrence. Block export until the duplicate is fixed."
+        ],
+        [
+          "The spoken text contains a vertical bar",
+          "Preserve it as part of the line after the first two separators."
+        ],
+        [
+          "The draft contains a table",
+          "Flag the unsupported structure before writing any dialogue."
+        ]
+      ],
+      "scope": "The analysis is bounded to 30,000 body blocks and 4 MiB of source text. JSON output is limited to 8 MiB."
+    },
+    "ko": {
+      "invariant": "현재 원고 전체를 유효한 대사로 내보낼 수 있을 때만 새 파일을 만듭니다.",
+      "steps": [
+        {
+          "title": "대사 문단 찾기",
+          "detail": "#으로 시작하는 제목과 빈 줄은 건너뛰고 문서에서의 문단 번호를 기억합니다."
+        },
+        {
+          "title": "세 필드 검사",
+          "detail": "ID와 화자 형식을 확인하고 대사 속 문장 부호를 보존합니다. ID를 처음 읽은 문단 번호를 저장합니다."
+        },
+        {
+          "title": "오류와 원문 연결",
+          "detail": "오류를 선택하면 현재 문서에서 해당 문단을 찾습니다. 내용을 바꾸면 화자별 분량을 다시 계산합니다."
+        },
+        {
+          "title": "저장 직전 재검사",
+          "detail": "글자 조합이 끝난 뒤 원고를 다시 읽습니다. 전체 대사가 유효할 때만 새 JSON 파일을 씁니다."
+        }
+      ],
+      "checks": [
+        [
+          "3문단과 8문단의 ID가 같을 때",
+          "8문단에 처음 등장한 3문단 번호를 표시하고 수정할 때까지 내보내기를 막습니다."
+        ],
+        [
+          "대사 안에 세로줄이 있을 때",
+          "앞의 구분자 두 개 이후에 등장한 세로줄은 대사에 남깁니다."
+        ],
+        [
+          "원고 중간에 표가 있을 때",
+          "일부 대사만 저장하지 않도록 쓰기 전에 지원하지 않는 구조를 알립니다."
+        ]
+      ],
+      "scope": "분석 대상은 본문 블록 3만 개, 원문 4 MiB까지이며 JSON 출력은 8 MiB로 제한합니다."
+    }
+  },
+  {
     project: 'placia',
     en: {
       invariant: 'At registration commit, an approved first device must belong to a complete identity and usable session. A retry must not create a second independent login result.',

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A local batch converter for macOS and Windows. Drop different file types into the same list, apply shared settings and override a single row when it needs a different format.">
+  <meta name="description" content="I often convert game icons to WebP and phone photos from HEIC to JPG. I built Forma so I could do that without sending unreleased artwork or photos containing personal information to a server.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Forma — One queue for photos, video, audio and documents. | JIHOON</title>
+  <title>Forma — Convert photos, video, audio and documents on your own computer. | JIHOON</title>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/forma/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -34,11 +34,12 @@
         <div class="case-lead">
           <p class="kicker">DESKTOP APP</p>
           <h1>Forma</h1>
-          <p class="case-product-title">One queue for photos, video, audio and documents.</p>
-          <p class="case-summary">A local batch converter for macOS and Windows. Drop different file types into the same list, apply shared settings and override a single row when it needs a different format.</p>
+          <p class="case-product-title">Convert photos, video, audio and documents on your own computer.</p>
+          <p class="case-summary">I often convert game icons to WebP and phone photos from HEIC to JPG. I built Forma so I could do that without sending unreleased artwork or photos containing personal information to a server.</p>
           <div class="case-meta">
             <a class="text-link" href="#engineering">Read the dev notes <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#product-screens">See screenshots <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#forma-editors">Forma editors <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="cover-art app-cover" data-cover="forma">
@@ -57,16 +58,38 @@
             <dt>Development</dt><dd>Independent · AI-assisted</dd>
           </dl>
           <nav class="case-toc" aria-label="On this page">
-            <a href="#overview">Overview</a><a href="#product-screens">Screenshots</a><a href="#engineering">Engineering</a><a href="#implementation">Implementation</a><a href="#verification">Verification</a><a href="#boundary">Scope and limits</a>
+            <a href="#overview">Overview</a><a href="#product-screens">Screenshots</a><a href="#engineering">Why I built it</a><a href="#why-rust">Why Rust?</a><a href="#implementation">Implementation</a><a href="#verification">Verification</a><a href="#boundary">Scope and limits</a>
           </nav>
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>A game asset folder might contain a screen recording, a transparent icon and a sound effect. Forma shows the choices that make sense for each file, so a batch can keep the icon transparent and turn just the recording into a GIF.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Add a mixed folder</h4><p>Forma identifies supported inputs locally and shows the filename, size and output choice on each row.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Check individual files</h4><p>Preview a file, choose a shared preset and change the target on individual rows. Images with transparency have a restricted set of output formats.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Save a new copy</h4><p>Convert the queue while keeping the originals. You can retry only the rows that failed.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>Screenshots</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../assets/screens/forma-queue.png" target="_blank" rel="noopener" aria-label="Six inputs, one conversion queue — Open full size"><img src="../../assets/screens/forma-queue.png" width="1120" height="728" alt="Forma in dark mode with images, video and audio in a queue and per-file format controls." loading="lazy" decoding="async"></a><figcaption><strong>Six inputs, one conversion queue</strong><p>Windows build under Wine with six sample files. The MOV row uses GIF while other rows retain their own formats.</p></figcaption></figure></div></section>
+        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>One folder might hold a screen recording, a transparent icon and a sound effect. I can turn the recording into a GIF and keep the icon’s transparency in WebP, all in one queue. Forma identifies each file locally and offers formats that work for that input.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Add a mixed folder</h4><p>Forma identifies supported inputs locally and shows the filename, size and output choice on each row.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Check individual files</h4><p>Preview a file, choose a shared preset and change the target on individual rows. Images with transparency have a restricted set of output formats.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Save a new copy</h4><p>Forma checks a temporary output before saving a new copy in Converted by default. You can retry individual failed rows.</p></div></li></ol><nav class="editor-strip" id="forma-editors" aria-labelledby="editors-title">
+    <div>
+      <h3 id="editors-title">Forma editors</h3>
+      <p>Three open-source Rust editors I adapted for game development.</p>
+    </div>
+    <ul class="editor-links">
+      <li><a href="../forma-photo/index.html">
+        <img src="../../assets/forma-photo.png" loading="lazy" alt="" width="128" height="128">
+        <div><strong>Forma Photo</strong><span>Sprite sheets · PSD</span></div>
+        <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+      </a></li><li><a href="../forma-slides/index.html">
+        <img src="../../assets/forma-slides.png" loading="lazy" alt="" width="128" height="128">
+        <div><strong>Forma Slides</strong><span>Pitch rehearsal · PPTX</span></div>
+        <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+      </a></li><li><a href="../forma-write/index.html">
+        <img src="../../assets/forma-write.png" loading="lazy" alt="" width="128" height="128">
+        <div><strong>Forma Write</strong><span>Game dialogue · DOCX</span></div>
+        <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
+      </a></li>
+    </ul>
+  </nav></section><section class="product-screens case-section" id="product-screens"><h2>Screenshots</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../assets/screens/forma-queue.png" target="_blank" rel="noopener" aria-label="Six inputs, one conversion queue — Open full size"><img src="../../assets/screens/forma-queue.png" width="1120" height="728" alt="Forma in dark mode with images, video and audio in a queue and per-file format controls." loading="lazy" decoding="async"></a><figcaption><strong>Six inputs, one conversion queue</strong><p>Windows build under Wine with six sample files. The MOV row uses GIF while other rows retain their own formats.</p></figcaption></figure></div></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Forma — View project">Forma <span aria-hidden="true">↑</span></a> / Dev notes</p>
-          <h2>From 11.06 to 2.86 seconds for 100 files</h2>
-          <p>To make Forma’s conversion queue usable sooner, I read file headers in batches and generated thumbnails only for the rows in view.</p>
+          <h2>Why I built a converter that skips the upload</h2>
+          <p>I wanted game assets and personal photos to stay on my computer. I chose Rust to keep large batches responsive without filling memory with previews.</p>
+          <h3 id="local-files">What Forma saves</h3><p>The bundled media tool accepts local files and pipes. I built it with networking disabled. Forma keeps presets and the theme in preferences, leaving out the file queue and source paths. Results are saved separately from the originals.</p>
+          <h3 id="why-rust">Why Rust?</h3><p>With local conversion, large previews compete with the rest of the app for memory. I chose Rust so I could control how long those buffers lived and move decoding off the UI thread. I grouped up to 16 header reads at a time and sampled eligible PNGs one row at a time for previews. The measurements below compare two Rust builds.</p>
           <figure class="study">
     <table class="bench">
       <caption>Queueing 100 PNGs and scrolling through the list</caption>
@@ -97,10 +120,10 @@
           <p>On an Apple Silicon Mac I compared one run per build with 100 hard links to one 4,096 × 4,096 PNG. The 1,120 × 728 window used Retina scaling. Each list timing includes the same 0.6-second readiness wait. The optimized first view held 15 thumbnails.</p>
           <div class="result-note">
             <strong>The list was ready 8.202 seconds sooner</strong><p>The time to use the list fell from 11.061 to 2.859 seconds. On the first scroll to the bottom, peak combined resident memory fell from 247.7 to 178.7 MiB.</p>
-          </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>I compared the queue implementation with the benchmark script and the two recorded runs.</p><dl><dt><code>src/worker.rs</code></dt><dd>Groups short reads and retries a failed group one input at a time.</dd><dt><code>src/bin/forma/work.rs</code></dt><dd>Schedules inspection before thumbnails and evicts previews outside a padded visible range.</dd><dt><code>src/pictures/thumbnail.rs</code></dt><dd>Checks whether a PNG can use the scanline path.</dd><dt><code>packaging/bench.py</code></dt><dd>Samples the process tree about every 50 ms. Shared pages may be counted twice and short peaks can be missed.</dd></dl><p class="evidence-boundary">Apple Silicon · Forma 1.0 · December 20, 2026.</p></details>
+          </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>I compared the queue implementation with the benchmark script and the two recorded runs.</p><dl><dt><code>src/bin/forma/preferences.rs · packaging/codec.sh</code></dt><dd>The app saves settings without source paths or queue entries. The bundled media helper is built with networking disabled.</dd><dt><code>src/worker.rs</code></dt><dd>Groups short reads and retries a failed group one input at a time.</dd><dt><code>src/bin/forma/work.rs</code></dt><dd>Schedules inspection before thumbnails and evicts previews outside a padded visible range.</dd><dt><code>src/pictures/thumbnail.rs</code></dt><dd>Checks whether a PNG can use the scanline path.</dd><dt><code>packaging/bench.py</code></dt><dd>Samples the process tree about every 50 ms. Shared pages may be counted twice and short peaks can be missed.</dd></dl><p class="evidence-boundary">Apple Silicon · Forma 1.0 · December 20, 2026.</p></details>
         </section><section id="boundary" class="case-section">
           <h2>Scope and limits</h2>
-          <p>These are single-run measurements on repeated input. The timer stops before conversion. Mixed files, other machines and native Windows can behave differently. The macOS package is locally signed for personal use.</p>
+          <p>These are single-run measurements on repeated input. The timer stops before conversion. Other inputs or machines can behave differently. A separate sync client can still upload files saved into a synced folder.</p>
         </section>
       </article>
     </div>

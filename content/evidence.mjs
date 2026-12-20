@@ -52,6 +52,10 @@ export const implementationEvidence = [
       "context": "I compared the queue implementation with the benchmark script and the two recorded runs.",
       "references": [
         {
+          "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
+          "detail": "The app saves settings without source paths or queue entries. The bundled media helper is built with networking disabled."
+        },
+        {
           "path": "src/worker.rs",
           "detail": "Groups short reads and retries a failed group one input at a time."
         },
@@ -73,6 +77,10 @@ export const implementationEvidence = [
     "ko": {
       "context": "목록 처리 코드와 측정 스크립트, 변경 전후 두 실행 기록을 함께 확인했습니다.",
       "references": [
+        {
+          "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
+          "detail": "원본 경로와 작업 목록을 설정에서 제외하고 미디어 도구의 네트워크 기능을 빌드 단계에서 끕니다."
+        },
         {
           "path": "src/worker.rs",
           "detail": "짧은 검사를 묶고 묶음에 문제가 생기면 파일별로 재시도합니다."
@@ -138,6 +146,123 @@ export const implementationEvidence = [
         }
       ],
       "boundary": "2026년 12월 20일 Wine에서 실행한 Windows x64 빌드 기준입니다."
+    }
+  },
+  {
+    "project": "forma-photo",
+    "en": {
+      "context": "I checked the sprite tools added to PhotoCraft 0.24.6 against the inventory sample and independent readers.",
+      "references": [
+        {
+          "path": "crates/ui-egui/src/sprites/pack.rs",
+          "detail": "Calculates the visible bounds and records the position of every frame."
+        },
+        {
+          "path": "crates/ui-egui/src/sprites/pack/layers.rs",
+          "detail": "Builds the new layered document without modifying the source sheet."
+        },
+        {
+          "path": "Studio/tests/photo_read.py",
+          "detail": "Checks layer positions, opacity and visible colors in the exported example."
+        }
+      ],
+      "boundary": "Apple Silicon · December 20, 2026 · Six-item sample."
+    },
+    "ko": {
+      "context": "PhotoCraft 0.24.6에 추가한 게임 이미지 도구를 소지품 예제와 별도 판독기로 확인했습니다.",
+      "references": [
+        {
+          "path": "crates/ui-egui/src/sprites/pack.rs",
+          "detail": "보이는 영역을 계산하고 프레임마다 원래 위치를 기록합니다."
+        },
+        {
+          "path": "crates/ui-egui/src/sprites/pack/layers.rs",
+          "detail": "원본 시트를 수정하지 않고 레이어가 분리된 새 문서를 만듭니다."
+        },
+        {
+          "path": "Studio/tests/photo_read.py",
+          "detail": "내보낸 예제의 레이어 위치와 투명도, 보이는 색을 대조합니다."
+        }
+      ],
+      "boundary": "2026년 12월 20일 Apple Silicon Mac에서 소지품 여섯 개를 사용한 검증입니다."
+    }
+  },
+  {
+    "project": "forma-slides",
+    "en": {
+      "context": "I checked the additions to DeckCraft 0.20.0 against the sample pitch, its notes and the exported text.",
+      "references": [
+        {
+          "path": "crates/ui-egui/src/rehearsal.rs",
+          "detail": "Reuses unchanged slide summaries and excludes hidden slides from the script and timing."
+        },
+        {
+          "path": "crates/engine/src/templates/personal.rs",
+          "detail": "Provides editable templates, including the five-slide game pitch."
+        },
+        {
+          "path": "Studio/tests/office_read.py · Studio/tests/slides_load.py",
+          "detail": "Check the example with independent readers and build a larger deck to exercise the editor."
+        }
+      ],
+      "boundary": "Apple Silicon · December 20, 2026 · Sample presentation and repeated deck."
+    },
+    "ko": {
+      "context": "DeckCraft 0.20.0에 추가한 기능을 예제 발표의 원본 노트와 내보낸 대본으로 확인했습니다.",
+      "references": [
+        {
+          "path": "crates/ui-egui/src/rehearsal.rs",
+          "detail": "바뀌지 않은 장의 요약을 재사용하고 숨긴 장을 대본과 시간 계산에서 제외합니다."
+        },
+        {
+          "path": "crates/engine/src/templates/personal.rs",
+          "detail": "다섯 장의 게임 기획 발표를 포함한 편집용 서식을 만듭니다."
+        },
+        {
+          "path": "Studio/tests/office_read.py · Studio/tests/slides_load.py",
+          "detail": "별도 판독기로 발표 자료를 읽고 슬라이드를 반복한 장문 예제를 만듭니다."
+        }
+      ],
+      "boundary": "2026년 12월 20일 Apple Silicon Mac에서 예제 발표와 반복본을 확인했습니다."
+    }
+  },
+  {
+    "project": "forma-write",
+    "en": {
+      "context": "I checked the manuscript panel added to WordCraft 0.21.0 with a two-scene draft and a longer synthetic script.",
+      "references": [
+        {
+          "path": "crates/ui-egui/src/manuscript.rs",
+          "detail": "Validates IDs, locates paragraphs and rechecks the document when the writer exports."
+        },
+        {
+          "path": "Studio/shared/forma_export.rs",
+          "detail": "Creates a new output without overwriting an existing script."
+        },
+        {
+          "path": "Studio/tests/workflow.py · write-long.json",
+          "detail": "The long-document check records 8,000 paragraphs and 5,000 exported dialogue entries."
+        }
+      ],
+      "boundary": "Apple Silicon · December 20, 2026 · Sample DOCX and JSON files."
+    },
+    "ko": {
+      "context": "WordCraft 0.21.0에 추가한 원고 도구를 두 장면짜리 대사집과 긴 테스트 원고로 확인했습니다.",
+      "references": [
+        {
+          "path": "crates/ui-egui/src/manuscript.rs",
+          "detail": "ID와 원문 위치를 검사하고 내보낼 때 현재 문서를 다시 확인합니다."
+        },
+        {
+          "path": "Studio/shared/forma_export.rs",
+          "detail": "같은 이름의 기존 파일을 덮어쓰지 않고 새 파일만 저장합니다."
+        },
+        {
+          "path": "Studio/tests/workflow.py · write-long.json",
+          "detail": "긴 대사집 8,000문단과 내보낸 대사 5,000개의 검사 기록을 대조했습니다."
+        }
+      ],
+      "boundary": "2026년 12월 20일 Apple Silicon Mac에서 확인한 DOCX와 JSON 예제입니다."
     }
   },
   {
