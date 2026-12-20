@@ -138,9 +138,10 @@ function socials(locale) {
   </div>`;
 }
 
-/** @param {Project} project */
-function projectLanguages(project) {
-  return `<small class="project-languages">${project.languages.map(escapeHtml).join(' · ')}</small>`;
+/** @param {Locale} locale @param {Project} project */
+function projectLanguages(locale, project) {
+  const label = copy[locale].languageLabel;
+  return `<span class="language-line"><span class="language-label">${label}</span><small class="project-languages">${project.languages.map(escapeHtml).join(' · ')}</small></span>`;
 }
 
 /** @param {Project} project */
@@ -215,10 +216,18 @@ function earlierWork(locale) {
       <h2 id="more-title">${c.other}</h2>
       <a class="text-link" href="${href('projects')}">${c.allWork} ${icon.arr}</a>
     </div>
-    <ul class="archive">${others.map((project) => `<li><a href="${href(project.slug)}">
-      <strong>${escapeHtml(project.name)}</strong>
-      <span>${escapeHtml(productProfile(project, locale).title)}</span>${projectLanguages(project)}${icon.arr}
-    </a></li>`).join('')}</ul>
+    <table class="archive" aria-labelledby="more-title">
+      <thead><tr>
+        <th scope="col">${c.projectColumn}</th>
+        <th scope="col">${c.summaryColumn}</th>
+        <th scope="col">${c.languageLabel}</th>
+      </tr></thead>
+      <tbody>${others.map((project) => `<tr>
+        <th scope="row"><a href="${href(project.slug)}">${escapeHtml(project.name)}${icon.arr}</a></th>
+        <td>${escapeHtml(productProfile(project, locale).title)}</td>
+        <td>${projectLanguages(locale, project)}</td>
+      </tr>`).join('')}</tbody>
+    </table>
   </section>`;
 }
 
@@ -273,7 +282,7 @@ export function renderProjects(locale) {
               <p class="meta">${String(index + 1).padStart(2, '0')} / ${escapeHtml(project.category)}</p>
               <h3>${escapeHtml(project.name)}</h3>
               <p class="status">${escapeHtml(project[locale].status)}</p>
-              ${projectLanguages(project)}
+              ${projectLanguages(locale, project)}
             </div>
             <div class="project-copy">
               <h4>${escapeHtml(product.title)}</h4>
@@ -379,10 +388,11 @@ export function renderProject(locale, project) {
         <div class="case-sidebar-inner">
           <strong>${escapeHtml(project.name)}</strong>
           <dl>
-            <dt>${c.stack}</dt><dd>${projectStack(project)}</dd>
-            <dt>${c.status}</dt><dd>${escapeHtml(p.status)}</dd>
-            <dt>${c.process}</dt><dd>${editor ? c.editorProcess : c.processValue}</dd>
-            ${editor ? `<dt>${c.basedOn}</dt><dd>${escapeHtml(editor.upstream)}</dd>` : ''}
+            <div class="case-languages"><dt>${c.languageLabel}</dt><dd>${project.languages.map(escapeHtml).join(' · ')}</dd></div>
+            <div class="case-stack"><dt>${c.stack}</dt><dd>${project.tags.map(escapeHtml).join(' · ')}</dd></div>
+            <div><dt>${c.status}</dt><dd>${escapeHtml(p.status)}</dd></div>
+            <div><dt>${c.process}</dt><dd>${editor ? c.editorProcess : c.processValue}</dd></div>
+            ${editor ? `<div><dt>${c.basedOn}</dt><dd>${escapeHtml(editor.upstream)}</dd></div>` : ''}
           </dl>
           <nav class="case-toc" aria-label="${c.inPage}">
             ${toc.map(([id, label]) => `<a href="#${id}">${escapeHtml(label)}</a>`).join('')}

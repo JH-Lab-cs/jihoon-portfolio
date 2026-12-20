@@ -28,8 +28,9 @@ Edit the source modules and commit the regenerated HTML together.
 - `content/projects.mjs` and `content/products.mjs` pair product introductions
   with engineering decisions, trade-offs, results and limits by slug.
   List the main programming languages in `languages` and keep engines,
-  frameworks, platforms and topics in `tags`. The homepage and project index
-  use the same language list as the corresponding case study.
+  frameworks, platforms and topics in `tags`. The earlier projects table,
+  project list and case studies share the same language list. Case studies
+  display languages and other technologies separately.
 - `content/walkthroughs.mjs` and `content/evidence.mjs` provide execution
   steps, edge cases and source references for the ten main case studies.
   The archive has its own verification and reuse notes.

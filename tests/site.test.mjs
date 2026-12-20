@@ -45,7 +45,7 @@ test('both languages include every project and the existing public routes', () =
     const home = documents.get(pagePath(locale, 'home'));
     assert.equal(documents.get(pagePath(locale, 'projects')).querySelectorAll('.project-card').length, 11);
     assert.equal(home.querySelectorAll('.note-preview').length, 3);
-    assert.equal(home.querySelectorAll('.archive li').length, 5);
+    assert.equal(home.querySelectorAll('.archive tbody tr').length, 5);
     assert.deepEqual([...home.querySelectorAll('.note-links a, .editor-links a, .archive a')].map((link) => link.getAttribute('href')),
       [...featured, ...editorSlugs, ...earlier].map((slug) => `projects/${slug}/index.html`));
   }
@@ -436,11 +436,15 @@ test('the profile distinguishes recent game and Rust work from earlier app and b
       assert.equal(page.querySelector('.kicker').textContent, 'Software Developer');
       assert.doesNotMatch(page.documentElement.textContent, /Game & Rust Developer/);
     }
-    assert.match(home.querySelector('.hero .intro').textContent,
-      ko ? /Python.*TypeScript.*백엔드.*모바일.*요즘.*Unity.*PACK JOB.*Rust/ : /mobile.*Python.*TypeScript.*Right now.*PACK JOB.*Unity.*Rust/);
+    const intro = home.querySelector('.hero .intro').textContent;
+    assert.match(intro, ko ? /백엔드.*모바일 앱.*최근.*Unity.*PACK JOB.*Rust.*효율적인 데스크톱 도구/ :
+      /backend services.*mobile apps.*These days.*PACK JOB.*Unity.*efficient desktop tools.*Rust/);
+    for (const bio of [intro, about.querySelector('.about').textContent]) {
+      assert.doesNotMatch(bio, /TypeScript|Python|Kotlin|Swift|Dart/);
+    }
     assert.equal(home.querySelector('#more-title').textContent, ko ? '이전 프로젝트' : 'Earlier projects');
     assert.match(about.querySelector('.about').textContent.replace(/\s+/g, ' '),
-      /Placia.*Swift.*Kotlin.*TypeScript.*Resol Routine.*Dart.*Python.*PACK JOB.*Rust/);
+      /Placia.*Resol Routine.*API.*PACK JOB.*Rust.*Forma/);
     assert.match(listing.querySelector('.page-heading').textContent, ko ? /최근.*Unity.*C#.*Rust.*모바일/ : /current.*Unity.*C#.*Rust.*mobile/);
     assert.equal(home.querySelector('.note-preview:not([hidden])').id, 'note-pack-job');
   }
@@ -456,16 +460,31 @@ test('project language lists stay consistent and separate from frameworks and pl
   for (const locale of ['en', 'ko']) {
     const home = documents.get(pagePath(locale, 'home'));
     const listing = documents.get(pagePath(locale, 'projects'));
+    const label = locale === 'ko' ? '사용 언어' : 'Languages used';
     const languageText = (slug) => expected[slug].join(' · ');
+    const table = home.querySelector('table.archive[aria-labelledby="more-title"]');
+    assert.deepEqual([...table.querySelectorAll('thead th[scope="col"]')].map((th) => th.textContent),
+      locale === 'ko' ? ['프로젝트', '소개', label] : ['Project', 'Overview', label]);
+    for (const [index, row] of [...table.querySelectorAll('tbody tr')].entries()) {
+      const slug = earlier[index];
+      assert.equal(row.querySelector('th[scope="row"] a').getAttribute('href'), 'projects/' + slug + '/index.html');
+      assert.equal(row.querySelector('td').textContent, productProfiles.find((p) => p.slug === slug)[locale].title);
+      assert.equal(row.querySelector('.language-label').textContent, label);
+      assert.equal(row.querySelector('.project-languages').textContent, languageText(slug));
+    }
     assert.deepEqual([...home.querySelectorAll('.archive .project-languages')].map((e) => e.textContent), earlier.map(languageText));
     for (const { slug, languages, tags } of projects) {
       assert.deepEqual(languages, expected[slug]);
       const allTags = [...languages, ...tags];
       assert.equal(new Set(allTags).size, allTags.length);
       const card = listing.querySelector(`.project-link[href="${slug}/index.html"]`);
+      assert.equal(card.querySelector('.language-label').textContent, label);
       assert.equal(card.querySelector('.project-languages').textContent, languageText(slug));
       const detail = documents.get(pagePath(locale, slug));
-      assert.equal(detail.querySelector('.case-sidebar dd').textContent, allTags.join(' · '));
+      assert.equal(detail.querySelector('.case-languages dt').textContent, label);
+      assert.equal(detail.querySelector('.case-languages dd').textContent, languageText(slug));
+      assert.equal(detail.querySelector('.case-stack dt').textContent, copy[locale].stack);
+      assert.equal(detail.querySelector('.case-stack dd').textContent, tags.join(' · '));
       if (featured.includes(slug)) assert.equal(home.querySelector(`#note-${slug} .meta`).textContent, allTags.join(' · '));
     }
   }
