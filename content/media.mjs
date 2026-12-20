@@ -126,7 +126,10 @@ export const projectMedia = [
   },
 ];
 
-export const desk = 'assets/pixel-desk.webp';
+export const desk = {
+  src: 'assets/pixel-desk.webp', width: 1672, height: 941,
+  mimic: 'assets/windowsill-mimic.png',
+};
 export const covers = [
   { slug: 'pack-job', src: 'assets/pack-job.webp', width: 924, height: 348, en: '', ko: '' },
   { slug: 'forma', src: 'assets/forma.png', width: 64, height: 64, en: 'Batch file conversion', ko: '파일 일괄 변환' },
@@ -141,7 +144,7 @@ export const editors = [
 export const sprite = 'assets/forma-sprite.png';
 
 export const publicAssets = [
-  'style.css', 'script.js', 'assets/favicon.svg', desk,
+  'style.css', 'script.js', 'assets/favicon.svg', desk.src, desk.mimic,
   ...covers.map((cover) => cover.src),
   ...editors.map((editor) => editor.src), sprite,
   ...projectMedia.flatMap((item) => item.images.map((image) => image.src)),

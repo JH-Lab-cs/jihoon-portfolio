@@ -124,7 +124,12 @@ function coverImage(locale, page, project) {
 function deskImage(locale, page) {
   const { c, asset } = helpers(locale, page);
   return `<div class="pixel-art">
-    <img src="${asset(desk)}" width="1672" height="941" fetchpriority="high" alt="${c.deskAlt}">
+    <img src="${asset(desk.src)}" width="${desk.width}" height="${desk.height}" fetchpriority="high" alt="${c.deskAlt}">
+    <svg class="desk-mimic" viewBox="0 0 ${desk.width} ${desk.height}" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#100a2c" opacity=".68" d="M228 642h12v-4h30v2h19v2h10v2h8v4h-8v3h-15v2h-22v-2h-15v-3h-15v-2h-4z"/>
+      <path fill="#090520" opacity=".72" d="M237 642h32v2h25v2h-7v2h-35v-2h-12v-2h-3z"/>
+      <image href="${asset(desk.mimic)}" x="233" y="589" width="68" height="68"/>
+    </svg>
     <span class="ascii" aria-hidden="true"></span>
     <button class="art-mode" type="button" aria-label="${c.ascii}" aria-pressed="false" hidden>${icon.ascii}</button>
   </div>`;

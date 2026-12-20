@@ -22,7 +22,7 @@ export const copy = {
       "Jihoon"
     ],
     "intro": "I’ve built backend services and mobile apps. These days I’m building PACK JOB, a co-op game in Unity, and developing efficient desktop tools in Rust.",
-    "deskAlt": "A developer in headphones, seen from behind at a desk overlooking the city at dusk.",
+    "deskAlt": "A developer wearing headphones, seen from behind at dusk. A railway curves from the city into the monitor. A tiny mimic sits beside a plant on the windowsill.",
     "ascii": "ASCII view",
     "gameAlt": "PACK JOB — a cleaner and a wide-eyed chest mimic.",
     "notes": "Dev notes",
@@ -112,7 +112,7 @@ export const copy = {
       "이지훈입니다"
     ],
     "intro": "백엔드를 개발하고 모바일 앱을 만들어 왔습니다. 최근에는 Unity로 협동 게임 PACK JOB을 만들고, Rust로 효율적인 데스크톱 도구를 개발 중입니다.",
-    "deskAlt": "해 질 무렵 도시가 내려다보이는 작업실에서 헤드폰을 끼고 코딩하는 개발자의 뒷모습.",
+    "deskAlt": "해 질 무렵 헤드폰을 쓴 개발자의 뒷모습. 창밖의 선로가 모니터로 이어지고 창가 화분 옆에는 작은 미믹이 앉아 있다.",
     "ascii": "문자 그래픽",
     "gameAlt": "PACK JOB 로고 옆에 청소부와 눈이 커다란 상자 미믹이 있는 캡슐 아트.",
     "notes": "개발 노트",

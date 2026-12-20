@@ -490,6 +490,27 @@ test('project language lists stay consistent and separate from frameworks and pl
   }
 });
 
+test('the train scene keeps a single decorative mimic on the windowsill in both languages', () => {
+  for (const locale of ['en', 'ko']) {
+    for (const page of ['home', 'contact']) {
+      const path = pagePath(locale, page);
+      const art = documents.get(path).querySelector('.pixel-art');
+      const scene = art.querySelector('img');
+      const overlay = art.querySelector('svg.desk-mimic');
+      assert.ok(overlay, path);
+      assert.equal(overlay.getAttribute('aria-hidden'), 'true');
+      assert.equal(overlay.getAttribute('viewBox'), `0 0 ${scene.getAttribute('width')} ${scene.getAttribute('height')}`);
+      assert.equal(overlay.getAttribute('preserveAspectRatio'), 'xMidYMid slice');
+      assert.match(scene.getAttribute('alt'), locale === 'ko' ? /선로.*창가.*미믹/ : /railway.*mimic.*windowsill/i);
+      const sprites = art.querySelectorAll('image');
+      assert.equal(sprites.length, 1, path);
+      const sprite = sprites[0];
+      assert.equal(new URL(sprite.getAttribute('href'), `https://portfolio.test/${path}`).pathname, '/assets/windowsill-mimic.png');
+      assert.deepEqual(['x', 'y', 'width', 'height'].map((key) => sprite.getAttribute(key)), ['233', '589', '68', '68']);
+    }
+  }
+});
+
 test('the developer desk and the three featured notes have working static links before enhancement', () => {
   for (const locale of ['en', 'ko']) {
     const home = documents.get(pagePath(locale, 'home'));

@@ -82,9 +82,12 @@ The local server also sends HTTP security headers.
 
 ## Artwork and product evidence
 
-The pixel desk illustrates the developer introduction. The PACK JOB image
-is the game's supplied capsule art. Both are kept separate from gameplay
-evidence. The Rust tool covers use the apps' own icons. Their screenshots
+The home and About pages share a dusk illustration with a railway that
+continues onto the developer's monitor. A separate pixel mimic sits beside
+the plant on the left windowsill. The overlay uses the illustration's
+1672 × 941 coordinates so both layers crop together on smaller screens.
+The PACK JOB project uses the game's supplied capsule art. Neither image
+is gameplay evidence. The Rust tool covers use the apps' own icons. Their screenshots
 show sample files in the Windows x64 builds running under Wine.
 
 The original site provided three more screenshots.

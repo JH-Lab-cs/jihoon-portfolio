@@ -55,6 +55,13 @@ test('HTTP delivery serves both languages and enforces static-file boundaries', 
   assert.equal(await head.text(), '');
   const script = await get('/script.js');
   assert.match(script.headers.get('content-type'), /^text\/javascript/);
+  const mimic = await get('/assets/windowsill-mimic.png');
+  assert.equal(mimic.status, 200);
+  assert.equal(mimic.headers.get('content-type'), 'image/png');
+  const png = Buffer.from(await mimic.arrayBuffer());
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [96, 96]);
+  assert.equal(png[25], 6, 'The windowsill sprite must be RGBA.');
   for (const [path, type] of [
     ['/assets/screens/placia-atlas.webp', 'image/webp'], ['/assets/screens/placia-capsules.webp', 'image/webp'],
     ['/assets/screens/whiskory-collection.png', 'image/png'], ['/assets/screens/forma-queue.png', 'image/png'],
