@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Formelt converts files locally. I converted six synthetic clips to MP4 on an M4 Mac. All 36 exports stayed under their size limits. See the results for each run.">
+  <meta name="description" content="On an M4 Mac, Formelt took 1.80 seconds to check and convert 96 JPEGs to PNG, down from 4.66. All 36 MP4 exports met their size limits in a separate test.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jihoon Lee">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/projects/forma/">
   <meta property="og:title" content="Formelt — Convert images, video, audio, and documents on your computer | Jihoon Lee">
-  <meta property="og:description" content="Formelt converts files locally. I converted six synthetic clips to MP4 on an M4 Mac. All 36 exports stayed under their size limits. See the results for each run.">
+  <meta property="og:description" content="On an M4 Mac, Formelt took 1.80 seconds to check and convert 96 JPEGs to PNG, down from 4.66. All 36 MP4 exports met their size limits in a separate test.">
   <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/formelt.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="890">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="A transparent sample icon in Formelt with PNG, WebP and GIF options.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Formelt — Convert images, video, audio, and documents on your computer | Jihoon Lee">
-  <meta name="twitter:description" content="Formelt converts files locally. I converted six synthetic clips to MP4 on an M4 Mac. All 36 exports stayed under their size limits. See the results for each run.">
+  <meta name="twitter:description" content="On an M4 Mac, Formelt took 1.80 seconds to check and convert 96 JPEGs to PNG, down from 4.66. All 36 MP4 exports met their size limits in a separate test.">
   <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/formelt.png">
   <meta name="twitter:image:alt" content="A transparent sample icon in Formelt with PNG, WebP and GIF options.">
   <meta name="theme-color" content="#171823">
@@ -53,10 +53,10 @@
           <h1>Formelt</h1>
           <p class="case-product-title">Convert images, video, audio, and documents on your computer</p>
           <p class="case-summary">I built Formelt (formerly Forma) to convert photos without uploading them. In version 1.3.2, you can select individual PDF pages and set a file size limit for MP4 exports.</p>
-          <dl class="lead-role"><dt>My role</dt><dd>File previews and MP4 encoding optimization</dd></dl>
-          <p class="case-decision">I kept the encoder settings fixed and limited decoding and filtering to one thread each in both passes. For files with a size limit, I reserve space for audio before calculating the video bitrate.</p>
+          <dl class="lead-role"><dt>My role</dt><dd>Batch conversion, previews, and MP4 encoding</dd></dl>
+          <p class="case-decision">I parallelized image conversion so Formelt can process up to three small images at once, depending on CPU cores and memory. Even when conversions finish out of order, Formelt shows prompts and saves files in the original order.</p>
           <div class="case-meta">
-            <a class="text-link" href="#verification">MP4 test results <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#verification">Performance tests <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#engineering">Forma 1.0 · Image previews <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#product-screens">See screenshots <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#forma-editors">Forma editors <span aria-hidden="true">↓</span></a>
@@ -98,10 +98,10 @@
             <div class="case-languages"><dt>Languages used</dt><dd>Rust</dd></div>
             <div class="case-stack"><dt>Built with</dt><dd>Iced · macOS · Windows</dd></div>
             <div class="case-status"><dt>Status</dt><dd>Personal project</dd></div>
-            <div class="case-role"><dt>My role</dt><dd>File previews and MP4 encoding optimization</dd></div>
+            <div class="case-role"><dt>My role</dt><dd>Batch conversion, previews, and MP4 encoding</dd></div>
           </dl>
           <nav class="case-toc" aria-label="On this page">
-            <a href="#overview">Overview</a><a href="#product-screens">Screenshots</a><a href="#verification">Formelt 1.3.2 · MP4 encoding</a><a href="#engineering">Forma 1.0 · Image previews</a><a href="#why-rust">Why Rust?</a><a href="#implementation">Loading previews</a><a href="#preview-verification">Preview test results</a><a href="#boundary">Preview test limits</a>
+            <a href="#overview">Overview</a><a href="#product-screens">Screenshots</a><a href="#verification">Formelt 1.3.2 · Test results</a><a href="#engineering">Forma 1.0 · Image previews</a><a href="#why-rust">Why Rust?</a><a href="#implementation">Loading previews</a><a href="#preview-verification">Preview test results</a><a href="#boundary">Preview test limits</a>
           </nav>
         </div>
       </aside>
@@ -128,9 +128,49 @@
     </ul>
   </nav></section><section class="product-screens case-section" id="product-screens"><h2>Screenshots</h2><div class="screen-gallery "><figure><a class="screen-image-link" href="../../assets/screens/formelt.png" target="_blank" rel="noopener" aria-label="Formelt 1.3.2 · Format selection — View full-size image"><img src="../../assets/screens/formelt.png" width="890" height="560" alt="A transparent sample icon in Formelt with PNG, WebP and GIF options." loading="lazy" decoding="async"></a><figcaption><strong>Formelt 1.3.2 · Format selection</strong><p>The English interface shows a multilingual filename and a transparency preview. Output formats appear before the file tools.</p></figcaption></figure><figure><a class="screen-image-link" href="../../assets/screens/forma-queue.png" target="_blank" rel="noopener" aria-label="Forma 1.0 · Six inputs, one queue — View full-size image"><img src="../../assets/screens/forma-queue.png" width="1120" height="728" alt="Forma in dark mode with images, video and audio in a queue and per-file format controls." loading="lazy" decoding="async"></a><figcaption><strong>Forma 1.0 · Six inputs, one queue</strong><p>Windows build under Wine with six sample files. The MOV row uses GIF while other rows retain their own formats.</p></figcaption></figure></div></section>
         <section class="engineering-intro" id="verification">
-    <h2>Formelt 1.3.2 · MP4 encoding</h2>
-    <p>I compared two thread counts for decoding and filtering, alternating between them on the same synthetic clips. For each run, I recorded the higher of the two passes’ peak memory readings.</p>
-    <div class="result-note"><strong>24.7 MiB less peak memory for 4K video</strong><p>Across three runs per setting, the median fell from 369.5 to 344.8 MiB. I compared the output files byte for byte at both 1080p and 4K. They matched at each resolution.</p></div>
+    <h2>Formelt 1.3.2 · Test results</h2>
+    <div class="result-note" id="batch-results">
+      <strong>61.5% less time for 96 images</strong>
+      <p>On an M4 Mac, the median time to check 96 JPEGs and save them as PNGs fell from 4.66 to 1.80 seconds. All 96 PNGs matched the previous outputs byte for byte. A single image took about 0.11 seconds in either version.</p>
+    </div>
+    <h3 id="preview-memory">Memory use for 4K image previews</h3>
+    <p>I changed the preview generator to read the exported image one row at a time. For a 4K photo exported as PNG, the worker’s peak memory use fell by 22.5%. The previews matched pixel for pixel.</p>
+    <details id="performance" class="study">
+      <summary>Timings and memory use</summary>
+      <table class="bench">
+        <caption>Median time per task</caption>
+        <thead><tr><th scope="col">Test</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">96 files, with checks</th><td>4.66 s</td><td>1.80 s</td></tr>
+          <tr><th scope="row">96 files, conversion only</th><td>4.34 s</td><td>1.55 s</td></tr>
+          <tr><th scope="row">1 file, with checks</th><td>107.24 ms</td><td>107.90 ms</td></tr>
+          <tr><th scope="row">PNG preview</th><td>348.98 ms</td><td>237.77 ms</td></tr>
+          <tr><th scope="row">JPEG preview</th><td>593.83 ms</td><td>366.36 ms</td></tr>
+          <tr><th scope="row">WebP preview</th><td>1.26 s</td><td>1.03 s</td></tr>
+          <tr><th scope="row">2× AI upscaling</th><td>5.34 s</td><td>2.07 s</td></tr>
+        </tbody>
+      </table>
+      <p>On December 27, 2026, I alternated between two Formelt 1.3.2 builds on an M4 Mac (16&nbsp;GiB, macOS 27.3.1). I used identical synthetic inputs and timed five runs per build after one warm-up each.</p>
+      <p>I timed the batch conversion code in a release-mode test harness using 96 JPEGs at 384×216. Processing files in parallel can increase total memory use.</p>
+      <p>For a separate test, I copied those images under different names to make 2,000 files. In one run, the updated build checked and converted them in 36.71 seconds. It preserved the originals and saved the results in order.</p>
+      <p>I used a preinstalled Real-ESRGAN animation model to upscale a two-second 128×72 clip with audio to 256×144. All 66 frames fit in one batch instead of three. The output video and audio were identical across builds. This test covered only that small clip.</p>
+      <div class="case-meta"><table class="bench">
+        <caption>4K previews · Median peak RSS</caption>
+        <thead><tr><th scope="col">Test</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PNG</th><td>47.94 MiB</td><td>37.14 MiB</td></tr>
+          <tr><th scope="row">JPG</th><td>45.28 MiB</td><td>34.59 MiB</td></tr>
+          <tr><th scope="row">WebP</th><td>86.58 MiB</td><td>86.70 MiB</td></tr>
+        </tbody>
+      </table></div>
+      <p>I exported a 3840×2160 JPEG to each format and generated a preview 2560 pixels wide. For previews and video upscaling, I timed the worker from launch to exit after file inspection. Memory readings cover that worker alone (RSS).</p>
+      <p>WebP timings varied widely. The median rose from 1.30 to 1.48 seconds in the first five runs. I ran ten more pairs and reported the median of all 15 runs per build. The updated build was faster in 11 pairs.</p>
+      <p>In a separate test with development builds, I enlarged a 1920×1080 photo. The old viewer had to wait for a new image in all five runs. The updated viewer could reuse the existing preview immediately in all five.</p>
+      <div class="case-meta"><a class="text-link" href="../../assets/formelt-1.3.2-performance.csv" download>Download 40 paired results (CSV) <span aria-hidden="true">↓</span></a></div>
+    </details>
+    <h3 id="mp4-memory">4K MP4 encoding</h3>
+    <p>I kept the encoder settings fixed and limited decoding and filtering to one thread each in both passes. I alternated between the two configurations on the same synthetic clips.</p>
+    <div class="result-note"><strong>Peak memory use fell by 6.7%</strong><p>Over three runs per setting, median peak memory fell from 369.5 to 344.8 MiB, a drop of 24.7 MiB. I compared the output files byte for byte at both 1080p and 4K. They matched at each resolution.</p></div>
     <h3>Scope and limits</h3><p>I measured FFmpeg on a Mac with Apple silicon. The figures exclude the app window and Rust worker. A separate timing test on an M4 Mac showed too much variation to establish a speed difference.</p>
     <div class="case-meta">
       <a class="text-link" href="#encoding">See memory measurements <span aria-hidden="true">↑</span></a>
@@ -151,7 +191,7 @@
       <div class="case-meta"><a class="text-link" href="../../assets/formelt-1.3.2-mp4.csv" download>Download results (CSV) <span aria-hidden="true">↓</span></a></div>
     </details>
     <h3 id="local-files">What stays on the device</h3><p>I disabled network access in the bundled media tool. Formelt saves your language and presets, but leaves the file queue and source paths out of your preferences. Converted files are saved separately.</p>
-    <details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>I checked how Formelt splits the available space between video and audio, then tested the two-pass encoder in the packaged Mac app.</p><dl><dt><code>src/bin/forma/preferences.rs · packaging/codec.sh</code></dt><dd>The app saves settings without source paths or queue entries. The bundled media helper is built with networking disabled.</dd><dt><code>src/size_limit.rs · src/media/two_pass.rs · packaging/smoke.py</code></dt><dd>Formelt sets a bitrate for each stream and checks the resulting MP4. If the file is too large, it can repeat the second pass at a lower bitrate.</dd></dl><p class="evidence-boundary">Formelt 1.3.2 · Memory test on December 21, 2026. Separate timing and file size tests on December 26.</p></details>
+    <details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>I checked the order of prompts and saved files during batch conversion, compared the outputs byte for byte, and tested the two-pass MP4 encoder on macOS.</p><dl><dt><code>src/batch.rs · src/batch/limit.rs · tests/batch.rs</code></dt><dd>Each worker writes to a temporary folder. The queue handles confirmations and saves in order, and discards unfinished work on cancellation.</dd><dt><code>src/pictures/thumbnail.rs · src/upscale/video.rs</code></dt><dd>The comparison view reads supported exports one row at a time. For AI upscaling, I grouped more small frames into each batch without raising the memory budget.</dd><dt><code>src/bin/forma/preferences.rs · packaging/codec.sh</code></dt><dd>The app saves settings without source paths or queue entries. The bundled media helper is built with networking disabled.</dd><dt><code>src/size_limit.rs · src/media/two_pass.rs · packaging/smoke.py</code></dt><dd>Formelt sets a bitrate for each stream and checks the resulting MP4. If the file is too large, it can repeat the second pass at a lower bitrate.</dd></dl><p class="evidence-boundary">Formelt 1.3.2 · December 2026. I measured MP4 memory use on the 21st, encoding time and file size on the 26th, and batch conversion, previews, and AI upscaling on the 27th.</p></details>
   </section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Formelt — View project">Formelt <span aria-hidden="true">↑</span></a> / Forma 1.0 · Image previews</p>

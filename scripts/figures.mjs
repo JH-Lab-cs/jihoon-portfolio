@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { sprite, gameplay, mp4Trials } from '../content/media.mjs';
+import { sprite, gameplay, mp4Trials, performanceTrials } from '../content/media.mjs';
 import { copy } from '../content/site.mjs';
 
 /** @typedef {'en'|'ko'} Locale */
@@ -61,6 +61,91 @@ export function gameplayFigure(locale, asset) {
   </figure>`;
 }
 
+// The public CSV pairs the same synthetic input across builds. Warm-ups are excluded.
+const pairs = readFileSync(new URL(`../${performanceTrials}`, import.meta.url), 'utf8')
+  .trim().split(/\r?\n/).slice(1).map(line => line.split(','));
+
+/** @param {string} name @param {number} column */
+function median(name, column) {
+  const values = pairs.filter(row => row[0] === name).map(row => Number(row[column])).sort((a, b) => a - b);
+  if (values.length !== (name === 'preview_webp' ? 15 : 5) || values.some(v => !Number.isFinite(v) || v <= 0)) {
+    throw new Error('Check the paired Formelt measurements for ' + name);
+  }
+  return values[Math.floor(values.length / 2)];
+}
+
+/** @param {Locale} locale @param {string} csv */
+export function performanceStudy(locale, csv) {
+  const ko = locale === 'ko';
+  const seconds = ko ? '초' : ' s';
+  /** @param {string} id @param {string} label @param {number} column @param {string} unit */
+  function row(id, label, column, unit) {
+    const cells = [column, column + 1].map(index => {
+      const value = median(id, index);
+      return `<td>${(unit === seconds ? value / 1000 : value).toFixed(2)}${unit}</td>`;
+    });
+    return `<tr><th scope="row">${label}</th>${cells.join('')}</tr>`;
+  }
+  const header = `<thead><tr><th scope="col">${ko ? '항목' : 'Test'}</th><th scope="col">${ko ? '변경 전' : 'Before'}</th><th scope="col">${ko ? '변경 후' : 'After'}</th></tr></thead>`;
+  return `<div class="result-note" id="batch-results">
+      <strong>${ko ? '사진 96장 변환 시간 61.5% 단축' : '61.5% less time for 96 images'}</strong>
+      <p>${ko
+        ? 'M4 Mac에서 JPG 96장을 검사하고 PNG로 저장하기까지 걸린 시간의 중앙값이 4.66초에서 1.80초로 줄었습니다. 96장 모두 변환 결과가 이전과 바이트 단위로 같았습니다. 한 장만 변환할 때는 두 버전 모두 약 0.11초가 걸렸습니다.'
+        : 'On an M4 Mac, the median time to check 96 JPEGs and save them as PNGs fell from 4.66 to 1.80 seconds. All 96 PNGs matched the previous outputs byte for byte. A single image took about 0.11 seconds in either version.'}</p>
+    </div>
+    <h3 id="preview-memory">${ko ? '4K 이미지 비교 화면의 메모리 사용량' : 'Memory use for 4K image previews'}</h3>
+    <p>${ko
+      ? '비교 화면을 만들 때 변환된 이미지를 한 줄씩 읽도록 바꿨습니다. 4K 사진을 PNG로 변환해 미리 볼 때 처리 프로세스의 최대 메모리 사용량이 22.5% 줄었습니다. 두 버전의 미리보기는 픽셀 단위로 일치했습니다.'
+      : 'I changed the preview generator to read the exported image one row at a time. For a 4K photo exported as PNG, the worker’s peak memory use fell by 22.5%. The previews matched pixel for pixel.'}</p>
+    <details id="performance" class="study">
+      <summary>${ko ? '변환 시간과 메모리 측정값' : 'Timings and memory use'}</summary>
+      <table class="bench">
+        <caption>${ko ? '작업별 소요 시간 중앙값' : 'Median time per task'}</caption>
+        ${header}
+        <tbody>
+          ${row('batch_96', ko ? '96장 · 검사 포함' : '96 files, with checks', 4, seconds)}
+          ${row('batch_96', ko ? '96장 · 변환만' : '96 files, conversion only', 2, seconds)}
+          ${row('single_1', ko ? '1장 · 검사 포함' : '1 file, with checks', 4, ' ms')}
+          ${row('preview_png', ko ? 'PNG 비교' : 'PNG preview', 2, ' ms')}
+          ${row('preview_jpg', ko ? 'JPG 비교' : 'JPEG preview', 2, ' ms')}
+          ${row('preview_webp', ko ? 'WebP 비교' : 'WebP preview', 2, seconds)}
+          ${row('ai_2x', ko ? 'AI 영상 2배 확대' : '2× AI upscaling', 2, seconds)}
+        </tbody>
+      </table>
+      <p>${ko
+        ? '2026년 12월 27일, M4 Mac(16&nbsp;GiB, macOS 27.3.1)에서 같은 합성 입력으로 Formelt 1.3.2의 변경 전후 버전을 번갈아 실행했습니다. 버전별로 한 번씩 예열한 뒤 5회씩 측정했습니다.'
+        : 'On December 27, 2026, I alternated between two Formelt 1.3.2 builds on an M4 Mac (16&nbsp;GiB, macOS 27.3.1). I used identical synthetic inputs and timed five runs per build after one warm-up each.'}</p>
+      <p>${ko
+        ? '일괄 변환은 배포용 설정으로 빌드한 테스트 프로그램에서 384×216 JPG 96장으로 측정했습니다. 병렬 처리 시 전체 메모리 사용량은 늘 수 있습니다.'
+        : 'I timed the batch conversion code in a release-mode test harness using 96 JPEGs at 384×216. Processing files in parallel can increase total memory use.'}</p>
+      <p>${ko
+        ? '파일명만 바꿔 같은 사진을 2,000장으로 늘린 뒤 개선한 버전으로 한 번 더 테스트했습니다. 검사부터 저장까지 36.71초가 걸렸고, 원본은 그대로 유지됐으며 결과는 목록 순서대로 저장됐습니다.'
+        : 'For a separate test, I copied those images under different names to make 2,000 files. In one run, the updated build checked and converted them in 36.71 seconds. It preserved the originals and saved the results in order.'}</p>
+      <p>${ko
+        ? 'AI 확대는 소리가 있는 2초짜리 128×72 영상(66프레임)으로 측정했습니다. 미리 설치한 Real-ESRGAN 애니메이션 모델로 2배 확대할 때, 세 묶음으로 나눴던 프레임을 한 번에 처리했습니다. 출력 영상과 오디오는 이전과 같았습니다. 고해상도 영상은 이 실험에 포함하지 않았습니다.'
+        : 'I used a preinstalled Real-ESRGAN animation model to upscale a two-second 128×72 clip with audio to 256×144. All 66 frames fit in one batch instead of three. The output video and audio were identical across builds. This test covered only that small clip.'}</p>
+      <div class="case-meta"><table class="bench">
+        <caption>${ko ? '4K 미리보기 · 최대 메모리 중앙값' : '4K previews · Median peak RSS'}</caption>
+        ${header}
+        <tbody>
+          ${row('preview_png', 'PNG', 6, ' MiB')}
+          ${row('preview_jpg', 'JPG', 6, ' MiB')}
+          ${row('preview_webp', 'WebP', 6, ' MiB')}
+        </tbody>
+      </table></div>
+      <p>${ko
+        ? '3840×2160 JPG를 각 형식으로 변환하고 긴 변이 2560픽셀인 미리보기를 만들었습니다. 이미지 비교와 영상 확대 시간은 파일 검사 후 처리 프로세스를 실행한 시점부터 종료까지입니다. 메모리(RSS)는 이 프로세스만 측정했습니다.'
+        : 'I exported a 3840×2160 JPEG to each format and generated a preview 2560 pixels wide. For previews and video upscaling, I timed the worker from launch to exit after file inspection. Memory readings cover that worker alone (RSS).'}</p>
+      <p>${ko
+        ? 'WebP는 처음 5회 중앙값이 1.30초에서 1.48초로 늘었고 편차도 컸습니다. 10회씩 더 측정해 표에는 버전별 15회 중앙값을 실었습니다. 15쌍 중 11쌍에서 시간이 줄었습니다.'
+        : 'WebP timings varied widely. The median rose from 1.30 to 1.48 seconds in the first five runs. I ran ten more pairs and reported the median of all 15 runs per build. The updated build was faster in 11 pairs.'}</p>
+      <p>${ko
+        ? '별도 개발 빌드에서는 1920×1080 사진을 크게 볼 때 기존 미리보기를 즉시 표시할 수 있는지 확인했습니다. 변경 전에는 5회 모두 새 이미지를 기다려야 했고, 변경 후에는 5회 모두 기존 미리보기를 바로 쓸 수 있었습니다.'
+        : 'In a separate test with development builds, I enlarged a 1920×1080 photo. The old viewer had to wait for a new image in all five runs. The updated viewer could reuse the existing preview immediately in all five.'}</p>
+      <div class="case-meta"><a class="text-link" href="${csv}" download>${ko ? '전후 측정값 40쌍 받기 (CSV)' : 'Download 40 paired results (CSV)'} <span aria-hidden="true">↓</span></a></div>
+    </details>`;
+}
+
 // The public log starts with three integer columns, one line per completed conversion.
 const measurements = readFileSync(new URL(`../${mp4Trials}`, import.meta.url), 'utf8').trim().split(/\r?\n/);
 if (!measurements.shift()?.startsWith('height,cap_bytes,output_bytes,')) throw new Error('Unexpected MP4 trial columns');
@@ -107,7 +192,7 @@ export function encodingFigure(locale) {
   const ko = locale === 'ko';
   return `<figure id="encoding" class="study case-proof">
     <table class="bench encoding-bench">
-      <caption>${copy[locale].currentRelease}</caption>
+      <caption>${copy[locale].mp4Encoding}</caption>
       <thead><tr><th scope="col">${ko ? '입력' : 'Input'}</th><th scope="col">${ko ? '변경 전' : 'Before'}</th><th scope="col">${ko ? '변경 후' : 'After'}</th></tr></thead>
       <tbody>
         <tr><th scope="row">1080p</th><td>126.2 MiB</td><td>115.6 MiB</td></tr>

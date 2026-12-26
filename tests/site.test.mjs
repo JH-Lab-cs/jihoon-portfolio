@@ -9,7 +9,7 @@ import { copy, contactEmail, github } from '../content/site.mjs';
 import { capabilities, investigations } from '../content/engineering.mjs';
 import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
-import { projectMedia, publicAssets, mp4Trials } from '../content/media.mjs';
+import { projectMedia, publicAssets, mp4Trials, performanceTrials } from '../content/media.mjs';
 import { highlights } from '../content/highlights.mjs';
 import { implementationEvidence, previewEvidence } from '../content/evidence.mjs';
 
@@ -1031,9 +1031,11 @@ test('Formelt separates encoder measurements from the earlier Forma queue experi
     assert.match(forma.querySelector('#engineering .bench caption').textContent, /Forma 1\.0/);
     assert.match(forma.querySelector('#engineering > p:not(.kicker)').textContent, /Forma 1\.0/);
     assert.match(home.querySelector('#note-forma .note-body').textContent.replace(/\s+/g, ' '), ko ?
-      /Rust.*4K.*MP4.*FFmpeg.*중앙값.*바이트/ : /Rust.*4K.*FFmpeg.*median.*MP4.*byte for byte/);
+      /Rust.*96장.*중앙값.*61\.5%.*바이트.*MP4 36개/ : /Rust.*median.*96 images.*61\.5%.*byte for byte.*36 MP4s/);
     assert.match(forma.querySelector('.case-decision').textContent, ko ?
-      /인코더 설정.*두 패스.*디코딩.*필터링.*스레드.*하나씩/ : /encoder settings fixed.*decoding and filtering.*one thread each.*both passes/);
+      /최대 세 장.*동시에.*확인 창.*목록 순서.*저장/ : /up to three.*at once.*prompts.*saves files.*original order/);
+    assert.match(forma.querySelector('#mp4-memory + p').textContent, ko ?
+      /인코더 설정.*두 패스.*디코딩.*필터링.*스레드.*하나로/ : /encoder settings fixed.*decoding and filtering.*one thread each.*both passes/);
     assert.match(forma.querySelector('#implementation-evidence').textContent, /two_pass\.rs.*smoke\.py/);
     for (const [study, section, heading] of [['verification', 'local-files', 'localFiles'], ['engineering', 'why-rust', 'whyRust']]) {
       const label = forma.querySelector(`#${study} #${section}`);
@@ -1058,7 +1060,8 @@ test('Formelt links the current MP4 results and the earlier preview study to the
     assert.equal(toc('preview-verification'), copy[locale].previewResults);
     assert.equal(doc.querySelector('.case-lead .case-meta a').getAttribute('href'), '#verification');
     assert.equal(current.querySelector('h2').textContent, copy[locale].currentRelease);
-    assert.match(current.querySelector('.result-note').textContent, /24\.7 MiB.*369\.5.*344\.8.*1080p.*4K/);
+    assert.match(current.querySelector('#mp4-memory + p + .result-note').textContent, /6\.7%.*369\.5.*344\.8.*24\.7 MiB.*1080p.*4K/);
+    assert.match(current.querySelector('#mp4-memory ~ h3 + p').textContent, /FFmpeg/);
     assert.ok(current.querySelector('a[href="#encoding"]'));
     assert.ok(current.querySelector('a[href="#encoding-time"]'));
     assert.doesNotMatch(current.textContent, /Forma 1\.0|8\.2|bench\.py/);
@@ -1079,6 +1082,72 @@ test('Formelt links the current MP4 results and the earlier preview study to the
     const f = await uiFixture(locale, 'forma', '#preview-evidence');
     assert.ok(f.document.querySelector('#preview-evidence[open]'));
     assert.ok(f.document.querySelector('.language-switch a:not([hidden])').getAttribute('href').endsWith('#preview-evidence'));
+  }
+});
+
+test('Formelt reports the paired timings and preview worker memory in both languages', async () => {
+  const csv = await readFile(new URL('../' + performanceTrials, import.meta.url), 'utf8');
+  const [header, ...lines] = csv.trim().split(/\r?\n/);
+  assert.equal(header, 'test,pair,before_ms,after_ms,before_with_check_ms,after_with_check_ms,before_peak_mib,after_peak_mib,output_identical');
+  assert.equal(lines.length, 40);
+  const groups = new Map();
+  for (const line of lines) {
+    const [name, pair, ...cells] = line.split(',');
+    assert.equal(cells.length, 7);
+    assert.equal(cells.pop(), 'yes');
+    const queue = name === 'batch_96' || name === 'single_1';
+    cells.forEach((value, i) => {
+      if (i < 2 || (i < 4) === queue) assert.match(value, /^\d+(?:\.\d+)?$/);
+      else assert.equal(value, '');
+    });
+    if (!groups.has(name)) groups.set(name, []);
+    const rows = groups.get(name);
+    assert.equal(pair, String(rows.length + 1));
+    rows.push(cells.map(Number));
+  }
+  function medians(name, index) {
+    const rows = groups.get(name);
+    assert.equal(rows.length, name === 'preview_webp' ? 15 : 5);
+    return [index, index + 1].map(col => rows.map(row => row[col]).sort((a, b) => a - b)[(rows.length - 1) / 2]);
+  }
+  const [before, after] = medians('batch_96', 2);
+  const drop = ((1 - after / before) * 100).toFixed(1) + '%';
+  const [oldPeak, newPeak] = medians('preview_png', 4);
+  const peakDrop = ((1 - newPeak / oldPeak) * 100).toFixed(1) + '%';
+  assert.equal(groups.get('preview_webp').filter(([a, b]) => b < a).length, 11);
+  const highlight = highlights.find(item => item.slug === 'forma');
+  assert.equal(highlight.date, '2026-12-27');
+  for (const locale of ['en', 'ko']) {
+    const ko = locale === 'ko';
+    const sec = ko ? '초' : ' s';
+    const seconds = n => (n / 1000).toFixed(2);
+    const metric = seconds(before) + (ko ? '초' : '') + ' → ' + seconds(after) + sec;
+    assert.equal(highlight[locale].metric, metric);
+    assert.ok(highlight[locale].preview.includes(drop));
+    const doc = documents.get(pagePath(locale, 'forma'));
+    const result = doc.querySelector('#batch-results');
+    assert.ok(result.querySelector('strong').textContent.includes(drop));
+    assert.match(result.textContent, /M4 Mac.*96.*PNG.*4\.66.*1\.80.*0\.11/);
+    assert.ok(doc.querySelector('#preview-memory + p').textContent.includes(peakDrop));
+    const study = doc.querySelector('#verification details#performance');
+    assert.ok(!study.hasAttribute('open'));
+    assert.match(study.textContent, /384×216.*2,000.*36\.71/s);
+    assert.match(study.textContent, /128×72.*66/);
+    assert.match(study.textContent, /WebP.*1\.30.*1\.48.*15.*11/);
+    assert.match(study.textContent, ko ? /1920×1080.*5회.*5회/ : /1920×1080.*five.*five/);
+    const tables = [...study.querySelectorAll('table')];
+    assert.deepEqual(tables.map(t => t.querySelectorAll('tbody tr').length), [7, 3]);
+    const cells = (name, index, unit) => medians(name, index).map(n => (unit === sec ? seconds(n) : n.toFixed(2)) + unit);
+    assert.deepEqual([...study.querySelectorAll('tbody tr')].map(row => [...row.querySelectorAll('td')].map(td => td.textContent)), [
+      cells('batch_96', 2, sec), cells('batch_96', 0, sec), cells('single_1', 2, ' ms'),
+      cells('preview_png', 0, ' ms'), cells('preview_jpg', 0, ' ms'), cells('preview_webp', 0, sec), cells('ai_2x', 0, sec),
+      cells('preview_png', 4, ' MiB'), cells('preview_jpg', 4, ' MiB'), cells('preview_webp', 4, ' MiB'),
+    ]);
+    const url = new URL(study.querySelector('a[download]').getAttribute('href'), 'https://portfolio.test/' + pagePath(locale, 'forma'));
+    assert.equal(url.pathname, '/' + performanceTrials);
+    const { document } = await uiFixture(locale, 'forma', '#performance');
+    assert.ok(document.querySelector('#performance[open]'));
+    assert.ok(document.querySelector('.language-switch a').getAttribute('href').endsWith('#performance'));
   }
 });
 
@@ -1306,10 +1375,10 @@ test('the same three scoped results lead the homepage, project index, detail and
           /계산.*로컬.*Steam.*측정하지/ : /calculated.*locally.*haven’t measured.*Steam/);
       }
       if (item.slug === 'forma') {
-        assert.match(proof.label, locale === 'ko' ? /4K.*최대 메모리/ : /Peak memory.*4K/);
+        assert.match(proof.label, locale === 'ko' ? /M4 Mac.*JPG 96장.*PNG/ : /96 JPEGs.*PNG.*M4 Mac/);
         assert.match(detail.querySelector('#encoding > p').textContent, locale === 'ko' ?
           /Mac.*3회.*중앙값/ : /three runs.*Mac.*median/);
-        assert.ok(proof.preview.includes(((1 - 344.8 / 369.5) * 100).toFixed(1) + '%'));
+        assert.ok(detail.querySelector('#mp4-memory + p + .result-note').textContent.includes(((1 - 344.8 / 369.5) * 100).toFixed(1) + '%'));
       }
       assert.equal(link.querySelector('strong').textContent, proof.metric);
       assert.equal(link.querySelector('.note-label').textContent, proof.label);

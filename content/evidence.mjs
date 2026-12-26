@@ -49,8 +49,16 @@ export const implementationEvidence = [
   {
     "project": "forma",
     "en": {
-      "context": "I checked how Formelt splits the available space between video and audio, then tested the two-pass encoder in the packaged Mac app.",
+      "context": "I checked the order of prompts and saved files during batch conversion, compared the outputs byte for byte, and tested the two-pass MP4 encoder on macOS.",
       "references": [
+        {
+          "path": "src/batch.rs · src/batch/limit.rs · tests/batch.rs",
+          "detail": "Each worker writes to a temporary folder. The queue handles confirmations and saves in order, and discards unfinished work on cancellation."
+        },
+        {
+          "path": "src/pictures/thumbnail.rs · src/upscale/video.rs",
+          "detail": "The comparison view reads supported exports one row at a time. For AI upscaling, I grouped more small frames into each batch without raising the memory budget."
+        },
         {
           "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
           "detail": "The app saves settings without source paths or queue entries. The bundled media helper is built with networking disabled."
@@ -60,11 +68,19 @@ export const implementationEvidence = [
           "detail": "Formelt sets a bitrate for each stream and checks the resulting MP4. If the file is too large, it can repeat the second pass at a lower bitrate."
         }
       ],
-      "boundary": "Formelt 1.3.2 · Memory test on December 21, 2026. Separate timing and file size tests on December 26."
+      "boundary": "Formelt 1.3.2 · December 2026. I measured MP4 memory use on the 21st, encoding time and file size on the 26th, and batch conversion, previews, and AI upscaling on the 27th."
     },
     "ko": {
-      "context": "영상과 오디오에 용량을 배분하는 코드를 확인한 뒤, Mac용 앱에 포함된 2패스 인코더를 테스트했습니다.",
+      "context": "일괄 변환 중 확인 창과 파일 저장 순서를 점검하고, 변경 전후 결과를 바이트 단위로 대조했습니다. macOS에서 MP4 2패스 인코더도 테스트했습니다.",
       "references": [
+        {
+          "path": "src/batch.rs · src/batch/limit.rs · tests/batch.rs",
+          "detail": "변환한 파일은 각각 임시 폴더에 둡니다. 목록 순서대로 확인을 거쳐 저장하고, 취소하면 아직 저장하지 않은 결과를 지웁니다."
+        },
+        {
+          "path": "src/pictures/thumbnail.rs · src/upscale/video.rs",
+          "detail": "비교 화면에서는 지원되는 형식의 결과 파일을 한 줄씩 읽습니다. 영상 AI 확대에서는 메모리 예산을 유지하면서 작은 프레임을 한 번에 더 많이 처리하도록 했습니다."
+        },
         {
           "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
           "detail": "원본 경로와 작업 목록을 설정에서 제외하고 미디어 도구의 네트워크 기능을 빌드 단계에서 끕니다."
@@ -74,7 +90,7 @@ export const implementationEvidence = [
           "detail": "영상과 오디오의 비트레이트를 정하고 변환한 MP4를 검사합니다. 용량을 초과하면 비트레이트를 낮춰 두 번째 패스만 다시 실행할 수 있습니다."
         }
       ],
-      "boundary": "Formelt 1.3.2로 2026년 12월 21일에 메모리를 측정하고 26일에 인코딩 시간과 파일 용량을 각각 별도로 측정했습니다."
+      "boundary": "Formelt 1.3.2로 2026년 12월 21일에는 MP4 인코딩 메모리, 26일에는 인코딩 시간과 파일 용량, 27일에는 일괄 변환·미리보기·AI 확대 성능을 측정했습니다."
     }
   },
   {

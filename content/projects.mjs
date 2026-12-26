@@ -45,7 +45,7 @@ export const projects = [
     "tags": ["Iced", "macOS", "Windows"],
     "kind": "case",
     "en": {
-      "contribution": "File previews and MP4 encoding optimization",
+      "contribution": "Batch conversion, previews, and MP4 encoding",
       "category": "File converter",
       "status": "Personal project",
       "title": "Choosing a format before the previews load",
@@ -60,7 +60,7 @@ export const projects = [
       "boundary": "I measured how long it took to use the list with one repeated image. Results may vary with a mix of files. If you save to a synced folder, your sync app may still upload the files."
     },
     "ko": {
-      "contribution": "파일 미리보기와 MP4 인코딩 최적화",
+      "contribution": "일괄 변환, 미리보기, MP4 인코딩 최적화",
       "category": "파일 변환 도구",
       "status": "개인 프로젝트",
       "title": "미리보기가 뜨기 전에 출력 형식 고르기",

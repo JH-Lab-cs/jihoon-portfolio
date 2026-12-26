@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Formelt는 파일을 내 컴퓨터에서 변환합니다. M4 Mac에서 합성 영상 6개를 MP4로 36회 변환해 모두 용량 제한을 지켰습니다. 각 회차의 측정값을 공개합니다.">
+  <meta name="description" content="M4 Mac에서 Formelt로 JPG 96장을 검사하고 PNG로 변환하는 시간이 4.66초에서 1.80초로 줄었습니다. 별도로 변환한 MP4 파일 36개도 모두 용량 제한을 지켰습니다.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="이지훈">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/ko/projects/forma/">
   <meta property="og:title" content="Formelt — 사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환 | 이지훈">
-  <meta property="og:description" content="Formelt는 파일을 내 컴퓨터에서 변환합니다. M4 Mac에서 합성 영상 6개를 MP4로 36회 변환해 모두 용량 제한을 지켰습니다. 각 회차의 측정값을 공개합니다.">
+  <meta property="og:description" content="M4 Mac에서 Formelt로 JPG 96장을 검사하고 PNG로 변환하는 시간이 4.66초에서 1.80초로 줄었습니다. 별도로 변환한 MP4 파일 36개도 모두 용량 제한을 지켰습니다.">
   <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/formelt.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="890">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="투명한 샘플 아이콘을 불러온 Formelt와 PNG, WebP, GIF 선택 목록.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Formelt — 사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환 | 이지훈">
-  <meta name="twitter:description" content="Formelt는 파일을 내 컴퓨터에서 변환합니다. M4 Mac에서 합성 영상 6개를 MP4로 36회 변환해 모두 용량 제한을 지켰습니다. 각 회차의 측정값을 공개합니다.">
+  <meta name="twitter:description" content="M4 Mac에서 Formelt로 JPG 96장을 검사하고 PNG로 변환하는 시간이 4.66초에서 1.80초로 줄었습니다. 별도로 변환한 MP4 파일 36개도 모두 용량 제한을 지켰습니다.">
   <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/formelt.png">
   <meta name="twitter:image:alt" content="투명한 샘플 아이콘을 불러온 Formelt와 PNG, WebP, GIF 선택 목록.">
   <meta name="theme-color" content="#171823">
@@ -53,10 +53,10 @@
           <h1>Formelt</h1>
           <p class="case-product-title">사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환</p>
           <p class="case-summary">사진을 서버에 올리지 않고 변환하고 싶어 만들었습니다. Forma에서 이름을 바꾼 Formelt 1.3.2에서는 PDF의 특정 페이지만 변환하거나 MP4 파일의 최대 용량을 지정할 수 있습니다.</p>
-          <dl class="lead-role"><dt>담당한 작업</dt><dd>파일 미리보기와 MP4 인코딩 최적화</dd></dl>
-          <p class="case-decision">인코더 설정은 유지하고 두 패스 모두 디코딩과 필터링에 스레드를 하나씩만 할당했습니다. 파일 용량에 상한을 두면 오디오에 필요한 공간을 먼저 확보한 뒤 영상 비트레이트를 계산합니다.</p>
+          <dl class="lead-role"><dt>담당한 작업</dt><dd>일괄 변환, 미리보기, MP4 인코딩 최적화</dd></dl>
+          <p class="case-decision">CPU 코어 수와 메모리 용량에 따라 작은 사진을 최대 세 장까지 동시에 변환하도록 했습니다. 변환이 끝나는 순서와 관계없이 확인 창은 목록 순서대로 뜨고, 파일도 같은 순서로 저장됩니다.</p>
           <div class="case-meta">
-            <a class="text-link" href="#verification">MP4 인코딩 검증 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#verification">성능 측정 결과 <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#engineering">Forma 1.0 · 미리보기 <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#product-screens">화면 보기 <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#forma-editors">Forma 편집 도구 <span aria-hidden="true">↓</span></a>
@@ -98,10 +98,10 @@
             <div class="case-languages"><dt>사용 언어</dt><dd>Rust</dd></div>
             <div class="case-stack"><dt>사용 기술</dt><dd>Iced · macOS · Windows</dd></div>
             <div class="case-status"><dt>진행 상태</dt><dd>개인 프로젝트</dd></div>
-            <div class="case-role"><dt>담당한 작업</dt><dd>파일 미리보기와 MP4 인코딩 최적화</dd></div>
+            <div class="case-role"><dt>담당한 작업</dt><dd>일괄 변환, 미리보기, MP4 인코딩 최적화</dd></div>
           </dl>
           <nav class="case-toc" aria-label="이 페이지에서">
-            <a href="#overview">프로젝트 개요</a><a href="#product-screens">실제 화면</a><a href="#verification">Formelt 1.3.2 · MP4 인코딩</a><a href="#engineering">Forma 1.0 · 미리보기</a><a href="#why-rust">Rust를 선택한 이유</a><a href="#implementation">미리보기 구현 방식</a><a href="#preview-verification">미리보기 검증 결과</a><a href="#boundary">미리보기 검증 범위</a>
+            <a href="#overview">프로젝트 개요</a><a href="#product-screens">실제 화면</a><a href="#verification">Formelt 1.3.2 · 테스트 결과</a><a href="#engineering">Forma 1.0 · 미리보기</a><a href="#why-rust">Rust를 선택한 이유</a><a href="#implementation">미리보기 구현 방식</a><a href="#preview-verification">미리보기 검증 결과</a><a href="#boundary">미리보기 검증 범위</a>
           </nav>
         </div>
       </aside>
@@ -128,9 +128,49 @@
     </ul>
   </nav></section><section class="product-screens case-section" id="product-screens"><h2>실제 화면</h2><div class="screen-gallery "><figure><a class="screen-image-link" href="../../../assets/screens/formelt.png" target="_blank" rel="noopener" aria-label="Formelt 1.3.2 · 변환 형식 선택 — 원본 이미지 보기"><img src="../../../assets/screens/formelt.png" width="890" height="560" alt="투명한 샘플 아이콘을 불러온 Formelt와 PNG, WebP, GIF 선택 목록." loading="lazy" decoding="async"></a><figcaption><strong>Formelt 1.3.2 · 변환 형식 선택</strong><p>영문 화면에서 여러 언어가 섞인 파일 이름과 투명 배경을 확인했습니다. 자주 쓰는 변환 형식을 파일 도구보다 먼저 보여 줍니다.</p></figcaption></figure><figure><a class="screen-image-link" href="../../../assets/screens/forma-queue.png" target="_blank" rel="noopener" aria-label="Forma 1.0 · 여섯 파일의 일괄 설정 — 원본 이미지 보기"><img src="../../../assets/screens/forma-queue.png" width="1120" height="728" alt="사진, 영상, 음원 여섯 개와 행별 출력 형식을 보여 주는 Forma의 어두운 화면." loading="lazy" decoding="async"></a><figcaption><strong>Forma 1.0 · 여섯 파일의 일괄 설정</strong><p>Windows 빌드를 Wine에서 실행한 화면입니다. 샘플 여섯 개 중 MOV 한 줄만 GIF로 바꾸고 다른 행은 각자의 설정을 유지합니다.</p></figcaption></figure></div></section>
         <section class="engineering-intro" id="verification">
-    <h2>Formelt 1.3.2 · MP4 인코딩</h2>
-    <p>디코딩과 필터링에 쓰는 스레드 수만 바꿔 같은 합성 영상을 번갈아 변환했습니다. 매번 첫 번째 패스와 두 번째 패스에서 측정한 최대 메모리 사용량 중 더 큰 값을 기록했습니다.</p>
-    <div class="result-note"><strong>4K 영상 변환 시 최대 메모리 사용량 24.7 MiB 감소</strong><p>설정별로 3회씩 측정한 결과, 중앙값이 369.5 MiB에서 344.8 MiB로 줄었습니다. 1080p와 4K 모두 설정 변경 전후의 출력 파일이 바이트 단위까지 같았습니다.</p></div>
+    <h2>Formelt 1.3.2 · 테스트 결과</h2>
+    <div class="result-note" id="batch-results">
+      <strong>사진 96장 변환 시간 61.5% 단축</strong>
+      <p>M4 Mac에서 JPG 96장을 검사하고 PNG로 저장하기까지 걸린 시간의 중앙값이 4.66초에서 1.80초로 줄었습니다. 96장 모두 변환 결과가 이전과 바이트 단위로 같았습니다. 한 장만 변환할 때는 두 버전 모두 약 0.11초가 걸렸습니다.</p>
+    </div>
+    <h3 id="preview-memory">4K 이미지 비교 화면의 메모리 사용량</h3>
+    <p>비교 화면을 만들 때 변환된 이미지를 한 줄씩 읽도록 바꿨습니다. 4K 사진을 PNG로 변환해 미리 볼 때 처리 프로세스의 최대 메모리 사용량이 22.5% 줄었습니다. 두 버전의 미리보기는 픽셀 단위로 일치했습니다.</p>
+    <details id="performance" class="study">
+      <summary>변환 시간과 메모리 측정값</summary>
+      <table class="bench">
+        <caption>작업별 소요 시간 중앙값</caption>
+        <thead><tr><th scope="col">항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">96장 · 검사 포함</th><td>4.66초</td><td>1.80초</td></tr>
+          <tr><th scope="row">96장 · 변환만</th><td>4.34초</td><td>1.55초</td></tr>
+          <tr><th scope="row">1장 · 검사 포함</th><td>107.24 ms</td><td>107.90 ms</td></tr>
+          <tr><th scope="row">PNG 비교</th><td>348.98 ms</td><td>237.77 ms</td></tr>
+          <tr><th scope="row">JPG 비교</th><td>593.83 ms</td><td>366.36 ms</td></tr>
+          <tr><th scope="row">WebP 비교</th><td>1.26초</td><td>1.03초</td></tr>
+          <tr><th scope="row">AI 영상 2배 확대</th><td>5.34초</td><td>2.07초</td></tr>
+        </tbody>
+      </table>
+      <p>2026년 12월 27일, M4 Mac(16&nbsp;GiB, macOS 27.3.1)에서 같은 합성 입력으로 Formelt 1.3.2의 변경 전후 버전을 번갈아 실행했습니다. 버전별로 한 번씩 예열한 뒤 5회씩 측정했습니다.</p>
+      <p>일괄 변환은 배포용 설정으로 빌드한 테스트 프로그램에서 384×216 JPG 96장으로 측정했습니다. 병렬 처리 시 전체 메모리 사용량은 늘 수 있습니다.</p>
+      <p>파일명만 바꿔 같은 사진을 2,000장으로 늘린 뒤 개선한 버전으로 한 번 더 테스트했습니다. 검사부터 저장까지 36.71초가 걸렸고, 원본은 그대로 유지됐으며 결과는 목록 순서대로 저장됐습니다.</p>
+      <p>AI 확대는 소리가 있는 2초짜리 128×72 영상(66프레임)으로 측정했습니다. 미리 설치한 Real-ESRGAN 애니메이션 모델로 2배 확대할 때, 세 묶음으로 나눴던 프레임을 한 번에 처리했습니다. 출력 영상과 오디오는 이전과 같았습니다. 고해상도 영상은 이 실험에 포함하지 않았습니다.</p>
+      <div class="case-meta"><table class="bench">
+        <caption>4K 미리보기 · 최대 메모리 중앙값</caption>
+        <thead><tr><th scope="col">항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PNG</th><td>47.94 MiB</td><td>37.14 MiB</td></tr>
+          <tr><th scope="row">JPG</th><td>45.28 MiB</td><td>34.59 MiB</td></tr>
+          <tr><th scope="row">WebP</th><td>86.58 MiB</td><td>86.70 MiB</td></tr>
+        </tbody>
+      </table></div>
+      <p>3840×2160 JPG를 각 형식으로 변환하고 긴 변이 2560픽셀인 미리보기를 만들었습니다. 이미지 비교와 영상 확대 시간은 파일 검사 후 처리 프로세스를 실행한 시점부터 종료까지입니다. 메모리(RSS)는 이 프로세스만 측정했습니다.</p>
+      <p>WebP는 처음 5회 중앙값이 1.30초에서 1.48초로 늘었고 편차도 컸습니다. 10회씩 더 측정해 표에는 버전별 15회 중앙값을 실었습니다. 15쌍 중 11쌍에서 시간이 줄었습니다.</p>
+      <p>별도 개발 빌드에서는 1920×1080 사진을 크게 볼 때 기존 미리보기를 즉시 표시할 수 있는지 확인했습니다. 변경 전에는 5회 모두 새 이미지를 기다려야 했고, 변경 후에는 5회 모두 기존 미리보기를 바로 쓸 수 있었습니다.</p>
+      <div class="case-meta"><a class="text-link" href="../../../assets/formelt-1.3.2-performance.csv" download>전후 측정값 40쌍 받기 (CSV) <span aria-hidden="true">↓</span></a></div>
+    </details>
+    <h3 id="mp4-memory">4K MP4 인코딩</h3>
+    <p>인코더 설정은 유지하고 두 패스 모두 디코딩과 필터링에 쓰는 스레드를 각각 두 개에서 하나로 줄였습니다. 두 설정으로 같은 합성 영상을 번갈아 변환했습니다.</p>
+    <div class="result-note"><strong>최대 메모리 사용량 6.7% 감소</strong><p>설정별로 3회씩 측정한 결과, 중앙값이 369.5 MiB에서 344.8 MiB로 24.7 MiB 줄었습니다. 1080p와 4K 모두 설정 변경 전후의 출력 파일이 바이트 단위까지 같았습니다.</p></div>
     <h3>검증 범위</h3><p>Apple Silicon Mac에서 FFmpeg가 사용한 메모리만 측정했습니다. 앱 화면과 Rust 작업자의 메모리 사용량은 제외했습니다. 별도로 진행한 M4 Mac 테스트에서는 실행 시간의 편차가 커서 속도 차이를 판단하기 어려웠습니다.</p>
     <div class="case-meta">
       <a class="text-link" href="#encoding">메모리 측정표 보기 <span aria-hidden="true">↑</span></a>
@@ -151,7 +191,7 @@
       <div class="case-meta"><a class="text-link" href="../../../assets/formelt-1.3.2-mp4.csv" download>36회 측정 기록 받기 (CSV) <span aria-hidden="true">↓</span></a></div>
     </details>
     <h3 id="local-files">원본 파일과 경로 관리</h3><p>변환 도구의 네트워크 기능을 끄고 로컬 파일과 파이프만 읽도록 빌드했습니다. 언어와 프리셋은 저장하지만 작업 목록과 원본 경로는 설정에 남기지 않습니다. 변환한 파일은 원본과 따로 저장합니다.</p>
-    <details class="implementation-evidence" id="implementation-evidence"><summary>구현 코드와 테스트 내역</summary><p>영상과 오디오에 용량을 배분하는 코드를 확인한 뒤, Mac용 앱에 포함된 2패스 인코더를 테스트했습니다.</p><dl><dt><code>src/bin/forma/preferences.rs · packaging/codec.sh</code></dt><dd>원본 경로와 작업 목록을 설정에서 제외하고 미디어 도구의 네트워크 기능을 빌드 단계에서 끕니다.</dd><dt><code>src/size_limit.rs · src/media/two_pass.rs · packaging/smoke.py</code></dt><dd>영상과 오디오의 비트레이트를 정하고 변환한 MP4를 검사합니다. 용량을 초과하면 비트레이트를 낮춰 두 번째 패스만 다시 실행할 수 있습니다.</dd></dl><p class="evidence-boundary">Formelt 1.3.2로 2026년 12월 21일에 메모리를 측정하고 26일에 인코딩 시간과 파일 용량을 각각 별도로 측정했습니다.</p></details>
+    <details class="implementation-evidence" id="implementation-evidence"><summary>구현 코드와 테스트 내역</summary><p>일괄 변환 중 확인 창과 파일 저장 순서를 점검하고, 변경 전후 결과를 바이트 단위로 대조했습니다. macOS에서 MP4 2패스 인코더도 테스트했습니다.</p><dl><dt><code>src/batch.rs · src/batch/limit.rs · tests/batch.rs</code></dt><dd>변환한 파일은 각각 임시 폴더에 둡니다. 목록 순서대로 확인을 거쳐 저장하고, 취소하면 아직 저장하지 않은 결과를 지웁니다.</dd><dt><code>src/pictures/thumbnail.rs · src/upscale/video.rs</code></dt><dd>비교 화면에서는 지원되는 형식의 결과 파일을 한 줄씩 읽습니다. 영상 AI 확대에서는 메모리 예산을 유지하면서 작은 프레임을 한 번에 더 많이 처리하도록 했습니다.</dd><dt><code>src/bin/forma/preferences.rs · packaging/codec.sh</code></dt><dd>원본 경로와 작업 목록을 설정에서 제외하고 미디어 도구의 네트워크 기능을 빌드 단계에서 끕니다.</dd><dt><code>src/size_limit.rs · src/media/two_pass.rs · packaging/smoke.py</code></dt><dd>영상과 오디오의 비트레이트를 정하고 변환한 MP4를 검사합니다. 용량을 초과하면 비트레이트를 낮춰 두 번째 패스만 다시 실행할 수 있습니다.</dd></dl><p class="evidence-boundary">Formelt 1.3.2로 2026년 12월 21일에는 MP4 인코딩 메모리, 26일에는 인코딩 시간과 파일 용량, 27일에는 일괄 변환·미리보기·AI 확대 성능을 측정했습니다.</p></details>
   </section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Formelt — 프로젝트 보기">Formelt <span aria-hidden="true">↑</span></a> / Forma 1.0 · 미리보기</p>

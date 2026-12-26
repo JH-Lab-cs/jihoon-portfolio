@@ -87,6 +87,17 @@ benchmarks. The current Formelt 1.3.2 study uses `#verification` and
 `#engineering` and uses `#preview-verification` and `#preview-evidence`.
 Keep each study's measurements, scope and references together.
 
+The Formelt 1.3.2 results at `#performance` use [40 paired measurements](assets/formelt-1.3.2-performance.csv)
+from December 27, 2026. Each pair compares two release builds on the same
+synthetic input on an M4 Mac. The tables show medians per build after
+warm-up. Each test has five pairs except WebP, which includes ten more
+because the initial timings varied widely. The time columns use milliseconds.
+For the batch and single-file tests, `with_check` includes file inspection.
+The 96-file result (4.66 to 1.80 seconds) uses this total time. Preview
+and AI timings cover the worker process, with peak RSS in MiB. Blank cells
+indicate metrics outside that test. The output files matched byte for byte
+in all pairs. The separate 2,000-file run only tested the updated build.
+
 The file size check at `#mp4-limits` uses the [36-run measurement log](assets/formelt-1.3.2-mp4.csv).
 The Formelt 1.3.2 worker encoded FFmpeg testsrc and testsrc2 MOV clips with
 mono audio on an M4 Mac with 16 GB of memory and macOS 27.0.1. Each input
