@@ -345,9 +345,13 @@ test('engineering topics link to substantive bilingual implementation notes', ()
     for (const item of investigations) {
       const note = documents.get(pagePath(locale, item.project)).getElementById(item.id);
       assert.ok(note, `${locale}: ${item.id}`);
+      assert.equal(note.localName, 'details');
+      assert.equal(note.hasAttribute('open'), false);
+      assert.equal(note.querySelector('summary h3').textContent, item[locale].title);
       assert.equal(note.querySelectorAll('dt').length, 3);
       assert.equal(note.querySelectorAll('dd').length, 3);
-      assert.equal(note.querySelector('h3').textContent, item[locale].title);
+      assert.deepEqual([...note.querySelectorAll('dd')].map((row) => row.textContent),
+        [item[locale].scenario, item[locale].solution, item[locale].check]);
       for (const value of Object.values(item[locale])) assert.ok(value.trim().length > 15);
     }
     const archive = documents.get(pagePath(locale, 'resol-math'));
@@ -440,8 +444,10 @@ test('the profile connects performance and data consistency to game, desktop and
       assert.doesNotMatch(page.documentElement.textContent, /Game & Rust Developer/);
     }
     const intro = home.querySelector('.hero .intro').textContent;
-    assert.match(intro, ko ? /성능.*데이터 일관성.*Unity.*협동 게임.*Rust.*모바일 앱.*백엔드/ :
-      /responsive.*data consistent.*multiplayer.*Unity.*desktop.*Rust.*backends.*mobile apps/);
+    assert.match(intro, ko ? /Unity.*협동 게임.*Rust.*데스크톱.*모바일 앱.*백엔드/ :
+      /multiplayer games.*Unity.*desktop.*Rust.*mobile backends/);
+    assert.match(intro, ko ? /메모리 사용량을 줄이고.*연결이 끊겨도.*데이터가 어긋나지 않게/ :
+      /responsive.*data consistent.*connections drop/);
     for (const bio of [intro, about.querySelector('.about').textContent]) {
       assert.doesNotMatch(bio, /TypeScript|Python|Kotlin|Swift|Dart/);
     }
@@ -450,6 +456,17 @@ test('the profile connects performance and data consistency to game, desktop and
       /Placia.*Resol Routine.*API.*PACK JOB.*Formelt/);
     assert.match(listing.querySelector('.page-heading').textContent, ko ? /Unity.*C#.*Rust.*모바일.*백엔드/ : /Unity.*C#.*Rust.*backends.*mobile/);
     assert.equal(home.querySelector('.note-preview:not([hidden])').id, 'note-pack-job');
+  }
+});
+
+test('Home and About share the localized greeting and keep the full name together', () => {
+  for (const [locale, hello, name] of [['en', 'Hi, I’m', 'Jihoon Lee.'], ['ko', '안녕하세요,', '이지훈입니다.']]) {
+    for (const page of ['home', 'contact']) {
+      const heading = documents.get(pagePath(locale, page)).querySelector('main h1');
+      assert.equal(heading.textContent, hello + ' ' + name);
+      assert.equal(heading.querySelector('.profile-name').textContent, name);
+      assert.equal(heading.querySelector('br'), null);
+    }
   }
 });
 
@@ -795,6 +812,19 @@ test('a walkthrough deep link opens its steps and keeps the target in translatio
   assert.ok(f.document.querySelector('.language-switch a:not([hidden])').getAttribute('href').endsWith('#execution-flow'));
 });
 
+test('each related case opens from its original link and keeps its destination across languages', async () => {
+  for (const { project, id } of investigations) {
+    for (const locale of ['en', 'ko']) {
+      const f = await uiFixture(locale, project, '#' + id);
+      const selected = f.document.querySelectorAll('.engineering-note[open]');
+      assert.equal(selected.length, 1);
+      assert.equal(selected[0].id, id);
+      const language = f.document.querySelector('.language-switch a:not([hidden])');
+      assert.ok(language.getAttribute('href').endsWith('#' + id));
+    }
+  }
+});
+
 test('the desktop reading guide marks one section and batches fast scroll events', async () => {
   const f = await uiFixture('ko', 'pack-job', '#implementation-evidence');
   assert.ok(f.document.querySelector('#implementation-evidence').hasAttribute('open'));
@@ -947,6 +977,11 @@ test('the same three scoped results lead the homepage, project index, detail and
       const link = home.getElementById('topic-' + item.slug);
       const panel = home.getElementById(link.dataset.note);
       assert.ok(!link.closest('[hidden]'));
+      if (item.slug === 'pack-job') assert.match(proof.label, locale === 'ko' ? /4인.*1,392칸/ : /4-player.*1,392 tiles/);
+      if (item.slug === 'forma') {
+        assert.match(proof.label, locale === 'ko' ? /4K.*최대 메모리/ : /Peak memory.*4K/);
+        assert.match(proof.decision, locale === 'ko' ? /Mac.*3회.*중앙값/ : /Mac.*median.*three runs/);
+      }
       assert.equal(link.querySelector('strong').textContent, proof.metric);
       assert.equal(link.querySelector('.note-label').textContent, proof.label);
       const target = `projects/${item.slug}/index.html#${item.anchor}`;

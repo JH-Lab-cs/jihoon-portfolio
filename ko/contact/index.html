@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="성능을 개선하면서도 데이터가 일관되게 유지되도록 설계합니다. 여행 앱 Placia에서는 중복 요청을 처리하는 기기 등록 절차를, 영어 학습 앱 Resol Routine에서는 여러 기기의 학습 기록을 동기화하는 API를 구현했습니다.">
+  <meta name="description" content="Placia에서는 기기 등록을 재시도해도 세션이 중복되지 않게 했습니다. Resol Routine에서는 여러 기기의 학습 기록을 동기화하는 API를 만들었습니다.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="../../contact/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=243c9bd1be7c">
-  <script src="../../script.js?v=243c9bd1be7c" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=609a080ab691">
+  <script src="../../script.js?v=609a080ab691" defer></script>
 </head>
 <body id="top" data-page="contact">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -129,9 +129,9 @@
   </div>
       <div>
         <p class="kicker">Software Developer</p>
-        <h1>안녕하세요, 이지훈입니다.</h1>
-        <p class="intro">성능을 개선하면서도 데이터가 일관되게 유지되도록 설계합니다. 여행 앱 Placia에서는 중복 요청을 처리하는 기기 등록 절차를, 영어 학습 앱 Resol Routine에서는 여러 기기의 학습 기록을 동기화하는 API를 구현했습니다.</p>
-        <p class="intro">최근에는 Unity 협동 게임 PACK JOB에서 패킷 크기를 줄이고, Rust로 만든 Formelt에서 대용량 영상을 변환할 때 쓰는 메모리를 줄였습니다.</p>
+        <h1>안녕하세요, <span class="profile-name">이지훈입니다<span>.</span></span></h1>
+        <p class="intro">Placia에서는 기기 등록을 재시도해도 세션이 중복되지 않게 했습니다. Resol Routine에서는 여러 기기의 학습 기록을 동기화하는 API를 만들었습니다.</p>
+        <p class="intro">PACK JOB에서는 바닥 전체의 오염도를 한 패킷에 담았습니다. Formelt에서는 인코더 메모리 사용량을 줄이고 테스트 영상의 결과가 바이트 단위까지 같은지 확인했습니다.</p>
         <div class="socials">
     <a href="https://github.com/JH-Lab-cs" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7C5.7.7.6 5.8.6 12.2c0 5 3.3 9.3 7.8 10.8.58.1.8-.24.8-.55v-2c-3.18.7-3.85-1.38-3.85-1.38-.52-1.34-1.28-1.69-1.28-1.69-1.06-.72.08-.71.08-.71 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.34.96.1-.75.4-1.25.72-1.54-2.54-.29-5.2-1.28-5.2-5.68 0-1.26.45-2.28 1.18-3.09-.12-.28-.52-1.46.1-3.04 0 0 .96-.31 3.14 1.18a10.6 10.6 0 0 1 5.73 0c2.18-1.49 3.14-1.18 3.14-1.18.62 1.58.23 2.76.11 3.04.73.81 1.17 1.83 1.17 3.09 0 4.4-2.68 5.39-5.22 5.67.41.35.78 1.05.78 2.11v3.16c0 .31.21.66.8.55a11.45 11.45 0 0 0 7.82-10.85C23.4 5.8 18.3.7 12 .7Z"/></svg>GitHub <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
     <a href="mailto:dev.wlgns@gmail.com"><svg aria-hidden="true" class="icon letter" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.75" fill="none"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg>연락하기<span class="sr-only"> dev.wlgns@gmail.com</span></a>
@@ -140,9 +140,9 @@
     </section>
     <section class="about-section container">
       <h2>개발하는 방식</h2>
-      <div><p>구현과 디버깅, 코드 리뷰에 AI를 활용합니다. 문제가 재현되는 입력을 고르고, 변경 후에도 지켜야 할 조건을 정해 직접 확인합니다. 예를 들어 영상 인코더의 메모리를 줄일 때는 같은 테스트 영상을 변환해 결과 파일이 바이트 단위까지 같은지 대조했습니다.</p>
+      <div><p>먼저 오류를 재현하고, 코드를 바꾼 뒤에도 지켜야 할 조건을 정합니다. 구현과 디버깅, 코드 리뷰에 AI를 활용하고 결과는 직접 검증합니다. Placia에서는 같은 로그인 요청을 동시에 12번 보낸 뒤 데이터베이스에 세션이 하나만 생겼는지 확인했습니다.</p>
         <ul class="reading-list">
-          <li><a href="../projects/pack-job/index.html#packet-budget"><span>PACK JOB<time datetime="2026-12-20">2026-12-20</time></span><div>최대 맵 기준 4인 패킷 설계<strong>1,128 → 1,024 B</strong></div> <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a></li><li><a href="../projects/forma/index.html#encoding"><span>Formelt<time datetime="2026-12-21">2026-12-21</time></span><div>4K 인코더 최대 메모리 · Mac 중앙값<strong>369.5 → 344.8 MiB</strong></div> <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a></li><li><a href="../projects/placia/index.html#retries"><span>Placia<time datetime="2026-09-06">2026-09-06</time></span><div>동시 로그인 테스트 · PostgreSQL<strong>요청 12건 → 세션 1개</strong></div> <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a></li>
+          <li><a href="../projects/pack-job/index.html#packet-budget"><span>PACK JOB<time datetime="2026-12-20">2026-12-20</time></span><div>4인 패킷 크기 · 최대 1,392칸<strong>1,128 → 1,024 B</strong></div> <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a></li><li><a href="../projects/forma/index.html#encoding"><span>Formelt<time datetime="2026-12-21">2026-12-21</time></span><div>4K 인코딩 시 최대 메모리<strong>369.5 → 344.8 MiB</strong></div> <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a></li><li><a href="../projects/placia/index.html#retries"><span>Placia<time datetime="2026-09-06">2026-09-06</time></span><div>동일한 로그인 요청을 동시에 처리<strong>요청 12건 → 세션 1개</strong></div> <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a></li>
         </ul>
         <a class="text-link" href="../index.html#approach">주제별 백엔드 기록 <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
       </div>

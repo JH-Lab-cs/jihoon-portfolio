@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/forma-write/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=243c9bd1be7c">
-  <script src="../../script.js?v=243c9bd1be7c" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=609a080ab691">
+  <script src="../../script.js?v=609a080ab691" defer></script>
 </head>
 <body id="top" data-page="forma-write">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +68,7 @@
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Forma Write — View project">Forma Write <span aria-hidden="true">↑</span></a> / Dev notes</p>
           <h2>Catch a duplicate line ID before export</h2>
-          <p>I wanted to find a broken dialogue line while I could still see the scene around it. The editor points to the offending paragraph and checks the current draft again before writing JSON.</p>
+          <p>The editor jumps to the duplicate ID and checks the latest draft again before exporting JSON.</p>
           <figure class="study dialogue" id="dialogue-example">
     <figcaption>Two paragraphs with the same ID</figcaption>
     <p>Paragraph 3</p>
@@ -87,7 +87,7 @@
   </figure>
         </section>
         <section id="problem" class="case-section">
-          <h2>What went wrong</h2>
+          <h2>The problem</h2>
           <p>The same ID can appear in two different scenes after a line is copied. Skipping the second one silently drops dialogue. Exporting an earlier valid version after the script has changed creates a different problem.</p>
         </section><section id="decision" class="case-section">
           <h2>Design choice</h2>
@@ -95,7 +95,7 @@
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
           <p>I split a paragraph at the first two vertical bars. That leaves punctuation and any later bars inside the dialogue. I track IDs against their original paragraph numbers, ignore headings and empty paragraphs, and scan the current text once more at export.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What must stay true</h3><p>Either the current draft exports in full or the existing files stay untouched.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Find dialogue paragraphs</h4><p>Skip headings beginning with # and empty lines. Track the original paragraph number.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Validate three fields</h4><p>Check the ID and speaker, preserve punctuation in the line, and keep the first paragraph number for each ID.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Link issues to the draft</h4><p>Jump to the selected issue in the current document. Recalculate the speaker totals after edits.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Recheck at export</h4><p>Wait until text composition finishes, scan the current draft and save a new JSON file only when the entire script is valid.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>What happens at the edges</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">Paragraphs three and eight share an ID</th><td>Point from paragraph eight to the first occurrence. Block export until the duplicate is fixed.</td></tr><tr><th scope="row">The spoken text contains a vertical bar</th><td>Preserve it as part of the line after the first two separators.</td></tr><tr><th scope="row">The draft contains a table</th><td>Flag the unsupported structure before writing any dialogue.</td></tr></tbody></table></div><p class="walkthrough-scope">The analysis is bounded to 30,000 body blocks and 4 MiB of source text. JSON output is limited to 8 MiB.</p></details>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>Either the current draft exports in full or the existing files stay untouched.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Find dialogue paragraphs</h4><p>Skip headings beginning with # and empty lines. Track the original paragraph number.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Validate three fields</h4><p>Check the ID and speaker, preserve punctuation in the line, and keep the first paragraph number for each ID.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Link issues to the draft</h4><p>Jump to the selected issue in the current document. Recalculate the speaker totals after edits.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Recheck at export</h4><p>Wait until text composition finishes, scan the current draft and save a new JSON file only when the entire script is valid.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">Paragraphs three and eight share an ID</th><td>Point from paragraph eight to the first occurrence. Block export until the duplicate is fixed.</td></tr><tr><th scope="row">The spoken text contains a vertical bar</th><td>Preserve it as part of the line after the first two separators.</td></tr><tr><th scope="row">The draft contains a table</th><td>Flag the unsupported structure before writing any dialogue.</td></tr></tbody></table></div><p class="walkthrough-scope">The analysis is bounded to 30,000 body blocks and 4 MiB of source text. JSON output is limited to 8 MiB.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
           <p>A writer must fix every error first. The format accepts plain dialogue paragraphs, so a table or embedded object cannot silently turn into a line. The panel shows the first 12 issues to keep navigation manageable.</p>

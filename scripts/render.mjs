@@ -247,6 +247,12 @@ function earlierWork(locale) {
 }
 
 /** @param {Locale} locale */
+function greeting(locale) {
+  const [hello, name] = copy[locale].headline;
+  return `<h1>${escapeHtml(hello)} <span class="profile-name">${escapeHtml(name)}<span>.</span></span></h1>`;
+}
+
+/** @param {Locale} locale */
 export function renderHome(locale) {
   const c = copy[locale];
   return layout(locale, 'home', `
@@ -254,7 +260,7 @@ export function renderHome(locale) {
       ${deskImage(locale, 'home')}
       <div class="hero-copy">
         <p class="kicker">${escapeHtml(role)}</p>
-        <h1>${c.headline[0]}<br>${c.headline[1]}<span>.</span></h1>
+        ${greeting(locale)}
         <p class="intro">${escapeHtml(c.intro)}</p>
         ${socials(locale)}
       </div>
@@ -316,7 +322,17 @@ export function renderProjects(locale) {
 function renderInvestigations(locale, notes, title) {
   const c = copy[locale];
   if (notes.length === 0) return '';
-  return `<section class="related-engineering" id="related-engineering"><h2>${escapeHtml(title)}</h2>${notes.map((item) => `<article class="engineering-note" id="${item.id}"><h3>${escapeHtml(item[locale].title)}</h3><dl><dt>${c.challengeLabel}</dt><dd>${escapeHtml(item[locale].scenario)}</dd><dt>${c.solutionLabel}</dt><dd>${escapeHtml(item[locale].solution)}</dd><dt>${c.checkLabel}</dt><dd>${escapeHtml(item[locale].check)}</dd></dl></article>`).join('')}</section>`;
+  return `<section class="related-engineering" id="related-engineering">
+    <h2>${escapeHtml(title)}</h2>
+    ${notes.map(({ id, [locale]: note }) => `<details class="engineering-note" id="${escapeHtml(id)}">
+      <summary><h3>${escapeHtml(note.title)}</h3></summary>
+      <dl>
+        <dt>${c.challengeLabel}</dt><dd>${escapeHtml(note.scenario)}</dd>
+        <dt>${c.solutionLabel}</dt><dd>${escapeHtml(note.solution)}</dd>
+        <dt>${c.checkLabel}</dt><dd>${escapeHtml(note.check)}</dd>
+      </dl>
+    </details>`).join('')}
+  </section>`;
 }
 /** @param {Locale} locale @param {Project} project */
 function renderWalkthrough(locale, project) {
@@ -457,7 +473,7 @@ export function renderContact(locale) {
       ${deskImage(locale, 'contact')}
       <div>
         <p class="kicker">${escapeHtml(role)}</p>
-        <h1>${c.contactTitle}</h1>
+        ${greeting(locale)}
         <p class="intro">${escapeHtml(c.contactIntro)}</p>
         <p class="intro">${escapeHtml(c.contactRecent)}</p>
         ${socials(locale)}

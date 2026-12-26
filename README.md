@@ -52,7 +52,10 @@ horizontally on desktop and vertically on narrow screens. With JavaScript
 disabled, each result links to its article. The language switch keeps the
 current page and, with JavaScript, the selected note or section. The packet
 calculator still displays the maximum four-player calculation without scripts.
-The detailed execution steps and edge cases use native disclosures.
+The detailed execution steps, edge cases and related engineering notes use
+native disclosures. Links to individual notes expand the matching section.
+Home and About share one greeting per language in `content/site.mjs`.
+Check the heading, result labels and tables at narrow widths in both languages.
 
 Keep `projects/forma/` and `#note-forma` for links to the converter after its
 rename to Formelt. Forma Photo, Slides and Write retain their original names.

@@ -43,7 +43,7 @@ function packetFigure(locale) {
     ${row(ko ? '다섯 칸씩' : 'Grouped', 1024)}
     <p class="difference" aria-live="polite">${ko ? '104바이트 절약 · 한도까지 0바이트' : '104 B saved · 0 B left'}</p>
     <p>${ko
-      ? '한도는 1,024바이트입니다. 헤더와 나머지 상태에 258바이트를 쓰고, 바닥 오염도를 두 방식으로 담을 때 필요한 크기를 비교했습니다. 맵 생성 규칙으로 계산한 상한은 1,392칸입니다.'
+      ? '한도는 1,024바이트입니다. 두 방식 모두 헤더와 기타 상태에 258바이트를 씁니다. 바닥은 최대 1,392칸입니다.'
       : 'The limit is 1,024 bytes. Both calculations include 258 bytes of headers and other state. The layout formula allows up to 1,392 tiles.'}</p>
   </figure>`;
 }
@@ -73,8 +73,8 @@ export function encodingFigure(locale) {
       </tbody>
     </table>
     <p>${ko
-      ? 'Apple Silicon Mac에서 같은 합성 영상과 번들 FFmpeg로 두 설정을 번갈아 3회씩 실행했습니다. 각 실행에서 두 패스 중 높은 최대 상주 메모리(RSS)를 골라 중앙값을 냈습니다. 앱 전체와 Windows는 측정에서 제외했습니다.'
-      : 'I alternated settings for three runs each on an Apple Silicon Mac with the same synthetic clips and bundled FFmpeg. Each cell is the median of the higher peak RSS from the two passes. These are encoder measurements. They exclude the UI and Rust worker. I have no Windows measurements.'}</p>
+      ? 'Apple Silicon Mac에서 같은 합성 영상과 내장 FFmpeg로 설정을 바꿔 가며 3회씩 측정했습니다. 매번 두 패스 중 인코더의 최대 상주 메모리(RSS)가 더 큰 값을 골라 중앙값을 냈습니다. 앱 전체와 Windows는 제외했습니다.'
+      : 'I alternated settings for three runs each on an Apple Silicon Mac, using the same synthetic clips and bundled FFmpeg. I took the higher peak RSS across both passes, then the median across runs. This covers the encoder only. I didn’t test Windows.'}</p>
   </figure>`;
 }
 
@@ -82,7 +82,7 @@ export function encodingFigure(locale) {
 export function retryFigure(locale) {
   const ko = locale === 'ko';
   return `<figure id="retries" class="study case-proof">
-    <figcaption>${ko ? '같은 키로 동시에 로그인하면' : 'Retrying the same sign-in concurrently'}</figcaption>
+    <figcaption>${ko ? '같은 로그인 요청을 동시에 12번 보내면' : 'What happens when 12 sign-in requests arrive at once?'}</figcaption>
     <ol class="retry-flow">
       <li><b>12</b>${ko ? '동일 요청' : 'Identical requests'}</li>
       <li><b>1</b>${ko ? '새 계정' : 'New account'}</li>
@@ -90,7 +90,7 @@ export function retryFigure(locale) {
     </ol>
     <p>${ko
       ? 'PostgreSQL 통합 테스트에서 같은 멱등 키로 보낸 12건의 응답과 실제로 저장된 세션 수를 대조했습니다. 같은 키라도 기기 정보가 달라지면 요청을 거부합니다.'
-      : 'The PostgreSQL integration test checks that all 12 responses match and counts persisted sessions. Changing the device while reusing the same idempotency key causes the request to fail.'}</p>
+      : 'The test checks the responses and counts the sessions in PostgreSQL. Reusing the same idempotency key with a different device must fail.'}</p>
   </figure>`;
 }
 

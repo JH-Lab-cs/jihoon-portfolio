@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/forma-slides/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=243c9bd1be7c">
-  <script src="../../script.js?v=243c9bd1be7c" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=609a080ab691">
+  <script src="../../script.js?v=609a080ab691" defer></script>
 </head>
 <body id="top" data-page="forma-slides">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +68,7 @@
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Forma Slides — View project">Forma Slides <span aria-hidden="true">↑</span></a> / Dev notes</p>
           <h2>Why reread 100 slides after one edit?</h2>
-          <p>A change to slide two should not require reading the other 99 scripts. I reused per-slide summaries while keeping the rehearsal time in sync with the deck.</p>
+          <p>I cached the character count for each slide. Editing one script updates the rehearsal time without rereading the other 99.</p>
           <figure class="study" id="rehearsal" data-characters="193">
     <figcaption>How long will five slides take to read?</figcaption>
     <div class="reading-rate" hidden>
@@ -83,7 +83,7 @@
   </figure>
         </section>
         <section id="problem" class="case-section">
-          <h2>What went wrong</h2>
+          <h2>The problem</h2>
           <p>Slide order, hidden slides and missing notes all affect rehearsal. A count saved under a slide number can point to the wrong content after a reorder. Reading every note on every redraw wastes work while the presenter is thinking.</p>
         </section><section id="decision" class="case-section">
           <h2>Design choice</h2>
@@ -91,7 +91,7 @@
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
           <p>When the revision changes, I walk the current slide order. If a position still points to the same slide, its summary is reusable. Otherwise I inspect its title and notes again. I total the characters of visible slides and draw only the rows in view.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What must stay true</h3><p>The time estimate, issue list and exported script must agree on which slides are part of the talk.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Check the revision</h4><p>Use the document ID together with its revision so two different decks cannot share a stale result.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Reuse the unchanged rows</h4><p>Compare each slide with the weak reference at that position. Keep its label and count when they match.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Estimate the duration</h4><p>Count non-whitespace characters in visible notes. Multiply by 60, divide by the chosen reading speed and round up once.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Write in slide order</h4><p>Read the current deck when copying or exporting. Include the title and notes of each visible slide and preserve the slide numbers.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>What happens at the edges</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">A slide is hidden</th><td>Omit it from estimated time, missing-note checks and the script.</td></tr><tr><th scope="row">A visible slide has no title</th><td>Flag it and let the presenter jump straight to it.</td></tr><tr><th scope="row">An existing file is selected</th><td>Keep the original file and ask for another name.</td></tr></tbody></table></div><p class="walkthrough-scope">Reading speed ranges from 120 to 600 characters per minute. Changing speed reuses the same character count.</p></details>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>The time estimate, issue list and exported script must agree on which slides are part of the talk.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Check the revision</h4><p>Use the document ID together with its revision so two different decks cannot share a stale result.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Reuse the unchanged rows</h4><p>Compare each slide with the weak reference at that position. Keep its label and count when they match.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Estimate the duration</h4><p>Count non-whitespace characters in visible notes. Multiply by 60, divide by the chosen reading speed and round up once.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Write in slide order</h4><p>Read the current deck when copying or exporting. Include the title and notes of each visible slide and preserve the slide numbers.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">A slide is hidden</th><td>Omit it from estimated time, missing-note checks and the script.</td></tr><tr><th scope="row">A visible slide has no title</th><td>Flag it and let the presenter jump straight to it.</td></tr><tr><th scope="row">An existing file is selected</th><td>Keep the original file and ask for another name.</td></tr></tbody></table></div><p class="walkthrough-scope">Reading speed ranges from 120 to 600 characters per minute. Changing speed reuses the same character count.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
           <p>Reordering the deck can invalidate several summaries. I still traverse the list to total the counts, but I keep no second copy of the full script. I build the text when the presenter asks to copy or save it.</p>
