@@ -49,7 +49,7 @@ export const implementationEvidence = [
   {
     "project": "forma",
     "en": {
-      "context": "I compared the Forma 1.0 queue measurements and the Formelt 1.3.2 encoder tests separately.",
+      "context": "I checked the two-pass settings and the tests for output size, duration, and audio.",
       "references": [
         {
           "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
@@ -58,28 +58,12 @@ export const implementationEvidence = [
         {
           "path": "src/media/two_pass.rs · packaging/smoke.py",
           "detail": "Formelt 1.3.2 sets thread counts for both passes and checks the MP4 size limit, duration and audio."
-        },
-        {
-          "path": "src/worker.rs",
-          "detail": "Groups short reads and retries a failed group one input at a time."
-        },
-        {
-          "path": "src/bin/forma/work.rs",
-          "detail": "Schedules inspection before thumbnails and evicts previews outside a padded visible range."
-        },
-        {
-          "path": "src/pictures/thumbnail.rs",
-          "detail": "Checks whether a PNG can use the scanline path."
-        },
-        {
-          "path": "packaging/bench.py",
-          "detail": "Samples the process tree about every 50 ms. Shared pages may be counted twice and short peaks can be missed."
         }
       ],
-      "boundary": "Mac with Apple silicon · Forma 1.0 (Dec 20), Formelt 1.3.2 (Dec 21), and the separate M4 timing test (Dec 26, 2026)."
+      "boundary": "Formelt 1.3.2 · Memory test on December 21, 2026. Separate timing test on December 26."
     },
     "ko": {
-      "context": "Forma 1.0의 목록 처리 측정과 Formelt 1.3.2의 인코더 검증을 구분했습니다.",
+      "context": "두 패스에 적용한 설정과 결과 파일의 용량, 재생 시간, 오디오를 검사하는 테스트를 확인했습니다.",
       "references": [
         {
           "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
@@ -88,25 +72,9 @@ export const implementationEvidence = [
         {
           "path": "src/media/two_pass.rs · packaging/smoke.py",
           "detail": "Formelt 1.3.2의 두 패스에 적용한 스레드 설정과 MP4 용량, 재생 시간, 오디오 검사입니다."
-        },
-        {
-          "path": "src/worker.rs",
-          "detail": "짧은 검사를 묶고 묶음에 문제가 생기면 파일별로 재시도합니다."
-        },
-        {
-          "path": "src/bin/forma/work.rs",
-          "detail": "입력 검사를 축소판보다 먼저 처리하고 화면 주변 범위를 벗어난 축소판을 비웁니다."
-        },
-        {
-          "path": "src/pictures/thumbnail.rs",
-          "detail": "한 줄씩 읽는 방식으로 처리할 수 있는 PNG인지 판별합니다."
-        },
-        {
-          "path": "packaging/bench.py",
-          "detail": "약 50ms마다 관련 프로세스의 메모리를 합산합니다. 공유 메모리가 중복 집계되거나 짧은 최대치가 빠질 수 있습니다."
         }
       ],
-      "boundary": "Apple Silicon Mac에서 2026년 12월 20일에 Forma 1.0, 21일에 Formelt 1.3.2를 측정했습니다. 26일에는 M4 Mac에서 인코딩 시간을 별도로 쟀습니다."
+      "boundary": "Formelt 1.3.2로 2026년 12월 21일에 메모리를 측정하고 26일에 인코딩 시간을 별도로 측정했습니다."
     }
   },
   {
@@ -360,3 +328,50 @@ export const implementationEvidence = [
     },
   },
 ];
+
+export const previewEvidence = {
+  "en": {
+    "context": "I traced how Forma 1.0 builds its file list and compared two versions of its preview code.",
+    "references": [
+      {
+        "path": "src/worker.rs",
+        "detail": "Groups short reads and retries a failed group one input at a time."
+      },
+      {
+        "path": "src/bin/forma/work.rs",
+        "detail": "Schedules inspection before thumbnails and evicts previews outside a padded visible range."
+      },
+      {
+        "path": "src/pictures/thumbnail.rs",
+        "detail": "Checks whether a PNG can use the scanline path."
+      },
+      {
+        "path": "packaging/bench.py",
+        "detail": "Samples the process tree about every 50 ms. Shared pages may be counted twice and short peaks can be missed."
+      }
+    ],
+    "boundary": "Forma 1.0 · Mac with Apple silicon · December 20, 2026."
+  },
+  "ko": {
+    "context": "Forma 1.0에서 파일 목록을 만드는 과정을 추적하고 미리보기 처리 방식을 바꾸기 전후의 성능을 비교했습니다.",
+    "references": [
+      {
+        "path": "src/worker.rs",
+        "detail": "짧은 검사를 묶고 묶음에 문제가 생기면 파일별로 재시도합니다."
+      },
+      {
+        "path": "src/bin/forma/work.rs",
+        "detail": "입력 검사를 축소판보다 먼저 처리하고 화면 주변 범위를 벗어난 축소판을 비웁니다."
+      },
+      {
+        "path": "src/pictures/thumbnail.rs",
+        "detail": "한 줄씩 읽는 방식으로 처리할 수 있는 PNG인지 판별합니다."
+      },
+      {
+        "path": "packaging/bench.py",
+        "detail": "약 50ms마다 관련 프로세스의 메모리를 합산합니다. 공유 메모리가 중복 집계되거나 짧은 최대치가 빠질 수 있습니다."
+      }
+    ],
+    "boundary": "2026년 12월 20일에 Apple Silicon Mac에서 Forma 1.0으로 측정했습니다."
+  }
+};

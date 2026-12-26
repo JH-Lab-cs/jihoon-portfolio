@@ -11,14 +11,14 @@ export const projects = [
       "category": "Co-op game",
       "status": "In development",
       "title": "Keeping the floor in sync for every player",
-      "summary": "I used 22 bits to represent the dirt levels of five tiles. That lets me send the entire floor and all four players in a single 1,024-byte packet.",
+      "summary": "I used 22 bits to represent the dirt levels of five tiles. The calculator compares two ways to encode the floor under the same 1,024-byte limit.",
       "problem": "If a player misses the update that clears a stain, they might try to clean the same spot again. A player who rejoins also needs to see the whole floor as it is now.",
       "decision": "The host sends every tile’s dirt level with each update. A single valid packet is enough to rebuild the floor, even after a missed update.",
       "implementation": "Each tile has 21 dirt levels. Five separate fields take 25 bits. Treating them as base-21 digits fits all 4,084,101 combinations into 22 bits without losing precision.",
       "tradeoff": "The packet takes just as much space when nobody is cleaning. With the maximum number of tiles, there’s no room for another field.",
-      "verification": "In a local Unity PlayMode test, I generated maps for the fourth contract using 128 seeds. On the largest map, I checked the four-player packet size, including headers, then decoded the packet and compared every tile. Separate tests covered invalid dirt levels and mismatched seeds.",
-      "result": "1,024 bytes for four players at the tile limit",
-      "resultDetail": "At 1,392 tiles, dirt levels take 766 bytes. Headers and other game data take another 258. Using five bits per tile would bring the total to 1,128 bytes.",
+      "verification": "I generated maps for the fourth contract from 128 seeds in a local Unity PlayMode test. On the largest map in that sample, the four-player packet fit within 1,024 bytes including headers. Every tile’s dirt level matched after decoding. The test also rejected invalid dirt levels and mismatched seeds.",
+      "result": "Calculated maximum for four players and 1,392 tiles",
+      "resultDetail": "At the layout limit, 766 bytes for dirt levels plus 258 bytes for headers and other state total 1,024 bytes. Using five bits per tile would take 1,128 bytes. This calculation is independent of the sampled maps.",
       "boundary": "I calculated the maximum size from the map layout rules and tested serialization locally. I haven’t measured latency or packet delivery over Steam."
     },
     "ko": {
@@ -26,14 +26,14 @@ export const projects = [
       "category": "협동 게임",
       "status": "개발 중",
       "title": "지운 얼룩이 동료 화면에 남지 않도록",
-      "summary": "다섯 칸의 오염도를 22비트에 담아 바닥 전체와 4명의 상태를 1,024바이트 안에 맞췄습니다.",
+      "summary": "다섯 칸의 오염도를 22비트에 담았습니다. 아래 계산기에서 바닥의 칸 수를 바꿔 가며 두 방식이 1,024바이트 한도에 들어오는지 비교할 수 있습니다.",
       "problem": "얼룩이 지워진 순간의 패킷을 놓치면 동료가 같은 곳을 또 닦게 됩니다. 재접속한 사람에게도 바닥 전체의 상태가 필요합니다.",
       "decision": "호스트는 매번 모든 칸의 오염도를 보냅니다. 중간에 패킷을 놓쳐도 다음 패킷 하나만 온전히 받으면 바닥 전체의 상태를 복원할 수 있습니다.",
       "implementation": "오염도는 21단계입니다. 다섯 칸을 따로 저장하면 25비트가 필요합니다. 21진수 다섯 자리로 묶으면 4,084,101가지 조합을 22비트에 손실 없이 담을 수 있습니다.",
       "tradeoff": "아무도 청소하지 않을 때도 전송량은 같습니다. 바닥이 최대 크기일 때는 필드를 하나만 더 추가해도 용량 한도를 넘습니다.",
-      "verification": "네 번째 계약에서 시드 128개로 만든 맵 중 가장 큰 맵을 골랐습니다. 로컬 PlayMode 테스트에서 헤더를 포함한 4인 패킷 크기와 복원한 모든 칸의 오염도를 확인했습니다. 시드 불일치와 잘못된 오염도는 별도로 검사했습니다.",
-      "result": "4인 기준 최대 1,392칸을 1,024바이트에 전송",
-      "resultDetail": "4인 기준 1,392칸의 오염도 766바이트와 나머지 상태 및 헤더 258바이트를 합한 값입니다. 한 칸에 5비트씩 할당하면 같은 데이터에 1,128바이트가 필요합니다.",
+      "verification": "로컬 Unity PlayMode 테스트에서 네 번째 계약의 맵을 시드 128개로 생성했습니다. 그중 가장 큰 맵에서 4인 패킷은 헤더를 포함해 1,024바이트 이내였고, 복원한 모든 칸의 오염도가 원본과 일치했습니다. 시드가 다르거나 오염도가 범위를 벗어나면 거부하는지도 확인했습니다.",
+      "result": "4인 플레이 기준 최대 크기 계산",
+      "resultDetail": "맵 생성 규칙상 최대치인 1,392칸을 기준으로 계산했습니다. 오염도 766바이트에 나머지 상태와 헤더 258바이트를 더하면 1,024바이트입니다. 한 칸에 5비트씩 쓰면 1,128바이트가 필요합니다.",
       "boundary": "최대 패킷 크기는 맵 생성 규칙으로 계산했고, 데이터 변환과 복원은 로컬에서 확인했습니다. Steam 환경의 지연 시간과 패킷 전달률은 아직 측정하지 않았습니다."
     }
   },
@@ -45,7 +45,7 @@ export const projects = [
     "tags": ["Iced", "macOS", "Windows"],
     "kind": "case",
     "en": {
-      "contribution": "File previews and MP4 encoding",
+      "contribution": "File previews and MP4 encoding optimization",
       "category": "File converter",
       "status": "Personal project",
       "title": "Choosing a format before the previews load",
@@ -69,7 +69,7 @@ export const projects = [
       "decision": "파일 정보만으로 출력 형식을 고를 수 있게 했습니다. 화면에 보이는 항목만 미리보기를 만들고, 실제 변환에는 원본을 씁니다.",
       "implementation": "한 프로세스가 파일 헤더를 최대 16개씩 검사합니다. 조건에 맞는 PNG는 한 줄씩 읽어 축소판에 필요한 픽셀만 추립니다.",
       "tradeoff": "스크롤을 되돌리면 비운 축소판을 다시 만듭니다. 인터레이스·애니메이션·EXIF 정보가 있는 PNG는 전체를 읽습니다.",
-      "verification": "Apple Silicon Mac에서 4,096 × 4,096 PNG 한 장의 하드 링크 100개로 버전별로 한 번씩 실행했습니다. 1,120 × 728 Retina 창에서 대기 시간 0.6초를 포함해 쟀습니다. 개선 후 첫 화면의 축소판은 15개입니다.",
+      "verification": "Apple Silicon Mac에서 4,096 × 4,096 PNG 한 장을 가리키는 하드 링크 100개로 각 버전을 한 번씩 실행했습니다. 1,120 × 728 Retina 창에서 대기 시간 0.6초를 포함해 쟀습니다. 개선 후 첫 화면의 축소판은 15개입니다.",
       "result": "파일 목록이 준비되기까지 걸린 시간 8.202초 단축",
       "resultDetail": "처음 맨 아래까지 스크롤할 때 관련 프로세스의 최대 합산 메모리도 69 MiB 줄었습니다.",
       "boundary": "같은 이미지로 버전별로 한 번씩 목록 준비 시간을 측정했습니다. 다양한 파일을 섞으면 결과가 달라질 수 있습니다. 동기화 폴더에 저장하면 다른 앱이 파일을 업로드할 수 있습니다."
@@ -453,7 +453,7 @@ export const projects = [
       "tradeoff": "기능별로 살펴보기는 쉬워졌지만 다른 앱에 넣으려면 통합 작업이 필요합니다. 아직 다른 제품에서 재사용한 사례는 없습니다. 별도로 보관한 Dart 도구는 import 규칙을 검사하는 독립 실행형 CLI로, 예제와 자체 테스트를 갖췄습니다.",
       "verification": "인증과 요청 ID 헤더, HTTP 429 응답 처리, 토큰 저장, 좌표 정규화를 검사했습니다. 테스트는 25건이 통과했고 분석기는 정보 수준의 항목 91건을 보고한 뒤 코드 1로 종료됐습니다. 원본 파일을 대조할 수 있도록 체크섬도 남겼습니다.",
       "boundary": "앱 개발은 종료했습니다. 다른 프로젝트에서 코드를 가져다 쓸 때 참고하도록 Flutter 의존성과 분석기 점검 결과를 기록했습니다.",
-      "result": "문서화한 기능 모음 6개",
+      "result": "재사용을 위해 정리한 기능 6개",
       "resultDetail": "원본 소스, 의존성 목록, 관련 테스트와 적용 시 한계를 함께 보관합니다."
     }
   }

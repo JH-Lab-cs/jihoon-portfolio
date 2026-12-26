@@ -62,6 +62,10 @@ disabled, each result links to its article. The language switch keeps the
 current page and, with JavaScript, the selected note, section or project
 filter. The index shows every project when scripts are disabled. The packet
 calculator still displays the maximum four-player calculation without scripts.
+On phones, selecting a featured project brings its preview into view if the
+title would fall below the screen. Reduced motion uses an instant scroll.
+On project pages up to 760px wide, the role appears below the introduction.
+Wider layouts keep the same text in the sidebar.
 The detailed execution steps, edge cases and related engineering notes use
 native disclosures. Links to individual notes expand the matching section.
 Opening a disclosure in a case study updates the language switch so it can
@@ -73,6 +77,12 @@ in both languages. Expand the Formelt timing comparison at `#encoding-time`.
 Keep `projects/forma/` and `#note-forma` for links to the converter after its
 rename to Formelt. Forma Photo, Slides and Write retain their original names.
 The Windows folder preview utility remains in the project index.
+
+On the converter page, `#encoding` and `#encoding-time` show the MP4
+benchmarks. The current Formelt 1.3.2 study uses `#verification` and
+`#implementation-evidence`. The Forma 1.0 preview study starts at
+`#engineering` and uses `#preview-verification` and `#preview-evidence`.
+Keep each study's measurements, scope and references together.
 
 ## Verification and deployment
 
@@ -175,7 +185,9 @@ Evidence comes from separate dated reviews of the game, apps and editors.
   and one each were 9.56 and 9.42 seconds of wall time and 430.1 and
   395.4 MiB of peak RSS, respectively. The higher RSS of the two processes
   was used for each run. All twelve files matched byte for byte. The run
-  times spanned 6.81 to 11.86 seconds, so the timing difference is inconclusive.
+  times ranged from 8.44 to 11.86 seconds and 6.81 to 11.86 seconds,
+  respectively. The timing difference is inconclusive. Peak RSS ranged
+  from 430.0 to 430.6 MiB and 384.5 to 396.6 MiB, respectively.
 - The earlier Forma 1.0 benchmark uses two recorded runs with 100 hard links to the same PNG on Apple
   Silicon. Time to list readiness includes a 0.6-second wait. Peak memory is
   a sampled sum over processes during the first scroll.

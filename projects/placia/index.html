@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/placia/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=6660f446936f">
-  <script src="../../script.js?v=6660f446936f" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=bad781432d48">
+  <script src="../../script.js?v=bad781432d48" defer></script>
 </head>
 <body id="top" data-page="placia">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,6 +53,7 @@
           <h1>Placia</h1>
           <p class="case-product-title">A travel journal that links photos to places</p>
           <p class="case-summary">Plan a trip, track expenses, and browse photos by location. Your travel records stay on your device.</p>
+          <dl class="lead-role"><dt>My role</dt><dd>Device approval and session management</dd></dl>
           <p class="case-decision">If a sign-in response gets lost, the app can retry without creating a second session. I used one PostgreSQL transaction to create the account, approve the device, and start the session. In an integration test, 12 identical requests sent at once returned the same session.</p>
           <div class="case-meta">
             <a class="text-link" href="#engineering">Design decisions <span aria-hidden="true">↓</span></a>
@@ -67,7 +68,16 @@
       <li><b>1</b>New account</li>
       <li><b>1</b>Session</li>
     </ol>
-    <p>I sent all 12 requests with the same idempotency key, compared the responses, and counted the sessions in PostgreSQL. If a different device reuses that key, the request fails.</p>
+    <p>I sent all 12 requests with the same idempotency key, compared the responses, and counted the sessions in PostgreSQL.</p>
+    <table class="scenario-table">
+      <caption>Retries with the same key</caption>
+      <thead><tr><th scope="col">Request</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Retry after a lost response</th><td>Returns the original session while it’s valid</td></tr>
+        <tr><th scope="row">12 identical requests at once</th><td>All 12 responses match. Only one session is created.</td></tr>
+        <tr><th scope="row">Different device</th><td>The request fails because the device has changed.</td></tr>
+      </tbody>
+    </table>
   </figure>
       </section>
     </div>

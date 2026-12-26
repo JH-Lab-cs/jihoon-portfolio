@@ -33,7 +33,7 @@ function packetFigure(locale) {
       <strong>${size.toLocaleString('en-US')} B</strong>
     </div>`;
   return `<figure class="study" id="packet-budget">
-    <figcaption>${ko ? '4인 플레이 정보를 한 번에 보내려면 몇 바이트가 필요할까?' : 'How large is one four-player snapshot?'}</figcaption>
+    <figcaption>${ko ? '4인 플레이 패킷 크기 계산기' : 'Packet size calculator for four players'}</figcaption>
     <div class="budget-controls" hidden>
       <label for="tiles">${ko ? '바닥 칸 수' : 'Floor tiles'}</label>
       <input id="tiles" type="range" min="1" max="1392" value="1392">
@@ -81,13 +81,15 @@ export function encodingFigure(locale) {
         <caption>${ko ? '별도 4K 테스트 · 설정별 6회 중앙값' : 'Separate 4K test · Median of six runs per setting'}</caption>
         <thead><tr><th scope="col">${ko ? '측정 항목' : 'Metric'}</th><th scope="col">${ko ? '스레드 2개씩' : '2 threads'}</th><th scope="col">${ko ? '스레드 1개씩' : '1 thread'}</th></tr></thead>
         <tbody>
-          <tr><th scope="row">${ko ? '소요 시간' : 'Time'}</th><td>9.56${ko ? '초' : ' s'}</td><td>9.42${ko ? '초' : ' s'}</td></tr>
-          <tr><th scope="row">${ko ? '최대 RSS' : 'Peak RSS'}</th><td>430.1 MiB</td><td>395.4 MiB</td></tr>
+          <tr><th scope="row">${ko ? '시간 중앙값' : 'Median time'}</th><td>9.56${ko ? '초' : ' s'}</td><td>9.42${ko ? '초' : ' s'}</td></tr>
+          <tr><th scope="row">${ko ? '시간 범위(초)' : 'Range (s)'}</th><td>8.44–11.86</td><td>6.81–11.86</td></tr>
+          <tr><th scope="row">${ko ? '최대 RSS 중앙값' : 'Median peak RSS'}</th><td>430.1 MiB</td><td>395.4 MiB</td></tr>
+          <tr><th scope="row">${ko ? '최대 RSS 범위(MiB)' : 'Peak RSS range (MiB)'}</th><td>430.0–430.6</td><td>384.5–396.6</td></tr>
         </tbody>
       </table>
       <p>${ko
-        ? '2026년 12월 26일, M4 Mac에서 5초짜리 4K 합성 영상(24fps)을 사용했습니다. 디코딩과 필터링에 쓰는 스레드 수만 바꾸고 내장 FFmpeg가 두 패스를 마칠 때까지 걸린 시간을 쟀습니다.'
-        : 'On December 26, 2026, I timed both FFmpeg passes on an M4 Mac using a five-second synthetic 4K clip at 24 fps. I changed only the thread count for decoding and filtering, from two each to one each.'}</p>
+        ? '2026년 12월 26일, M4 Mac에서 5초짜리 4K 합성 영상(24fps)을 사용했습니다. 디코딩과 필터링에 쓰는 스레드만 각각 2개에서 1개로 줄였습니다. 설정별로 한 번씩 예열한 뒤 두 패스의 총 실행 시간을 측정했습니다.'
+        : 'On December 26, 2026, I timed both FFmpeg passes on an M4 Mac using a five-second synthetic 4K clip at 24 fps. I changed only the thread count for decoding and filtering, from two each to one each. I excluded one warm-up run per setting.'}</p>
       <p>${ko
         ? '출력 파일 12개는 바이트 단위까지 같았습니다. 실행 시간은 6.81~11.86초로 편차가 컸습니다. 중앙값 차이 0.14초만으로는 어느 설정이 더 빠른지 판단하기 어렵습니다.'
         : 'All 12 files matched byte for byte. Times ranged from 6.81 to 11.86 seconds, so the 0.14-second gap between medians is too small to draw a conclusion about speed.'}</p>
@@ -106,8 +108,17 @@ export function retryFigure(locale) {
       <li><b>1</b>${ko ? '세션' : 'Session'}</li>
     </ol>
     <p>${ko
-      ? 'PostgreSQL 통합 테스트에서 같은 멱등 키로 보낸 12건의 응답과 실제로 저장된 세션 수를 대조했습니다. 같은 키라도 기기 정보가 달라지면 요청을 거부합니다.'
-      : 'I sent all 12 requests with the same idempotency key, compared the responses, and counted the sessions in PostgreSQL. If a different device reuses that key, the request fails.'}</p>
+      ? '동일한 로그인 요청임을 나타내는 멱등 키를 12건에 모두 사용했습니다. 응답을 서로 대조하고 PostgreSQL에 저장된 세션 수를 확인했습니다.'
+      : 'I sent all 12 requests with the same idempotency key, compared the responses, and counted the sessions in PostgreSQL.'}</p>
+    <table class="scenario-table">
+      <caption>${ko ? '같은 키로 다시 요청한 결과' : 'Retries with the same key'}</caption>
+      <thead><tr><th scope="col">${ko ? '요청 조건' : 'Request'}</th><th scope="col">${ko ? '처리 결과' : 'Result'}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">${ko ? '응답을 놓쳐 재시도' : 'Retry after a lost response'}</th><td>${ko ? '기존 세션이 유효하면 그대로 반환' : 'Returns the original session while it’s valid'}</td></tr>
+        <tr><th scope="row">${ko ? '동일 요청 12건 동시 전송' : '12 identical requests at once'}</th><td>${ko ? '응답 12건이 모두 일치하고 세션은 1개만 생성' : 'All 12 responses match. Only one session is created.'}</td></tr>
+        <tr><th scope="row">${ko ? '다른 기기에서 키 재사용' : 'Different device'}</th><td>${ko ? '기기 정보가 달라 요청 거부' : 'The request fails because the device has changed.'}</td></tr>
+      </tbody>
+    </table>
   </figure>`;
 }
 

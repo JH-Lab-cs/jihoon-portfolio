@@ -11,7 +11,7 @@ import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
 import { projectMedia, publicAssets } from '../content/media.mjs';
 import { highlights } from '../content/highlights.mjs';
-import { implementationEvidence } from '../content/evidence.mjs';
+import { implementationEvidence, previewEvidence } from '../content/evidence.mjs';
 
 const pages = renderAll();
 const documents = new Map([...pages].map(([path, html]) => [path, parseHTML(html).document]));
@@ -178,6 +178,7 @@ test('HTML text escaping prevents content from creating executable elements', ()
   assert.ok(document.querySelector('h1').textContent.includes('<img'));
   assert.ok(document.querySelector('.case-sidebar dd').textContent.includes('<img'));
   assert.equal(document.querySelector('.case-role dd').textContent, malicious.en.contribution);
+  assert.equal(document.querySelector('.lead-role dd').textContent, malicious.en.contribution);
   assert.ok(document.querySelector('meta[property="og:title"]').content.startsWith(malicious.name));
 });
 
@@ -411,7 +412,7 @@ test('rendered content works without JavaScript and restricts active resources',
   }
 });
 
-async function uiFixture(locale, page = 'home', hash = '') {
+async function uiFixture(locale, page = 'home', hash = '', media = []) {
   const { window, document } = parseHTML(pages.get(pagePath(locale, page)));
   const callbacks = [];
   const location = { hash };
@@ -423,7 +424,7 @@ async function uiFixture(locale, page = 'home', hash = '') {
       location, history, addEventListener: window.addEventListener.bind(window),
       requestAnimationFrame: (callback) => frames.push(callback),
       innerHeight: 800, scrollY: 0,
-      matchMedia: () => ({ addEventListener: (_name, callback) => callbacks.push(callback) }),
+      matchMedia: (query) => ({ matches: media.includes(query), addEventListener: (_name, callback) => callbacks.push(callback) }),
     },
     HTMLInputElement: window.HTMLInputElement,
     HTMLButtonElement: window.HTMLButtonElement, HTMLElement: window.HTMLElement,
@@ -484,6 +485,7 @@ test('the profile connects performance and data consistency to game, desktop and
       /multiplayer games.*Unity.*desktop.*Rust.*backends for mobile apps/);
     assert.match(intro, ko ? /메모리 사용량을 줄이고.*연결이 끊겨도.*데이터의 일관성을 유지/ :
       /responsive.*data in sync.*connections drop/);
+    assert.match(listing.querySelector('.page-heading').textContent, ko ? /성능과 안정성/ : /performance and reliability/);
     assert.match(about.querySelector('#contact p').textContent,
       ko ? /궁금한 점.*프로젝트.*편하게 이메일/ : /Have a question or a project in mind\? I’d love to hear from you\./);
     for (const bio of [intro, about.querySelector('.about').textContent]) {
@@ -519,6 +521,9 @@ test('both indexes keep all projects without scripts and preview only the three 
       const detail = documents.get(pagePath(locale, project.slug));
       assert.equal(detail.querySelector('.case-role dt').textContent, copy[locale].contribution);
       assert.equal(detail.querySelector('.case-role dd').textContent, project[locale].contribution);
+      const lead = detail.querySelector('.case-summary + dl.lead-role');
+      assert.equal(lead.querySelector('dt').textContent, copy[locale].contribution);
+      assert.equal(lead.querySelector('dd').textContent, project[locale].contribution);
       assert.doesNotMatch(detail.body.textContent, /AI-assisted|AI 활용|Personal build|개인용 빌드/);
     }
   }
@@ -735,6 +740,32 @@ test('featured notes work with mouse, keyboard, deep links and the language swit
     f.location.hash = '#unknown';
     f.window.dispatchEvent(new f.window.Event('hashchange'));
     assert.ok(!f.document.querySelector('.language-switch a').getAttribute('href').includes('#'));
+  }
+});
+
+test('only an offscreen mobile preview scrolls on selection and it respects reduced motion', async () => {
+  const compact = '(max-width: 670px)';
+  for (const locale of ['en', 'ko']) {
+    for (const [media, expected] of [[[], null], [[compact], 'smooth'], [[compact, '(prefers-reduced-motion: reduce)'], 'instant']]) {
+      const f = await uiFixture(locale, 'home', '#note-placia', media);
+      const tab = f.document.querySelector('#topic-forma');
+      const panel = f.document.querySelector('#note-forma');
+      const calls = [];
+      panel.scrollIntoView = ({ behavior, block }) => calls.push([behavior, block]);
+      const heading = panel.querySelector('h3');
+      heading.getBoundingClientRect = () => ({ bottom: 800 });
+      tab.click();
+      assert.deepEqual(calls, []);
+      heading.getBoundingClientRect = () => ({ bottom: 801 });
+      f.location.hash = '#note-forma';
+      f.window.dispatchEvent(new f.window.Event('hashchange'));
+      assert.deepEqual(calls, []);
+      tab.click();
+      assert.deepEqual(calls, expected ? [[expected, 'start']] : []);
+      assert.equal(tab.getAttribute('aria-selected'), 'true');
+      assert.equal(panel.hidden, false);
+      assert.ok(f.document.querySelector('.language-switch a:not([hidden])').getAttribute('href').endsWith('#note-forma'));
+    }
   }
 });
 
@@ -998,8 +1029,8 @@ test('Formelt separates encoder measurements from the earlier Forma queue experi
     assert.match(forma.querySelector('#engineering > p:not(.kicker)').textContent, /Forma 1\.0/);
     assert.match(home.querySelector('#note-forma .note-body').textContent.replace(/\s+/g, ' '), ko ? /Rust.*MP4.*스레드.*바이트/ : /Rust.*thread.*MP4.*byte/);
     assert.match(forma.querySelector('#implementation-evidence').textContent, /two_pass\.rs.*smoke\.py/);
-    for (const [section, heading] of [['local-files', 'localFiles'], ['why-rust', 'whyRust']]) {
-      const label = forma.querySelector(`#engineering #${section}`);
+    for (const [study, section, heading] of [['verification', 'local-files', 'localFiles'], ['engineering', 'why-rust', 'whyRust']]) {
+      const label = forma.querySelector(`#${study} #${section}`);
       assert.equal(label.textContent, copy[locale][heading]);
       assert.equal(label.nextElementSibling.textContent, copy[locale][heading + 'Detail']);
     }
@@ -1007,6 +1038,36 @@ test('Formelt separates encoder measurements from the earlier Forma queue experi
     assert.match(forma.querySelector('#implementation-evidence').textContent, /preferences\.rs.*codec\.sh/);
     assert.deepEqual([...forma.querySelectorAll('#engineering .bench td')].map((cell) => cell.textContent),
       ['11.061 s', '2.859 s', '247.7 MiB', '178.7 MiB']);
+  }
+});
+
+test('Formelt links the current MP4 results and the earlier preview study to their own evidence', async () => {
+  for (const locale of ['en', 'ko']) {
+    const doc = documents.get(pagePath(locale, 'forma'));
+    const current = doc.querySelector('#verification');
+    const legacy = doc.querySelector('#preview-verification');
+    const toc = (id) => doc.querySelector(`.case-toc a[href="#${id}"]`).textContent;
+    assert.equal(toc('verification'), copy[locale].currentRelease);
+    assert.equal(toc('engineering'), copy[locale].legacyQueue);
+    assert.equal(toc('preview-verification'), copy[locale].previewResults);
+    assert.equal(doc.querySelector('.case-lead .case-meta a').getAttribute('href'), '#verification');
+    assert.equal(current.querySelector('h2').textContent, copy[locale].currentRelease);
+    assert.match(current.querySelector('.result-note').textContent, /24\.7 MiB.*369\.5.*344\.8.*1080p.*4K/);
+    assert.ok(current.querySelector('a[href="#encoding"]'));
+    assert.ok(current.querySelector('a[href="#encoding-time"]'));
+    assert.doesNotMatch(current.textContent, /Forma 1\.0|8\.202|bench\.py/);
+    assert.match(legacy.textContent, /8\.202/);
+    assert.doesNotMatch(legacy.textContent, /Formelt 1\.3\.2|two_pass\.rs|344\.8/);
+    const refs = legacy.querySelector('#preview-evidence');
+    assert.equal(refs.querySelectorAll('a').length, 0);
+    assert.equal(refs.querySelectorAll('code').length, previewEvidence[locale].references.length);
+    for (const file of previewEvidence[locale].references) {
+      assert.ok(refs.textContent.includes(file.path));
+      assert.ok(refs.textContent.includes(file.detail));
+    }
+    const f = await uiFixture(locale, 'forma', '#preview-evidence');
+    assert.ok(f.document.querySelector('#preview-evidence[open]'));
+    assert.ok(f.document.querySelector('.language-switch a:not([hidden])').getAttribute('href').endsWith('#preview-evidence'));
   }
 });
 
@@ -1018,9 +1079,10 @@ test('the separate M4 timing comparison keeps its conditions and opens across la
     assert.ok(test.querySelector('summary').textContent.endsWith('?'));
     assert.match(test.querySelector('caption').textContent, ko ? /별도 4K.*6회.*중앙값/ : /Separate 4K.*Median of six runs/);
     assert.equal(test.querySelectorAll('th[scope="col"]').length, 3);
-    assert.equal(test.querySelectorAll('th[scope="row"]').length, 2);
+    assert.equal(test.querySelectorAll('th[scope="row"]').length, 4);
     assert.deepEqual([...test.querySelectorAll('td')].map((cell) => cell.textContent),
-      [...(ko ? ['9.56초', '9.42초'] : ['9.56 s', '9.42 s']), '430.1 MiB', '395.4 MiB']);
+      [...(ko ? ['9.56초', '9.42초'] : ['9.56 s', '9.42 s']), '8.44–11.86', '6.81–11.86',
+        '430.1 MiB', '395.4 MiB', '430.0–430.6', '384.5–396.6']);
     const text = test.textContent.replace(/\s+/g, ' ');
     assert.match(text, ko ? /M4 Mac.*5초.*합성 영상.*24fps.*12개.*0.14초/ : /M4 Mac.*five-second synthetic.*24 fps.*12 files.*0.14-second/);
     const { document } = await uiFixture(locale, 'forma', '#encoding-time');
@@ -1149,7 +1211,12 @@ test('the same three scoped results lead the homepage, project index, detail and
       assert.ok(!link.closest('[hidden]'));
       if (item.slug === 'pack-job') {
         assert.match(proof.decision, locale === 'ko' ? /^업데이트를 놓쳐도.*얼룩.*22비트/ : /^If a player misses.*in sync.*22 bits/);
-        assert.match(proof.label, locale === 'ko' ? /4인.*패킷.*한도 충족/ : /Met the 1,024-byte packet limit/);
+        assert.match(proof.label, locale === 'ko' ? /4인.*패킷 하나/ : /Four players’ data.*one packet/);
+        const verification = documents.get(pagePath(locale, item.slug)).querySelector('#verification');
+        assert.match(verification.querySelector('p').textContent, locale === 'ko'
+          ? /로컬.*128개.*가장 큰 맵.*1,024바이트 이내.*일치/ : /128 seeds.*local.*largest.*within 1,024 bytes.*matched/);
+        assert.match(verification.querySelector('.result-note').textContent, locale === 'ko'
+          ? /계산.*1,392.*766.*258.*1,024.*1,128/ : /Calculated.*1,392.*766.*258.*1,024.*1,128/);
         assert.match(proof.decision, locale === 'ko' ? /최대 1,392칸.*네 명.*시드 128개.*로컬/ : /up to 1,392 tiles.*four players.*128 seeds.*locally/);
       }
       if (item.slug === 'forma') {
@@ -1169,7 +1236,12 @@ test('the same three scoped results lead the homepage, project index, detail and
     }
     const placia = documents.get(pagePath(locale, 'placia'));
     assert.deepEqual([...placia.querySelectorAll('#retries b')].map((item) => item.textContent), ['12', '1', '1']);
-    assert.match(placia.querySelector('#retries').textContent, locale === 'ko' ? /멱등 키.*거부/ : /idempotency key.*fail/);
+    assert.match(placia.querySelector('#retries').textContent.replace(/\s+/g, ' '), locale === 'ko' ? /멱등 키.*거부/ : /idempotency key.*fail/);
+    const retryTable = placia.querySelector('#retries table');
+    assert.equal(retryTable.querySelectorAll('th[scope="col"]').length, 2);
+    assert.equal(retryTable.querySelectorAll('th[scope="row"]').length, 3);
+    assert.match(retryTable.textContent.replace(/\s+/g, ' '), locale === 'ko'
+      ? /기존 세션이 유효하면 그대로 반환.*12건.*1개.*다른 기기.*거부/ : /original session.*12 identical.*one session.*Different device.*fails/);
     assert.equal(home.querySelector('.archive a[href="projects/placia/index.html"]'), null);
   }
 });

@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="../../../projects/forma-write/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../style.css?v=6660f446936f">
-  <script src="../../../script.js?v=6660f446936f" defer></script>
+  <link rel="stylesheet" href="../../../style.css?v=bad781432d48">
+  <script src="../../../script.js?v=bad781432d48" defer></script>
 </head>
 <body id="top" data-page="forma-write">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -53,6 +53,7 @@
           <h1>Forma Write</h1>
           <p class="case-product-title">대사집에서 게임용 JSON 내보내기</p>
           <p class="case-summary">대사를 문서에 쓰고 게임용 데이터에 다시 옮기다 보면 화자가 바뀌거나 같은 ID를 두 번 쓰기 쉽습니다. 원고에서 오류를 바로 고칠 수 있도록 WordCraft에 대사 검사와 JSON 내보내기를 추가했습니다.</p>
+          <dl class="lead-role"><dt>담당한 작업</dt><dd>대사 오류 검사와 JSON 내보내기</dd></dl>
           <div class="case-meta">
             <a class="text-link" href="#engineering">설계 과정 보기 <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#product-screens">화면 보기 <span aria-hidden="true">↓</span></a>
@@ -121,7 +122,7 @@
           <p>8문단의 ID를 3문단과 같게 바꾸고 안내를 눌러 커서가 8문단으로 이동하는지 확인했습니다. 실행 취소 후 오류가 사라졌습니다. 긴 대사집도 별도로 만들어 내보낸 결과를 한 줄씩 대조했습니다.</p>
           <div class="result-note">
             <strong>대사 5,000개의 ID·화자·내용과 순서를 확인</strong><p>486,002바이트의 JSON을 다시 읽어 원고 순서대로 모든 항목을 대조했습니다. 같은 파일 이름으로 저장을 재시도해도 기존 내용은 바뀌지 않았습니다.</p>
-          </div><details class="implementation-evidence" id="implementation-evidence"><summary>구현과 테스트 근거</summary><p>WordCraft 0.21.0에 추가한 원고 도구를 두 장면짜리 대사집과 긴 테스트 원고로 확인했습니다.</p><dl><dt><code>crates/ui-egui/src/manuscript.rs</code></dt><dd>ID와 원문 위치를 검사하고 내보낼 때 현재 문서를 다시 확인합니다.</dd><dt><code>Studio/shared/forma_export.rs</code></dt><dd>같은 이름의 기존 파일을 덮어쓰지 않고 새 파일만 저장합니다.</dd><dt><code>Studio/tests/workflow.py · write-long.json</code></dt><dd>긴 대사집 8,000문단과 내보낸 대사 5,000개의 검사 기록을 대조했습니다.</dd></dl><p class="evidence-boundary">2026년 12월 20일 Apple Silicon Mac에서 확인한 DOCX와 JSON 예제입니다.</p></details>
+          </div><details class="implementation-evidence" id="implementation-evidence"><summary>구현 코드와 테스트 내역</summary><p>WordCraft 0.21.0에 추가한 원고 도구를 두 장면짜리 대사집과 긴 테스트 원고로 확인했습니다.</p><dl><dt><code>crates/ui-egui/src/manuscript.rs</code></dt><dd>ID와 원문 위치를 검사하고 내보낼 때 현재 문서를 다시 확인합니다.</dd><dt><code>Studio/shared/forma_export.rs</code></dt><dd>같은 이름의 기존 파일을 덮어쓰지 않고 새 파일만 저장합니다.</dd><dt><code>Studio/tests/workflow.py · write-long.json</code></dt><dd>긴 대사집 8,000문단과 내보낸 대사 5,000개의 검사 기록을 대조했습니다.</dd></dl><p class="evidence-boundary">2026년 12월 20일 Apple Silicon Mac에서 확인한 DOCX와 JSON 예제입니다.</p></details>
         </section><section id="boundary" class="case-section">
           <h2>검증 범위</h2>
           <p>본문의 최상위 문단을 대상으로 합니다. 표와 머리글, 각주는 대사 형식에서 제외합니다. 예제 파일과 편집기 화면을 확인했으며 Word에서의 동작과 실제 한글 입력기 조합은 별도 검증이 필요합니다.</p>

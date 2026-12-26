@@ -9,8 +9,8 @@ import { walkthroughs } from '../content/walkthroughs.mjs';
 import { icon } from './icons.mjs';
 import { engineeringFigure, mimicFigure, gameplayFigure, encodingFigure, retryFigure } from './figures.mjs';
 import { covers, desk, editors, projectMedia } from '../content/media.mjs';
-import { highlights } from '../content/highlights.mjs';
-import { implementationEvidence } from '../content/evidence.mjs';
+import { encodingStudy, highlights } from '../content/highlights.mjs';
+import { implementationEvidence, previewEvidence } from '../content/evidence.mjs';
 
 /** @typedef {'en' | 'ko'} Locale */
 /** @typedef {typeof projects[number]} Project */
@@ -420,12 +420,29 @@ function renderProductScreens(locale, project) {
   return `<section class="product-screens case-section" id="product-screens"><h2>${c.screensTitle}</h2><div class="screen-gallery ${media.images.length === 1 ? 'screen-gallery-wide' : ''}">${media.images.map((screen) => `<figure><a class="screen-image-link" href="${asset(screen.src)}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${screen[locale].title} — ${c.fullImageLabel}`)}"><img src="${asset(screen.src)}" width="${screen.width}" height="${screen.height}" alt="${escapeHtml(screen[locale].alt)}" loading="lazy" decoding="async"></a><figcaption><strong>${escapeHtml(screen[locale].title)}</strong><p>${escapeHtml(screen[locale].caption)}</p></figcaption></figure>`).join('')}</div></section>`;
 }
 
-/** @param {Locale} locale @param {Project} project */
-function renderEvidence(locale, project) {
-  const evidence = implementationEvidence.find((item) => item.project === project.slug)?.[locale];
+/** @param {Locale} locale @param {typeof implementationEvidence[number][Locale] | undefined} evidence @param {string} id */
+function renderEvidence(locale, evidence, id = 'implementation-evidence') {
   if (!evidence) return '';
   const c = copy[locale];
-  return `<details class="implementation-evidence" id="implementation-evidence"><summary>${c.sourceEvidenceTitle}</summary><p>${escapeHtml(evidence.context)}</p><dl>${evidence.references.map((reference) => `<dt><code>${escapeHtml(reference.path)}</code></dt><dd>${escapeHtml(reference.detail)}</dd>`).join('')}</dl><p class="evidence-boundary">${escapeHtml(evidence.boundary)}</p></details>`;
+  return `<details class="implementation-evidence" id="${id}"><summary>${c.sourceEvidenceTitle}</summary><p>${escapeHtml(evidence.context)}</p><dl>${evidence.references.map((reference) => `<dt><code>${escapeHtml(reference.path)}</code></dt><dd>${escapeHtml(reference.detail)}</dd>`).join('')}</dl><p class="evidence-boundary">${escapeHtml(evidence.boundary)}</p></details>`;
+}
+
+/** @param {Locale} locale @param {string} evidence */
+function renderEncodingStudy(locale, evidence) {
+  const c = copy[locale];
+  const study = encodingStudy[locale];
+  return `<section class="engineering-intro" id="verification">
+    <h2>${c.currentRelease}</h2>
+    <p>${escapeHtml(study.question)}</p>
+    <div class="result-note"><strong>${escapeHtml(study.result)}</strong><p>${escapeHtml(study.comparison)}</p></div>
+    <h3>${c.boundary}</h3><p>${escapeHtml(study.limits)}</p>
+    <div class="case-meta">
+      <a class="text-link" href="#encoding">${study.memory} <span aria-hidden="true">↑</span></a>
+      <a class="text-link" href="#encoding-time">${study.timing} <span aria-hidden="true">↑</span></a>
+    </div>
+    <h3 id="local-files">${c.localFiles}</h3><p>${escapeHtml(c.localFilesDetail)}</p>
+    ${evidence}
+  </section>`;
 }
 /** @param {Locale} locale @param {Project} project */
 export function renderProject(locale, project) {
@@ -438,17 +455,22 @@ export function renderProject(locale, project) {
   const editor = editors.find((item) => item.slug === project.slug);
   const isForma = project.slug === 'forma';
   const isGame = project.slug === 'pack-job';
+  const roleFields = `<dt>${c.contribution}</dt><dd>${escapeHtml(p.contribution)}</dd>`;
+  const evidence = renderEvidence(locale, implementationEvidence.find((entry) => entry.project === project.slug)?.[locale]);
+  const verificationId = isForma ? 'preview-verification' : 'verification';
+  const sectionNames = isForma ? { ...c, implementation: c.previewImplementation, verification: c.previewResults, boundary: c.previewLimits } : c;
   const relatedTitle = isGame ? c.gameNotes : c.investigationsTitle;
   const relatedNotes = renderInvestigations(locale, related, relatedTitle);
   const overviewTitle = isGame ? c.gameOverview : c.overview;
   const toc = [['overview', overviewTitle]];
   if (hasScreens) toc.push(['product-screens', c.screensTitle]);
   if (isGame && relatedNotes) toc.push(['related-engineering', relatedTitle]);
-  toc.push(['engineering', isGame ? c.gameNetwork : isForma ? c.motivation : c.technicalLabel]);
+  if (isForma) toc.push(['verification', c.currentRelease]);
+  toc.push(['engineering', isGame ? c.gameNetwork : isForma ? c.legacyQueue : c.technicalLabel]);
   if (isForma) toc.push(['why-rust', c.whyRust]);
-  toc.push(['implementation', c.implementation], ['verification', c.verification]);
+  toc.push(['implementation', sectionNames.implementation], [verificationId, sectionNames.verification]);
   if (!isGame && relatedNotes) toc.push(['related-engineering', relatedTitle]);
-  toc.push(['boundary', c.boundary]);
+  toc.push(['boundary', sectionNames.boundary]);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const proof = highlights.find((item) => item.slug === project.slug)?.[locale];
   const cover = isGame ? gameplayFigure(locale, asset)
@@ -466,8 +488,10 @@ export function renderProject(locale, project) {
           <h1>${escapeHtml(project.name)}</h1>
           <p class="case-product-title">${escapeHtml(product.title)}</p>
           <p class="case-summary">${escapeHtml(product.summary)}</p>
+          <dl class="lead-role">${roleFields}</dl>
           ${proof ? `<p class="case-decision">${escapeHtml(proof.decision)}${isGame ? ` <strong>${escapeHtml(proof.metric)}</strong>` : ''}</p>` : ''}
           <div class="case-meta">
+            ${isForma ? jump('verification', c.encodingResults) : ''}
             ${isGame && proof ? jump('packet-budget', proof.action) : jump('engineering', isForma ? c.legacyQueue : c.readNotes)}
             ${proof && !isForma ? jump('verification', c.verification) : ''}
             ${hasScreens ? jump('product-screens', c.viewScreens) : ''}
@@ -485,7 +509,7 @@ export function renderProject(locale, project) {
             <div class="case-languages"><dt>${c.languageLabel}</dt><dd>${project.languages.map(escapeHtml).join(' · ')}</dd></div>
             <div class="case-stack"><dt>${c.stack}</dt><dd>${project.tags.map(escapeHtml).join(' · ')}</dd></div>
             <div class="case-status"><dt>${c.status}</dt><dd>${escapeHtml(p.status)}</dd></div>
-            <div class="case-role"><dt>${c.contribution}</dt><dd>${escapeHtml(p.contribution)}</dd></div>
+            <div class="case-role">${roleFields}</div>
             ${editor ? `<div><dt>${c.basedOn}</dt><dd>${escapeHtml(editor.upstream)}</dd></div>` : ''}
           </dl>
           <nav class="case-toc" aria-label="${c.inPage}">
@@ -495,23 +519,23 @@ export function renderProject(locale, project) {
       </aside>
       <article class="case-article">
         ${renderOverview(locale, project, overviewTitle)}
+        ${isForma ? renderEncodingStudy(locale, evidence) : ''}
         ${isGame ? relatedNotes : ''}
         <section class="engineering-intro" id="engineering">
-          <p class="kicker"><a href="#top" aria-label="${escapeHtml(project.name)} — ${c.viewProject}">${escapeHtml(project.name)} <span aria-hidden="true">↑</span></a> / ${project.kind === 'case' ? c.caseLabel : c.projectLabel}</p>
+          <p class="kicker"><a href="#top" aria-label="${escapeHtml(project.name)} — ${c.viewProject}">${escapeHtml(project.name)} <span aria-hidden="true">↑</span></a> / ${isForma ? c.legacyQueue : project.kind === 'case' ? c.caseLabel : c.projectLabel}</p>
           <h2>${escapeHtml(p.title)}</h2>
           <p>${escapeHtml(p.summary)}</p>
-          ${isForma ? `<h3 id="local-files">${c.localFiles}</h3><p>${escapeHtml(c.localFilesDetail)}</p>
-          <h3 id="why-rust">${c.whyRust}</h3><p>${escapeHtml(c.whyRustDetail)}</p>` : ''}
+          ${isForma ? `<h3 id="why-rust">${c.whyRust}</h3><p>${escapeHtml(c.whyRustDetail)}</p>` : ''}
           ${engineeringFigure(project.slug, locale, asset)}
           ${!isGame && related.length ? `<div class="related-links">${related.map((item) => jump(item.id, item[locale].title)).join('')}</div>` : ''}
         </section>
-        ${sections.map((section) => `<section id="${section}" class="case-section">
-          <h2>${c[section]}</h2>
+        ${sections.map((section) => `<section id="${section === 'verification' ? verificationId : section}" class="case-section">
+          <h2>${sectionNames[section]}</h2>
           <p>${escapeHtml(p[section])}</p>
           ${section === 'implementation' ? renderWalkthrough(locale, project) : ''}
           ${section === 'verification' ? `<div class="result-note">
             <strong>${escapeHtml(p.result)}</strong><p>${escapeHtml(p.resultDetail)}</p>
-          </div>${renderEvidence(locale, project)}` : ''}
+          </div>${isForma ? renderEvidence(locale, previewEvidence[locale], 'preview-evidence') : evidence}` : ''}
         </section>${!isGame && section === 'verification' ? relatedNotes : ''}`).join('')}
       </article>
     </div>

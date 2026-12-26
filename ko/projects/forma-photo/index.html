@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="../../../projects/forma-photo/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../style.css?v=6660f446936f">
-  <script src="../../../script.js?v=6660f446936f" defer></script>
+  <link rel="stylesheet" href="../../../style.css?v=bad781432d48">
+  <script src="../../../script.js?v=bad781432d48" defer></script>
 </head>
 <body id="top" data-page="forma-photo">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -53,6 +53,7 @@
           <h1>Forma Photo</h1>
           <p class="case-product-title">아이템 시트 한 장을 레이어와 PNG로 나누기</p>
           <p class="case-summary">아이템을 한 장에 모아 그려도 게임에서는 한 개씩 씁니다. 매번 영역을 선택해 복사하고 여백을 자르는 일을 줄이려고 PhotoCraft에 게임 이미지 도구를 추가했습니다.</p>
+          <dl class="lead-role"><dt>담당한 작업</dt><dd>스프라이트 분리와 PNG 내보내기</dd></dl>
           <div class="case-meta">
             <a class="text-link" href="#engineering">설계 과정 보기 <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#product-screens">화면 보기 <span aria-hidden="true">↓</span></a>
@@ -120,7 +121,7 @@
           <p>576 × 384 크기의 소지품 예제를 여섯 장으로 나눈 다음, 저장한 좌표대로 다시 조립했습니다. 모든 픽셀에서 투명도와 눈에 보이는 색을 비교하고, 별도 판독기로 PSD의 여섯 레이어도 다시 열었습니다.</p>
           <div class="result-note">
             <strong>원본의 221,184개 픽셀을 모두 대조</strong><p>PNG 여섯 장으로 예제 시트를 복원했습니다. psd-tools로 읽은 PSD 레이어 여섯 개도 각 조각과 일치했습니다.</p>
-          </div><details class="implementation-evidence" id="implementation-evidence"><summary>구현과 테스트 근거</summary><p>PhotoCraft 0.24.6에 추가한 게임 이미지 도구를 소지품 예제와 별도 판독기로 확인했습니다.</p><dl><dt><code>crates/ui-egui/src/sprites/pack.rs</code></dt><dd>보이는 영역을 계산하고 프레임마다 원래 위치를 기록합니다.</dd><dt><code>crates/ui-egui/src/sprites/pack/layers.rs</code></dt><dd>원본 시트를 수정하지 않고 레이어가 분리된 새 문서를 만듭니다.</dd><dt><code>Studio/tests/photo_read.py</code></dt><dd>내보낸 예제의 레이어 위치와 투명도, 보이는 색을 대조합니다.</dd></dl><p class="evidence-boundary">2026년 12월 20일 Apple Silicon Mac에서 소지품 여섯 개를 사용한 검증입니다.</p></details>
+          </div><details class="implementation-evidence" id="implementation-evidence"><summary>구현 코드와 테스트 내역</summary><p>PhotoCraft 0.24.6에 추가한 게임 이미지 도구를 소지품 예제와 별도 판독기로 확인했습니다.</p><dl><dt><code>crates/ui-egui/src/sprites/pack.rs</code></dt><dd>보이는 영역을 계산하고 프레임마다 원래 위치를 기록합니다.</dd><dt><code>crates/ui-egui/src/sprites/pack/layers.rs</code></dt><dd>원본 시트를 수정하지 않고 레이어가 분리된 새 문서를 만듭니다.</dd><dt><code>Studio/tests/photo_read.py</code></dt><dd>내보낸 예제의 레이어 위치와 투명도, 보이는 색을 대조합니다.</dd></dl><p class="evidence-boundary">2026년 12월 20일 Apple Silicon Mac에서 소지품 여섯 개를 사용한 검증입니다.</p></details>
         </section><section id="boundary" class="case-section">
           <h2>검증 범위</h2>
           <p>예제 그림과 일반 픽셀 레이어를 확인했습니다. Photoshop에서 직접 열고 편집하는 과정이나 스마트 개체와 복잡한 효과의 보존 여부는 확인하지 않았습니다.</p>

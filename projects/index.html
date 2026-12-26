@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. Explore the design decisions and test results behind each project.">
+  <meta name="description" content="I focus on performance and reliability across projects, from games built with Unity and C# to Rust desktop tools and backends for mobile apps. Each case study explains the design choices and how I tested them.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jihoon Lee">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/projects/">
   <meta property="og:title" content="Projects — Jihoon Lee">
-  <meta property="og:description" content="I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. Explore the design decisions and test results behind each project.">
+  <meta property="og:description" content="I focus on performance and reliability across projects, from games built with Unity and C# to Rust desktop tools and backends for mobile apps. Each case study explains the design choices and how I tested them.">
   <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="1672">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Pixel art of a developer at a desk overlooking the city at dusk.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects — Jihoon Lee">
-  <meta name="twitter:description" content="I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. Explore the design decisions and test results behind each project.">
+  <meta name="twitter:description" content="I focus on performance and reliability across projects, from games built with Unity and C# to Rust desktop tools and backends for mobile apps. Each case study explains the design choices and how I tested them.">
   <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
   <meta name="twitter:image:alt" content="Pixel art of a developer at a desk overlooking the city at dusk.">
   <meta name="theme-color" content="#171823">
@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../ko/projects/index.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=6660f446936f">
-  <script src="../script.js?v=6660f446936f" defer></script>
+  <link rel="stylesheet" href="../style.css?v=bad781432d48">
+  <script src="../script.js?v=bad781432d48" defer></script>
 </head>
 <body id="top" data-page="projects">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="page-heading container">
-      <h1>Projects<span>.</span></h1><p>I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. Explore the design decisions and test results behind each project.</p>
+      <h1>Projects<span>.</span></h1><p>I focus on performance and reliability across projects, from games built with Unity and C# to Rust desktop tools and backends for mobile apps. Each case study explains the design choices and how I tested them.</p>
     </section>
     <section class="all-projects container" aria-label="All projects">
       <h2 class="sr-only">All projects</h2>
@@ -66,7 +66,7 @@
             <div class="project-copy">
               <h4>A co-op cleanup game with a hungry mimic</h4>
               <p>In this first-person game for one to four players, you clean up dangerous sites and escape by boat. The mimic on your shoulder can swallow loot or carry a teammate to safety.</p>
-              <p class="list-result"><strong>1,128 → 1,024 B</strong> <span>Met the 1,024-byte packet limit</span></p>
+              <p class="list-result"><strong>1,128 → 1,024 B</strong> <span>Four players’ data in one packet</span></p>
               <ul class="project-features"><li>Scrub the floor</li><li>Carry cargo or a teammate</li><li>Get back in 20 seconds</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
@@ -83,7 +83,7 @@
             <div class="project-copy">
               <h4>Convert images, video, audio, and documents on your computer</h4>
               <p>I built Formelt (formerly Forma) to convert photos without uploading them. In version 1.3.2, you can choose which PDF pages to convert and use two-pass encoding to target a specific MP4 file size.</p>
-              <p class="list-result"><strong>369.5 → 344.8 MiB</strong> <span>Peak memory in 4K encoding</span></p>
+              <p class="list-result"><strong>369.5 → 344.8 MiB</strong> <span>Peak memory for 4K encoding</span></p>
               <ul class="project-features"><li>Add a folder</li><li>Adjust file settings</li><li>Save a new copy</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
@@ -100,7 +100,7 @@
             <div class="project-copy">
               <h4>A travel journal that links photos to places</h4>
               <p>Plan a trip, track expenses, and browse photos by location. Your travel records stay on your device.</p>
-              <p class="list-result"><strong>12 requests → 1 session</strong> <span>Concurrent sign-in requests</span></p>
+              <p class="list-result"><strong>12 requests → 1 session</strong> <span>Simultaneous sign-in retries</span></p>
               <ul class="project-features"><li>Organize photos</li><li>Plan a trip</li><li>Revisit a trip</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
