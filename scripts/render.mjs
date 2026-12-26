@@ -1,7 +1,7 @@
 import { hash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
-import { copy, contactEmail, github, locales, role } from '../content/site.mjs';
+import { copy, contactEmail, github, locales, projectFilters, publicSite, role } from '../content/site.mjs';
 import { capabilities, investigations } from '../content/engineering.mjs';
 import { projects } from '../content/projects.mjs';
 import { productProfiles } from '../content/products.mjs';
@@ -68,6 +68,46 @@ function findProject(slug) {
   return project;
 }
 
+/** @param {Locale} locale @param {string} slug */
+function projectPreview(locale, slug) {
+  if (slug === 'pack-job') {
+    const capsule = covers.find((item) => item.slug === slug);
+    if (capsule) return { ...capsule, alt: copy[locale].gameAlt };
+  }
+  const screen = projectMedia.find((item) => item.project === slug)?.images[0];
+  if (screen) return { ...screen, alt: screen[locale].alt };
+}
+
+/** @param {Locale} locale @param {string} page @param {string} title @param {string} description */
+function shareMetadata(locale, page, title, description) {
+  if (page === 'not-found') return '<meta name="robots" content="noindex">';
+  const preview = projectPreview(locale, page);
+  // A landscape image stays readable when a social platform crops the card.
+  const image = preview && preview.width > preview.height ? preview : { ...desk, alt: copy[locale].shareAlt };
+  const src = new URL(image.src, publicSite).href;
+  const url = new URL(pagePath(locale, page).replace(/index\.html$/, ''), publicSite).href;
+  const name = locale === 'ko' ? '이지훈' : 'Jihoon Lee';
+  const heading = page === 'home' ? title.replace(' | JIHOON', '') : title.replace(/JIHOON$/, name);
+  const type = projects.some((project) => project.slug === page) ? 'article' : 'website';
+  return `<meta property="og:type" content="${type}">
+  <meta property="og:site_name" content="${name}">
+  <meta property="og:locale" content="${locale === 'ko' ? 'ko_KR' : 'en_US'}">
+  <meta property="og:locale:alternate" content="${locale === 'ko' ? 'en_US' : 'ko_KR'}">
+  <meta property="og:url" content="${escapeHtml(url)}">
+  <meta property="og:title" content="${escapeHtml(heading)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:image" content="${escapeHtml(src)}">
+  <meta property="og:image:type" content="${image.src.endsWith('.png') ? 'image/png' : 'image/webp'}">
+  <meta property="og:image:width" content="${image.width}">
+  <meta property="og:image:height" content="${image.height}">
+  <meta property="og:image:alt" content="${escapeHtml(image.alt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(heading)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(src)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(image.alt)}">`;
+}
+
 /** @param {Locale} locale @param {string} page @param {string} content @param {string} title @param {string} description @param {string} basePath */
 function layout(locale, page, content, title, description, basePath = '/') {
   const { c, href, asset } = helpers(locale, page, basePath);
@@ -81,6 +121,7 @@ function layout(locale, page, content, title, description, basePath = '/') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(description)}">
+  ${shareMetadata(locale, page, title, description)}
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -294,23 +335,32 @@ function topics(locale) {
 
 /** @param {Locale} locale */
 export function renderProjects(locale) {
-  const { c, href } = helpers(locale, 'projects');
+  const { c, href, asset } = helpers(locale, 'projects');
   return layout(locale, 'projects', `
     <section class="page-heading container">
       <h1>${c.workTitle}<span>.</span></h1><p>${c.workIntro}</p>
     </section>
     <section class="all-projects container" aria-label="${c.allWork}">
       <h2 class="sr-only">${c.allWork}</h2>
+      <div class="project-filters" role="group" aria-label="${c.filterLabel}" hidden>
+        ${projectFilters.map((filter) => {
+          const suffix = filter.suffix ? `<span class="filter-extra">${escapeHtml(filter.suffix[locale])}</span>` : '';
+          return `<button class="text-link" type="button" data-filter="${filter.id}" aria-pressed="${filter.id === 'all'}"><span>${escapeHtml(filter[locale])}${suffix}</span></button>`;
+        }).join('')}
+      </div>
+      <span class="sr-only" role="status" data-project-count></span>
       ${projects.map((project, index) => {
         const product = productProfile(project, locale);
         const proof = highlights.find((item) => item.slug === project.slug)?.[locale];
-        return `<article class="project-card">
+        const preview = proof && projectPreview(locale, project.slug);
+        return `<article class="project-card" data-field="${escapeHtml(project.field)}">
           <a class="project-link" href="${href(project.slug)}">
             <div class="identity">
               <p class="meta">${String(index + 1).padStart(2, '0')} / ${escapeHtml(project[locale].category)}</p>
               <h3>${escapeHtml(project.name)}</h3>
               <p class="status">${escapeHtml(project[locale].status)}</p>
               ${projectLanguages(locale, project)}
+              ${preview ? `<img class="project-thumb" loading="lazy" decoding="async" src="${asset(preview.src)}" width="${preview.width}" height="${preview.height}" alt="">` : ''}
             </div>
             <div class="project-copy">
               <h4>${escapeHtml(product.title)}</h4>
@@ -416,7 +466,7 @@ export function renderProject(locale, project) {
           <h1>${escapeHtml(project.name)}</h1>
           <p class="case-product-title">${escapeHtml(product.title)}</p>
           <p class="case-summary">${escapeHtml(product.summary)}</p>
-          ${proof ? `<p class="case-decision">${isGame ? `<strong>${escapeHtml(proof.metric)}</strong> · ` : ''}${escapeHtml(proof.decision)}</p>` : ''}
+          ${proof ? `<p class="case-decision">${escapeHtml(proof.decision)}${isGame ? ` <strong>${escapeHtml(proof.metric)}</strong>` : ''}</p>` : ''}
           <div class="case-meta">
             ${isGame && proof ? jump('packet-budget', proof.action) : jump('engineering', isForma ? c.legacyQueue : c.readNotes)}
             ${proof && !isForma ? jump('verification', c.verification) : ''}
@@ -434,8 +484,8 @@ export function renderProject(locale, project) {
           <dl>
             <div class="case-languages"><dt>${c.languageLabel}</dt><dd>${project.languages.map(escapeHtml).join(' · ')}</dd></div>
             <div class="case-stack"><dt>${c.stack}</dt><dd>${project.tags.map(escapeHtml).join(' · ')}</dd></div>
-            <div><dt>${c.status}</dt><dd>${escapeHtml(p.status)}</dd></div>
-            <div><dt>${c.process}</dt><dd>${editor ? c.editorProcess : c.processValue}</dd></div>
+            <div class="case-status"><dt>${c.status}</dt><dd>${escapeHtml(p.status)}</dd></div>
+            <div class="case-role"><dt>${c.contribution}</dt><dd>${escapeHtml(p.contribution)}</dd></div>
             ${editor ? `<div><dt>${c.basedOn}</dt><dd>${escapeHtml(editor.upstream)}</dd></div>` : ''}
           </dl>
           <nav class="case-toc" aria-label="${c.inPage}">

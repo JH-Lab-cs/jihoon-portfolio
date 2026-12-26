@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Track the bottles you own, write tasting notes, and find whiskeys to try next. You choose which entries to share.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jihoon Lee">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/projects/whiskory/">
+  <meta property="og:title" content="Whiskory — A whiskey collection and tasting journal | Jihoon Lee">
+  <meta property="og:description" content="Track the bottles you own, write tasting notes, and find whiskeys to try next. You choose which entries to share.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/whiskory-collection.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1265">
+  <meta property="og:image:height" content="1039">
+  <meta property="og:image:alt" content="Whiskory web app with collection filters, journal and recommendation navigation, and a signed-out empty collection.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Whiskory — A whiskey collection and tasting journal | Jihoon Lee">
+  <meta name="twitter:description" content="Track the bottles you own, write tasting notes, and find whiskeys to try next. You choose which entries to share.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/whiskory-collection.png">
+  <meta name="twitter:image:alt" content="Whiskory web app with collection filters, journal and recommendation navigation, and a signed-out empty collection.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/whiskory/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
-  <script src="../../script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=6660f446936f">
+  <script src="../../script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="whiskory">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -50,8 +67,8 @@
           <dl>
             <div class="case-languages"><dt>Languages used</dt><dd>TypeScript</dd></div>
             <div class="case-stack"><dt>Built with</dt><dd>Next.js · Firebase · React Native</dd></div>
-            <div><dt>Status</dt><dd>In development</dd></div>
-            <div><dt>Development</dt><dd>Independent · AI-assisted</dd></div>
+            <div class="case-status"><dt>Status</dt><dd>In development</dd></div>
+            <div class="case-role"><dt>My role</dt><dd>Mobile API authentication and access control</dd></div>
           </dl>
           <nav class="case-toc" aria-label="On this page">
             <a href="#overview">Overview</a><a href="#product-screens">Screenshots</a><a href="#engineering">Engineering</a><a href="#implementation">Implementation</a><a href="#verification">Verification</a><a href="#related-engineering">Related engineering notes</a><a href="#boundary">Scope and limits</a>
@@ -75,7 +92,7 @@
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
           <p>I allowed health checks, membership requests, and a few sign-in routes. The server checks the deployment mode, Vercel project, API origins, and Firebase project together. A mismatch blocks access. Other routes return 404. Each allowed endpoint still checks credentials.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>A native client can reach the intended staging APIs without gaining access to unrelated web routes or bypassing an endpoint’s own authorization.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Set up a separate staging API</h4><p>The web project keeps its browser sign-in. The native app sends requests to a separate staging API.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Validate the environment as one configuration</h4><p>The server checks the deployment mode, Vercel project, allowed origins, and Firebase project together. If any setting points to the wrong environment, it blocks the request.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Allow only the required routes</h4><p>Permit health, membership, and selected authentication endpoints. Requests outside the allowlist receive 404, including unrelated pages that the native app does not need.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Apply authorization at the endpoint</h4><p>Forward an allowed request into the existing handler, where authentication and authorization still apply. Route reachability and permission to read or change data remain separate decisions.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">A native request targets an allowed API</th><td>The route reaches its handler without the web project’s interactive login flow.</td></tr><tr><th scope="row">A request targets a page outside the allowlist</th><td>Return 404 and keep the web page private.</td></tr><tr><th scope="row">Deployment or Firebase project settings conflict</th><td>Block the request to keep staging traffic away from production.</td></tr></tbody></table></div><p class="walkthrough-scope">I ran 15 HTTP checks on a local server and verified that the Android app launched. Staging deployment, sign-in with real providers, and iOS testing were still pending.</p></details>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>Design requirements</h3><p>A native client can reach the intended staging APIs without gaining access to unrelated web routes or bypassing an endpoint’s own authorization.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Set up a separate staging API</h4><p>The web project keeps its browser sign-in. The native app sends requests to a separate staging API.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Validate the environment as one configuration</h4><p>The server checks the deployment mode, Vercel project, allowed origins, and Firebase project together. If any setting points to the wrong environment, it blocks the request.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Allow only the required routes</h4><p>Permit health, membership, and selected authentication endpoints. Requests outside the allowlist receive 404, including unrelated pages that the native app does not need.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Apply authorization at the endpoint</h4><p>Forward an allowed request into the existing handler, where authentication and authorization still apply. Route reachability and permission to read or change data remain separate decisions.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">A native request targets an allowed API</th><td>The route reaches its handler without the web project’s interactive login flow.</td></tr><tr><th scope="row">A request targets a page outside the allowlist</th><td>Return 404 and keep the web page private.</td></tr><tr><th scope="row">Deployment or Firebase project settings conflict</th><td>Block the request to keep staging traffic away from production.</td></tr></tbody></table></div><p class="walkthrough-scope">I ran 15 HTTP checks on a local server and verified that the Android app launched. Staging deployment, sign-in with real providers, and iOS testing were still pending.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
           <p>I now have two sets of rules to maintain. Routing controls which endpoints the app can reach. Each endpoint decides who may use it. The configuration also has to keep test traffic away from production resources.</p>

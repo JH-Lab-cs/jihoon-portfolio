@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="성능과 안정성을 중시하는 소프트웨어 개발자 이지훈입니다. 협동 게임의 패킷 설계, 영상 인코더의 메모리 절감, 동시 로그인 요청 처리를 소개합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="이지훈">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/ko/">
+  <meta property="og:title" content="이지훈 — 소프트웨어 개발자">
+  <meta property="og:description" content="성능과 안정성을 중시하는 소프트웨어 개발자 이지훈입니다. 협동 게임의 패킷 설계, 영상 인코더의 메모리 절감, 동시 로그인 요청 처리를 소개합니다.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="해 질 무렵 도시가 내려다보이는 책상 앞에 앉은 개발자를 그린 픽셀 아트.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="이지훈 — 소프트웨어 개발자">
+  <meta name="twitter:description" content="성능과 안정성을 중시하는 소프트웨어 개발자 이지훈입니다. 협동 게임의 패킷 설계, 영상 인코더의 메모리 절감, 동시 로그인 요청 처리를 소개합니다.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
+  <meta name="twitter:image:alt" content="해 질 무렵 도시가 내려다보이는 책상 앞에 앉은 개발자를 그린 픽셀 아트.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="../index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=045566a0ee6e">
-  <script src="../script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="../style.css?v=6660f446936f">
+  <script src="../script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="home">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -173,7 +190,7 @@
         <div class="note-body">
           <p class="meta">C# · Unity · Multiplayer</p>
           <h3>미믹과 함께하는 협동 청소 게임</h3>
-          <p>바닥 다섯 칸의 오염도를 22비트로 묶어 최대 1,392칸과 네 명의 상태를 한 패킷에 담았습니다. 시드 128개로 만든 맵 중 가장 큰 맵에서 모든 칸의 오염도가 복원되는지 로컬 테스트로 확인했습니다.</p>
+          <p>업데이트를 놓쳐도 다음 패킷을 받으면 동료가 지운 얼룩이 내 화면에서도 사라집니다. 다섯 칸의 오염도를 22비트에 담아 최대 1,392칸과 네 명의 상태를 한 번에 보냅니다. 시드 128개로 만든 맵 중 가장 큰 맵을 골라 로컬에서 모든 칸의 오염도가 복원되는지 확인했습니다.</p>
           <div class="case-meta">
             <a class="text-link" href="projects/pack-job/index.html#gameplay">플레이 영상 보기 <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
             <a class="text-link" href="projects/pack-job/index.html#packet-budget">패킷 크기 비교 <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
@@ -187,7 +204,7 @@
         <div class="note-body">
           <p class="meta">Rust · Iced · macOS · Windows</p>
           <h3>사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환</h3>
-          <p>MP4 2패스 인코딩에서 디코딩과 필터링에 스레드를 하나씩 배정했습니다. Mac에서 4K 영상을 설정별로 3회씩 변환한 결과, 최대 메모리 사용량의 중앙값이 6.7% 줄었습니다. 출력 파일은 바이트 단위까지 같았습니다.</p>
+          <p>4K 영상을 MP4로 변환할 때 쓰는 메모리를 줄였습니다. 2패스 인코딩에서 디코딩과 필터링에 스레드를 하나씩 배정해도 출력 파일은 바이트 단위까지 같았습니다. Apple Silicon Mac에서 설정별로 3회씩 측정한 결과, 최대 메모리 사용량의 중앙값이 6.7% 줄었습니다.</p>
           <div class="case-meta">
             <a class="text-link" href="projects/forma/index.html">프로젝트 보기 <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
             <a class="text-link" href="projects/forma/index.html#encoding">측정 조건과 결과 <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
@@ -201,7 +218,7 @@
         <div class="note-body">
           <p class="meta">Swift · Kotlin · TypeScript · PostgreSQL</p>
           <h3>장소별로 사진을 모아 보는 여행 기록 앱</h3>
-          <p>계정 생성과 기기 승인, 세션 발급을 하나의 PostgreSQL 트랜잭션으로 묶었습니다. 통합 테스트에서 같은 로그인 요청 12건을 동시에 보냈을 때 모두 같은 세션을 받았습니다.</p>
+          <p>로그인 응답이 오지 않아 같은 요청을 다시 보내도 세션이 중복되지 않습니다. 계정 생성과 기기 승인, 세션 발급을 하나의 PostgreSQL 트랜잭션으로 묶었습니다. 통합 테스트에서 같은 로그인 요청 12건을 동시에 보내 모두 같은 세션을 돌려받았습니다.</p>
           <div class="case-meta">
             <a class="text-link" href="projects/placia/index.html">프로젝트 보기 <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
             <a class="text-link" href="projects/placia/index.html#retries">재시도 테스트 보기 <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
@@ -210,7 +227,7 @@
       </article>
   </section>
     <details class="topics container" id="approach">
-    <summary>주제별 백엔드 기록</summary>
+    <summary>백엔드 개발 노트</summary>
     <div class="capability-grid">
       <a class="capability" href="projects/placia/index.html#session-rotation">
         <span class="meta">Placia</span>

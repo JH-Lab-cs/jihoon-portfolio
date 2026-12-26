@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Copying lines from a script into a second file makes it easy to mix up speakers or reuse an ID. I added a manuscript panel to WordCraft that checks dialogue as I write and exports it to JSON.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jihoon Lee">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/projects/forma-write/">
+  <meta property="og:title" content="Forma Write — Turn a dialogue script into game data | Jihoon Lee">
+  <meta property="og:description" content="Copying lines from a script into a second file makes it easy to mix up speakers or reuse an ID. I added a manuscript panel to WordCraft that checks dialogue as I write and exports it to JSON.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/forma-write.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="960">
+  <meta property="og:image:alt" content="The manuscript panel highlights a duplicate dialogue ID in paragraphs three and eight and disables JSON export.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Forma Write — Turn a dialogue script into game data | Jihoon Lee">
+  <meta name="twitter:description" content="Copying lines from a script into a second file makes it easy to mix up speakers or reuse an ID. I added a manuscript panel to WordCraft that checks dialogue as I write and exports it to JSON.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/forma-write.png">
+  <meta name="twitter:image:alt" content="The manuscript panel highlights a duplicate dialogue ID in paragraphs three and eight and disables JSON export.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/forma-write/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
-  <script src="../../script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=6660f446936f">
+  <script src="../../script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="forma-write">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,8 +71,8 @@
           <dl>
             <div class="case-languages"><dt>Languages used</dt><dd>Rust</dd></div>
             <div class="case-stack"><dt>Built with</dt><dd>egui · DOCX · JSON</dd></div>
-            <div><dt>Status</dt><dd>Personal build</dd></div>
-            <div><dt>Development</dt><dd>Personal edition · AI-assisted</dd></div>
+            <div class="case-status"><dt>Status</dt><dd>Personal project</dd></div>
+            <div class="case-role"><dt>My role</dt><dd>Dialogue validation and JSON export</dd></div>
             <div><dt>Based on</dt><dd>WordCraft 0.21.0</dd></div>
           </dl>
           <nav class="case-toc" aria-label="On this page">
@@ -95,7 +112,7 @@
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
           <p>I split a paragraph at the first two vertical bars. That leaves punctuation and any later bars inside the dialogue. I track IDs against their original paragraph numbers, ignore headings and empty paragraphs, and scan the current text once more at export.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>Either the current draft exports in full or the existing files stay untouched.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Find dialogue paragraphs</h4><p>Skip headings beginning with # and empty lines. Track the original paragraph number.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Validate three fields</h4><p>Check the ID and speaker, preserve punctuation in the line, and keep the first paragraph number for each ID.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Link issues to the draft</h4><p>Jump to the selected issue in the current document. Recalculate the speaker totals after edits.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Recheck at export</h4><p>Wait until text composition finishes, scan the current draft and save a new JSON file only when the entire script is valid.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">Paragraphs three and eight share an ID</th><td>Point from paragraph eight to the first occurrence. Block export until the duplicate is fixed.</td></tr><tr><th scope="row">The spoken text contains a vertical bar</th><td>Preserve it as part of the line after the first two separators.</td></tr><tr><th scope="row">The draft contains a table</th><td>Flag the unsupported structure before writing any dialogue.</td></tr></tbody></table></div><p class="walkthrough-scope">The analysis is bounded to 30,000 body blocks and 4 MiB of source text. JSON output is limited to 8 MiB.</p></details>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>Design requirements</h3><p>Either the current draft exports in full or the existing files stay untouched.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Find dialogue paragraphs</h4><p>Skip headings beginning with # and empty lines. Track the original paragraph number.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Validate three fields</h4><p>Check the ID and speaker, preserve punctuation in the line, and keep the first paragraph number for each ID.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Link issues to the draft</h4><p>Jump to the selected issue in the current document. Recalculate the speaker totals after edits.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Recheck at export</h4><p>Wait until text composition finishes, scan the current draft and save a new JSON file only when the entire script is valid.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">Paragraphs three and eight share an ID</th><td>Point from paragraph eight to the first occurrence. Block export until the duplicate is fixed.</td></tr><tr><th scope="row">The spoken text contains a vertical bar</th><td>Preserve it as part of the line after the first two separators.</td></tr><tr><th scope="row">The draft contains a table</th><td>Flag the unsupported structure before writing any dialogue.</td></tr></tbody></table></div><p class="walkthrough-scope">The analysis is bounded to 30,000 body blocks and 4 MiB of source text. JSON output is limited to 8 MiB.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
           <p>A writer must fix every error first. The format accepts plain dialogue paragraphs, so a table or embedded object cannot silently turn into a line. The panel shows the first 12 issues to keep navigation manageable.</p>

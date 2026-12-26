@@ -1,11 +1,13 @@
 export const projects = [
   {
     "slug": "pack-job",
+    "field": "games",
     "name": "PACK JOB",
     "languages": ["C#"],
     "tags": ["Unity", "Multiplayer"],
     "kind": "case",
     "en": {
+      "contribution": "Multiplayer synchronization and mimic behavior",
       "category": "Co-op game",
       "status": "In development",
       "title": "Keeping the floor in sync for every player",
@@ -20,6 +22,7 @@ export const projects = [
       "boundary": "I calculated the maximum size from the map layout rules and tested serialization locally. I haven’t measured latency or packet delivery over Steam."
     },
     "ko": {
+      "contribution": "멀티플레이 동기화와 미믹 행동 구현",
       "category": "협동 게임",
       "status": "개발 중",
       "title": "지운 얼룩이 동료 화면에 남지 않도록",
@@ -36,13 +39,15 @@ export const projects = [
   },
   {
     "slug": "forma",
+    "field": "desktop",
     "name": "Formelt",
     "languages": ["Rust"],
     "tags": ["Iced", "macOS", "Windows"],
     "kind": "case",
     "en": {
+      "contribution": "File previews and MP4 encoding",
       "category": "File converter",
-      "status": "Personal build",
+      "status": "Personal project",
       "title": "Choosing a format before the previews load",
       "summary": "In Forma 1.0, I made file details available first so you could choose an output format while the thumbnails loaded.",
       "problem": "The app started a new process for each file header and decoded full-size images for tiny previews. Opening a folder meant waiting for all that work before the list was usable.",
@@ -55,8 +60,9 @@ export const projects = [
       "boundary": "I measured how long it took to use the list with one repeated image. Results may vary with a mix of files. If you save to a synced folder, your sync app may still upload the files."
     },
     "ko": {
+      "contribution": "파일 미리보기와 MP4 인코딩 최적화",
       "category": "파일 변환 도구",
-      "status": "개인용 빌드",
+      "status": "개인 프로젝트",
       "title": "미리보기가 뜨기 전에 출력 형식 고르기",
       "summary": "Forma 1.0에서는 파일 정보를 먼저 읽고 화면에 보이는 항목의 미리보기만 백그라운드에서 만들었습니다.",
       "problem": "파일 정보를 읽을 때마다 새 프로세스를 띄우고, 작은 미리보기를 만들 때도 원본 이미지 전체를 읽느라 목록이 늦게 떴습니다.",
@@ -71,6 +77,7 @@ export const projects = [
   },
   {
     "slug": "placia",
+    "field": "mobile",
     "name": "Placia",
     "tone": "blue",
     "languages": ["Swift", "Kotlin", "TypeScript"],
@@ -82,6 +89,7 @@ export const projects = [
       "Session"
     ],
     "en": {
+      "contribution": "Device approval and session management",
       "category": "Travel journal",
       "status": "In development",
       "title": "Retrying a sign-in without creating a second session",
@@ -97,6 +105,7 @@ export const projects = [
       "resultDetail": "All 12 responses matched. PostgreSQL held one new account and one session."
     },
     "ko": {
+      "contribution": "기기 승인과 로그인 세션 관리",
       "category": "여행 기록 앱",
       "status": "개발 중",
       "title": "로그인을 다시 시도해도 세션은 하나만",
@@ -114,6 +123,7 @@ export const projects = [
   },
   {
     "slug": "resol-routine",
+    "field": "mobile",
     "name": "Resol Routine",
     "tone": "green",
     "languages": ["Dart", "Python"],
@@ -125,6 +135,7 @@ export const projects = [
       "Report"
     ],
     "en": {
+      "contribution": "Quiz submissions and parent reports",
       "category": "English learning app",
       "status": "In development",
       "title": "Keeping quiz results in the right account",
@@ -140,6 +151,7 @@ export const projects = [
       "resultDetail": "The app can retry a submission or restore answers on another device without mixing up students’ records."
     },
     "ko": {
+      "contribution": "퀴즈 제출 처리와 학부모용 학습 보고서",
       "category": "영어 학습 앱",
       "status": "개발 중",
       "title": "학생별로 퀴즈 기록을 관리하고 리포트 열람 권한 확인하기",
@@ -157,6 +169,7 @@ export const projects = [
   },
   {
     "slug": "whiskory",
+    "field": "mobile",
     "name": "Whiskory",
     "tone": "violet",
     "languages": ["TypeScript"],
@@ -168,6 +181,7 @@ export const projects = [
       "Service"
     ],
     "en": {
+      "contribution": "Mobile API authentication and access control",
       "category": "Whiskey journal",
       "status": "In development",
       "title": "Testing a mobile API while keeping the web app private",
@@ -183,6 +197,7 @@ export const projects = [
       "resultDetail": "All other routes returned 404. The allowed endpoints still required their usual authentication."
     },
     "ko": {
+      "contribution": "모바일 API 인증과 접근 권한 관리",
       "category": "위스키 기록 앱",
       "status": "개발 중",
       "title": "웹을 비공개로 유지하면서 모바일 API 테스트하기",
@@ -200,13 +215,15 @@ export const projects = [
   },
   {
     "slug": "folder-preview",
+    "field": "desktop",
     "name": "folder preview",
     "languages": ["Rust"],
     "tags": ["Win32", "Iced"],
     "kind": "case",
     "en": {
+      "contribution": "File previews and keyboard shortcuts",
       "category": "Windows utility",
-      "status": "Personal build",
+      "status": "Personal project",
       "title": "Freeing playback resources when the preview closes",
       "summary": "I moved playback to a separate process. When the preview closes, only the shortcut handler stays active.",
       "problem": "Pressing Space should still insert a space when you rename a file or type in a search box. I wanted the shortcut to work only in the file list, without keeping an entire media player running between previews.",
@@ -219,8 +236,9 @@ export const projects = [
       "boundary": "I cross-compiled the Windows build on a Mac and tested it under Wine. I still need to check tabs and file selection in File Explorer on Windows hardware."
     },
     "ko": {
+      "contribution": "파일 미리보기와 단축키 처리",
       "category": "Windows 도구",
-      "status": "개인용 빌드",
+      "status": "개인 프로젝트",
       "title": "미리보기 창을 닫으면 엔진도 함께 종료",
       "summary": "단축키 처리와 파일 재생을 분리해 미리보기를 닫으면 재생 엔진도 함께 종료되도록 했습니다.",
       "problem": "파일명을 고치거나 검색어를 입력할 때는 스페이스바로 공백을 넣어야 합니다. 파일 목록에서만 단축키가 동작해야 하고, 다음 입력을 기다리는 동안에는 창과 미디어 엔진을 계속 유지할 이유가 없습니다.",
@@ -235,13 +253,15 @@ export const projects = [
   },
   {
     "slug": "forma-photo",
+    "field": "desktop",
     "name": "Forma Photo",
     "languages": ["Rust"],
     "tags": ["egui", "PNG", "PSD"],
     "kind": "case",
     "en": {
+      "contribution": "Sprite extraction and PNG export",
       "category": "Image editor",
-      "status": "Personal build",
+      "status": "Personal project",
       "title": "Trimming sprites without shifting them",
       "summary": "I saved each sprite’s crop coordinates with its PNG so it returns to the right place in the grid.",
       "problem": "A bottle and a cloak can each fit in the same grid cell but have different amounts of transparent padding. Centering both cropped images would move them. Skipping an empty cell would also change every frame number that follows.",
@@ -254,8 +274,9 @@ export const projects = [
       "boundary": "I checked the sample artwork and standard pixel layers. I haven’t tested editing in Photoshop or preserving smart objects and complex effects."
     },
     "ko": {
+      "contribution": "스프라이트 분리와 PNG 내보내기",
       "category": "이미지 편집기",
-      "status": "개인용 빌드",
+      "status": "개인 프로젝트",
       "title": "투명 여백을 잘라도 아이템 위치가 바뀌지 않게",
       "summary": "PNG와 함께 잘라낸 영역의 좌표를 저장해 조각을 원래 위치에 놓을 수 있게 했습니다.",
       "problem": "같은 크기의 칸에 담긴 기름병과 망토도 투명한 여백의 크기는 다릅니다. 잘라낸 그림을 칸 가운데에 놓으면 원래 자리에서 어긋납니다. 빈 칸을 건너뛰면 뒤에 있는 프레임의 번호까지 달라집니다.",
@@ -270,13 +291,15 @@ export const projects = [
   },
   {
     "slug": "forma-slides",
+    "field": "desktop",
     "name": "Forma Slides",
     "languages": ["Rust"],
     "tags": ["egui", "PPTX"],
     "kind": "case",
     "en": {
+      "contribution": "Speaker notes and timing estimates",
       "category": "Presentation editor",
-      "status": "Personal build",
+      "status": "Personal project",
       "title": "Why reread 100 slides after one edit?",
       "summary": "I cached the character count for each slide. When I edit one slide’s notes, the new time estimate only requires reading that slide’s text.",
       "problem": "Slide order, hidden slides, and missing notes all affect rehearsal. If I track a slide only by its number, I can end up using the wrong notes after a reorder. Rereading every note on each redraw wastes work even when nothing has changed.",
@@ -289,8 +312,9 @@ export const projects = [
       "boundary": "The estimate uses character counts. It can’t account for pauses, demos, or questions. I checked the sample in the editor, python-pptx, and LibreOffice. I haven’t tested it in PowerPoint."
     },
     "ko": {
+      "contribution": "발표자 노트 점검과 발표 시간 계산",
       "category": "프레젠테이션 편집기",
-      "status": "개인용 빌드",
+      "status": "개인 프로젝트",
       "title": "노트 한 줄을 고칠 때 100장을 다시 읽지 않으려면",
       "summary": "슬라이드마다 글자 수를 저장했습니다. 한 장의 노트를 고치면 나머지 99장을 다시 읽지 않고 예상 시간을 갱신합니다.",
       "problem": "발표 순서를 바꾸거나 장을 숨기면 시간과 점검 목록도 달라져야 합니다. 장 번호만 믿으면 순서를 바꾼 뒤 이전 내용이 남고, 화면을 그릴 때마다 모든 노트를 읽으면 편집을 멈춘 순간에도 연산이 반복됩니다.",
@@ -305,13 +329,15 @@ export const projects = [
   },
   {
     "slug": "forma-write",
+    "field": "desktop",
     "name": "Forma Write",
     "languages": ["Rust"],
     "tags": ["egui", "DOCX", "JSON"],
     "kind": "case",
     "en": {
+      "contribution": "Dialogue validation and JSON export",
       "category": "Document editor",
-      "status": "Personal build",
+      "status": "Personal project",
       "title": "Catching duplicate line IDs before export",
       "summary": "The editor jumps to the duplicate ID and checks the latest draft again before exporting JSON.",
       "problem": "Copying a line into another scene can leave two lines with the same ID. Ignoring the duplicate would lose dialogue. Exporting a previously validated draft could leave out recent edits.",
@@ -324,8 +350,9 @@ export const projects = [
       "boundary": "The check reads top-level paragraphs in the document body. It skips tables, headers, and footnotes. I tested the editor and sample files, but I haven’t yet checked Microsoft Word or typing Korean with an input method editor."
     },
     "ko": {
+      "contribution": "대사 오류 검사와 JSON 내보내기",
       "category": "문서 편집기",
-      "status": "개인용 빌드",
+      "status": "개인 프로젝트",
       "title": "대사 ID가 겹치면 저장 전에 원문에서 찾기",
       "summary": "중복 ID를 누르면 원문으로 이동합니다. JSON으로 내보내기 직전에 현재 원고를 다시 검사합니다.",
       "problem": "서로 다른 장면에 같은 ID가 있을 때 두 번째 줄을 조용히 건너뛰면 대사 하나가 사라집니다. 화면에 오류가 없다고 표시된 직후에 원고가 달라지면, 이전 검사 결과를 믿고 저장하는 것도 위험합니다.",
@@ -340,6 +367,7 @@ export const projects = [
   },
   {
     "slug": "quant-research",
+    "field": "data",
     "name": "Quant Research",
     "tone": "orange",
     "languages": ["Python"],
@@ -351,6 +379,7 @@ export const projects = [
       "Research data"
     ],
     "en": {
+      "contribution": "SEC filing validation and mutation testing",
       "category": "Financial data tool",
       "status": "Research prototype",
       "title": "Would the tests catch a broken validator?",
@@ -366,6 +395,7 @@ export const projects = [
       "resultDetail": "Each broken rule caused a test to fail, giving me a way to check the tests themselves."
     },
     "ko": {
+      "contribution": "SEC 공시 검증과 결함 주입 테스트",
       "category": "재무 데이터 도구",
       "status": "연구 프로토타입",
       "title": "검증 코드가 고장 나면 테스트가 잡아낼까?",
@@ -383,6 +413,7 @@ export const projects = [
   },
   {
     "slug": "resol-math",
+    "field": "mobile",
     "name": "Resol App — Math",
     "tone": "gray",
     "languages": ["Dart", "Python"],
@@ -394,6 +425,7 @@ export const projects = [
       "Archive"
     ],
     "en": {
+      "contribution": "Photo uploads and result screens",
       "category": "Math learning app",
       "status": "Archived",
       "title": "What I kept when I archived the math app",
@@ -409,6 +441,7 @@ export const projects = [
       "resultDetail": "Each feature has its source files, dependency map, tests, and notes on what would need to change."
     },
     "ko": {
+      "contribution": "문제 사진 업로드와 결과 화면 구현",
       "category": "수학 학습 앱",
       "status": "개발 종료",
       "title": "수학 앱 개발을 마치고 남긴 코드",

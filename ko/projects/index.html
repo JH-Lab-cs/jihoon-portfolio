@@ -3,7 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Unity와 C#으로 만든 게임부터 Rust 데스크톱 도구와 모바일 앱 백엔드까지, 각 프로젝트에서 성능 문제의 원인을 찾고 오류에 대응한 과정을 소개합니다.">
+  <meta name="description" content="Unity와 C#으로 만든 게임, Rust로 만든 데스크톱 도구, 모바일 앱과 백엔드를 소개합니다. 프로젝트별로 구현한 기능과 설계 과정, 검증 결과를 정리했습니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="이지훈">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/ko/projects/">
+  <meta property="og:title" content="프로젝트 — 이지훈">
+  <meta property="og:description" content="Unity와 C#으로 만든 게임, Rust로 만든 데스크톱 도구, 모바일 앱과 백엔드를 소개합니다. 프로젝트별로 구현한 기능과 설계 과정, 검증 결과를 정리했습니다.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="해 질 무렵 도시가 내려다보이는 책상 앞에 앉은 개발자를 그린 픽셀 아트.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="프로젝트 — 이지훈">
+  <meta name="twitter:description" content="Unity와 C#으로 만든 게임, Rust로 만든 데스크톱 도구, 모바일 앱과 백엔드를 소개합니다. 프로젝트별로 구현한 기능과 설계 과정, 검증 결과를 정리했습니다.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
+  <meta name="twitter:image:alt" content="해 질 무렵 도시가 내려다보이는 책상 앞에 앉은 개발자를 그린 픽셀 아트.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="../../projects/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
-  <script src="../../script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=6660f446936f">
+  <script src="../../script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="projects">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -29,17 +46,22 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="page-heading container">
-      <h1>프로젝트<span>.</span></h1><p>Unity와 C#으로 만든 게임부터 Rust 데스크톱 도구와 모바일 앱 백엔드까지, 각 프로젝트에서 성능 문제의 원인을 찾고 오류에 대응한 과정을 소개합니다.</p>
+      <h1>프로젝트<span>.</span></h1><p>Unity와 C#으로 만든 게임, Rust로 만든 데스크톱 도구, 모바일 앱과 백엔드를 소개합니다. 프로젝트별로 구현한 기능과 설계 과정, 검증 결과를 정리했습니다.</p>
     </section>
     <section class="all-projects container" aria-label="전체 프로젝트">
       <h2 class="sr-only">전체 프로젝트</h2>
-      <article class="project-card">
+      <div class="project-filters" role="group" aria-label="분야별 프로젝트 보기" hidden>
+        <button class="text-link" type="button" data-filter="all" aria-pressed="true"><span>전체</span></button><button class="text-link" type="button" data-filter="games" aria-pressed="false"><span>게임</span></button><button class="text-link" type="button" data-filter="desktop" aria-pressed="false"><span>데스크톱</span></button><button class="text-link" type="button" data-filter="mobile" aria-pressed="false"><span>모바일<span class="filter-extra">·백엔드</span></span></button><button class="text-link" type="button" data-filter="data" aria-pressed="false"><span>데이터</span></button>
+      </div>
+      <span class="sr-only" role="status" data-project-count></span>
+      <article class="project-card" data-field="games">
           <a class="project-link" href="pack-job/index.html">
             <div class="identity">
               <p class="meta">01 / 협동 게임</p>
               <h3>PACK JOB</h3>
               <p class="status">개발 중</p>
               <span class="language-line"><span class="language-label">사용 언어</span><small class="project-languages">C#</small></span>
+              <img class="project-thumb" loading="lazy" decoding="async" src="../../assets/pack-job-g5-header.png" width="920" height="430" alt="">
             </div>
             <div class="project-copy">
               <h4>미믹과 함께하는 협동 청소 게임</h4>
@@ -49,13 +71,14 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="desktop">
           <a class="project-link" href="forma/index.html">
             <div class="identity">
               <p class="meta">02 / 파일 변환 도구</p>
               <h3>Formelt</h3>
-              <p class="status">개인용 빌드</p>
+              <p class="status">개인 프로젝트</p>
               <span class="language-line"><span class="language-label">사용 언어</span><small class="project-languages">Rust</small></span>
+              <img class="project-thumb" loading="lazy" decoding="async" src="../../assets/screens/formelt.png" width="890" height="560" alt="">
             </div>
             <div class="project-copy">
               <h4>사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환</h4>
@@ -65,13 +88,14 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="mobile">
           <a class="project-link" href="placia/index.html">
             <div class="identity">
               <p class="meta">03 / 여행 기록 앱</p>
               <h3>Placia</h3>
               <p class="status">개발 중</p>
               <span class="language-line"><span class="language-label">사용 언어</span><small class="project-languages">Swift · Kotlin · TypeScript</small></span>
+              <img class="project-thumb" loading="lazy" decoding="async" src="../../assets/screens/placia-atlas.webp" width="1320" height="2868" alt="">
             </div>
             <div class="project-copy">
               <h4>장소별로 사진을 모아 보는 여행 기록 앱</h4>
@@ -81,7 +105,7 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="mobile">
           <a class="project-link" href="resol-routine/index.html">
             <div class="identity">
               <p class="meta">04 / 영어 학습 앱</p>
@@ -96,7 +120,7 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="mobile">
           <a class="project-link" href="whiskory/index.html">
             <div class="identity">
               <p class="meta">05 / 위스키 기록 앱</p>
@@ -111,12 +135,12 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="desktop">
           <a class="project-link" href="folder-preview/index.html">
             <div class="identity">
               <p class="meta">06 / Windows 도구</p>
               <h3>folder preview</h3>
-              <p class="status">개인용 빌드</p>
+              <p class="status">개인 프로젝트</p>
               <span class="language-line"><span class="language-label">사용 언어</span><small class="project-languages">Rust</small></span>
             </div>
             <div class="project-copy">
@@ -126,12 +150,12 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="desktop">
           <a class="project-link" href="forma-photo/index.html">
             <div class="identity">
               <p class="meta">07 / 이미지 편집기</p>
               <h3>Forma Photo</h3>
-              <p class="status">개인용 빌드</p>
+              <p class="status">개인 프로젝트</p>
               <span class="language-line"><span class="language-label">사용 언어</span><small class="project-languages">Rust</small></span>
             </div>
             <div class="project-copy">
@@ -141,12 +165,12 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="desktop">
           <a class="project-link" href="forma-slides/index.html">
             <div class="identity">
               <p class="meta">08 / 프레젠테이션 편집기</p>
               <h3>Forma Slides</h3>
-              <p class="status">개인용 빌드</p>
+              <p class="status">개인 프로젝트</p>
               <span class="language-line"><span class="language-label">사용 언어</span><small class="project-languages">Rust</small></span>
             </div>
             <div class="project-copy">
@@ -156,12 +180,12 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="desktop">
           <a class="project-link" href="forma-write/index.html">
             <div class="identity">
               <p class="meta">09 / 문서 편집기</p>
               <h3>Forma Write</h3>
-              <p class="status">개인용 빌드</p>
+              <p class="status">개인 프로젝트</p>
               <span class="language-line"><span class="language-label">사용 언어</span><small class="project-languages">Rust</small></span>
             </div>
             <div class="project-copy">
@@ -171,7 +195,7 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="data">
           <a class="project-link" href="quant-research/index.html">
             <div class="identity">
               <p class="meta">10 / 재무 데이터 도구</p>
@@ -186,7 +210,7 @@
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
-        </article><article class="project-card">
+        </article><article class="project-card" data-field="mobile">
           <a class="project-link" href="resol-math/index.html">
             <div class="identity">
               <p class="meta">11 / 수학 학습 앱</p>

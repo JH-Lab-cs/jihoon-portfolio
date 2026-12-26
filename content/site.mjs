@@ -1,7 +1,16 @@
+export const publicSite = 'https://jh-lab-cs.github.io/jihoon-portfolio/';
 export const contactEmail = 'dev.wlgns@gmail.com';
 export const role = 'Software Developer';
 export const github = 'https://github.com/JH-Lab-cs';
 export const locales = /** @type {const} */ (['en', 'ko']);
+
+export const projectFilters = [
+  { id: 'all', en: 'All', ko: '전체' },
+  { id: 'games', en: 'Games', ko: '게임' },
+  { id: 'desktop', en: 'Desktop', ko: '데스크톱' },
+  { id: 'mobile', en: 'Mobile', ko: '모바일', suffix: { en: ' & backend', ko: '·백엔드' } },
+  { id: 'data', en: 'Data', ko: '데이터' },
+];
 
 export const copy = {
   "en": {
@@ -36,7 +45,6 @@ export const copy = {
     "other": "More projects",
     "editors": "Forma editors",
     "editorsIntro": "Three open-source Rust editors I adapted for game development.",
-    "editorProcess": "Personal edition · AI-assisted",
     "basedOn": "Based on",
     "motivation": "Preview performance",
     "whyRust": "Why Rust?",
@@ -45,13 +53,13 @@ export const copy = {
     "localFilesDetail": "I disabled network access in the bundled media tool. Formelt saves your language and presets, but leaves the file queue and source paths out of your preferences. Converted files are saved separately.",
     "viewProject": "View project",
     "workTitle": "Projects",
-    "workIntro": "I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. Here’s how I tackled performance bottlenecks and handled failures in each project.",
-    "contactIntro": "I focus on what happens when a connection drops or memory runs low. In Placia, you can retry a sign-in without starting a second session. For Resol Routine, I built an API that keeps study records in sync across devices.",
-    "contactRecent": "For PACK JOB, I designed a single packet that captures the state of the floor and all four players. I also reduced Formelt’s memory use. In my tests, the resulting MP4 files were identical down to the last byte.",
+    "workIntro": "I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. Explore the design decisions and test results behind each project.",
+    "contactIntro": "I like tracking down the causes of small frustrations. Why does it take so long to open a folder? In a co-op game, why can I still see a stain my teammate just cleaned up?",
+    "contactRecent": "I built Formelt because I wanted to convert photos without uploading them. At first, converting a whole folder meant waiting for every preview to load. Now I can choose a format as soon as the file list appears.",
     "contactNote": "Have a question or a project in mind? I’d love to hear from you.",
     "practiceTitle": "How I work",
-    "practiceIntro": "I start by reproducing the problem and deciding what needs to stay the same. I use AI to help me write, debug, and review code, then verify the results myself. For Placia, I sent 12 identical sign-in requests at once and checked that PostgreSQL stored just one session.",
-    "approachTitle": "Backend notes by topic",
+    "practiceIntro": "I work on these projects independently. I use AI to help me write, debug, and review code, and I test the changes myself. For example, I sent 12 identical sign-in requests to Placia at once and checked that PostgreSQL stored just one session.",
+    "approachTitle": "Backend engineering notes",
     "reuseTitle": "What I kept when I archived my math app",
     "reuseText": "I documented the dependencies, tests, and limitations of six features so I could tell which parts would be practical to reuse.",
     "reuseLink": "Read the archive notes",
@@ -69,8 +77,6 @@ export const copy = {
     "languageLabel": "Languages used",
     "stack": "Built with",
     "status": "Status",
-    "process": "Development",
-    "processValue": "Independent · AI-assisted",
     "returnWork": "All projects",
     "nextProject": "Next project",
     "notFoundTitle": "Page not found",
@@ -81,7 +87,7 @@ export const copy = {
     "checkLabel": "What I checked",
     "workflowLabel": "How it works",
     "technicalLabel": "Engineering",
-    "invariantLabel": "What the code must guarantee",
+    "invariantLabel": "Design requirements",
     "showSteps": "See the steps and edge cases",
     "flowLabel": "Step by step",
     "scenariosLabel": "Edge cases",
@@ -95,7 +101,10 @@ export const copy = {
     "videoLabel": "Gameplay · 31 seconds",
     "videoCaption": "Local Unity tests, Dec 6–14, 2026. Watch two players clean, encounter a monster, and launch a teammate. Silent clip with a half-speed replay at the end.",
     "legacyQueue": "Forma 1.0 · Image previews",
-    "currentRelease": "Formelt 1.3.2 · MP4 encoding"
+    "currentRelease": "Formelt 1.3.2 · MP4 encoding",
+    "contribution": "My role",
+    "filterLabel": "Filter projects by area",
+    "shareAlt": "Pixel art of a developer at a desk overlooking the city at dusk."
   },
   "ko": {
     "siteTitle": "이지훈 — 소프트웨어 개발자 | JIHOON",
@@ -129,7 +138,6 @@ export const copy = {
     "other": "다른 프로젝트",
     "editors": "Forma 편집 도구",
     "editorsIntro": "게임 개발에 맞게 기능을 더한 Rust 오픈소스 편집기 세 가지입니다.",
-    "editorProcess": "개인용 수정판 · AI 활용",
     "basedOn": "기반 프로젝트",
     "motivation": "미리보기 성능",
     "whyRust": "Rust를 선택한 이유",
@@ -138,13 +146,13 @@ export const copy = {
     "localFilesDetail": "변환 도구의 네트워크 기능을 끄고 로컬 파일과 파이프만 읽도록 빌드했습니다. 언어와 프리셋은 저장하지만 작업 목록과 원본 경로는 설정에 남기지 않습니다. 변환한 파일은 원본과 따로 저장합니다.",
     "viewProject": "프로젝트 보기",
     "workTitle": "프로젝트",
-    "workIntro": "Unity와 C#으로 만든 게임부터 Rust 데스크톱 도구와 모바일 앱 백엔드까지, 각 프로젝트에서 성능 문제의 원인을 찾고 오류에 대응한 과정을 소개합니다.",
-    "contactIntro": "연결이 끊기거나 메모리가 부족할 때 소프트웨어가 어떻게 동작하는지에 관심이 많습니다. Placia에서는 로그인을 다시 시도해도 세션이 중복되지 않게 했고, Resol Routine에서는 여러 기기의 학습 기록을 동기화하는 API를 만들었습니다.",
-    "contactRecent": "PACK JOB에서는 바닥 전체의 오염도와 네 명의 상태를 패킷 하나에 담았습니다. Formelt에서는 인코더의 메모리 사용량을 줄인 뒤 변환한 MP4 파일이 이전과 바이트 단위까지 같은지 확인했습니다.",
+    "workIntro": "Unity와 C#으로 만든 게임, Rust로 만든 데스크톱 도구, 모바일 앱과 백엔드를 소개합니다. 프로젝트별로 구현한 기능과 설계 과정, 검증 결과를 정리했습니다.",
+    "contactIntro": "작은 불편을 겪으면 그 원인이 궁금해집니다. 폴더 하나 여는 데 왜 이렇게 오래 걸릴까? 게임에서 동료가 방금 지운 얼룩이 왜 내 화면에는 아직 보일까?",
+    "contactRecent": "사진을 서버에 올리지 않고 변환하고 싶어서 Formelt를 만들었습니다. 초기 버전에서는 폴더 안의 사진을 한꺼번에 변환하려면 미리보기가 모두 뜰 때까지 기다려야 했습니다. 지금은 파일 목록이 뜨면 바로 변환 형식을 고를 수 있습니다.",
     "contactNote": "궁금한 점이 있거나 함께하고 싶은 프로젝트가 있다면 편하게 이메일을 보내 주세요.",
     "practiceTitle": "일하는 방식",
-    "practiceIntro": "먼저 문제를 재현하고, 코드를 고친 뒤에도 달라지면 안 되는 동작을 정합니다. 구현과 디버깅, 코드 리뷰에 AI를 활용하고 결과는 직접 검증합니다. Placia에서는 같은 로그인 요청 12건을 동시에 보낸 뒤 PostgreSQL에 세션이 하나만 저장됐는지 확인했습니다.",
-    "approachTitle": "주제별 백엔드 기록",
+    "practiceIntro": "소개한 프로젝트는 모두 개인 작업입니다. 구현과 디버깅, 코드 리뷰에 AI를 활용하고 변경한 내용은 직접 테스트합니다. 예를 들어 Placia에서는 같은 로그인 요청 12건을 동시에 보낸 뒤 PostgreSQL에 세션이 하나만 저장됐는지 확인했습니다.",
+    "approachTitle": "백엔드 개발 노트",
     "reuseTitle": "수학 앱 개발을 마치며 남긴 기록",
     "reuseText": "다음 프로젝트에서 어떤 코드를 다시 쓸 수 있을지 판단하려고 여섯 가지 기능별로 소스와 의존성, 테스트, 제약을 정리했습니다.",
     "reuseLink": "보관 과정 읽기",
@@ -162,8 +170,6 @@ export const copy = {
     "languageLabel": "사용 언어",
     "stack": "사용 기술",
     "status": "진행 상태",
-    "process": "개발 방식",
-    "processValue": "개인 프로젝트 · AI 활용",
     "returnWork": "전체 프로젝트로",
     "nextProject": "다음 프로젝트",
     "notFoundTitle": "페이지를 찾을 수 없습니다.",
@@ -174,7 +180,7 @@ export const copy = {
     "checkLabel": "확인 결과",
     "workflowLabel": "사용 방법",
     "technicalLabel": "기술 사례",
-    "invariantLabel": "지켜야 할 조건",
+    "invariantLabel": "설계 요구사항",
     "showSteps": "처리 순서와 예외 상황 보기",
     "flowLabel": "처리 순서",
     "scenariosLabel": "상황별 동작과 검증",
@@ -188,6 +194,9 @@ export const copy = {
     "videoLabel": "플레이 영상 · 31초",
     "videoCaption": "2026년 12월 6~14일 Unity 로컬 테스트. 두 플레이어의 청소 장면과 몬스터, 미믹이 동료를 발사하는 모습을 담았습니다. 무음이며 마지막은 0.5배속입니다.",
     "legacyQueue": "Forma 1.0 · 미리보기",
-    "currentRelease": "Formelt 1.3.2 · MP4 인코딩"
+    "currentRelease": "Formelt 1.3.2 · MP4 인코딩",
+    "contribution": "담당한 작업",
+    "filterLabel": "분야별 프로젝트 보기",
+    "shareAlt": "해 질 무렵 도시가 내려다보이는 책상 앞에 앉은 개발자를 그린 픽셀 아트."
   }
 };

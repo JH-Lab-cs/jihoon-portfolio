@@ -24,7 +24,9 @@ Edit the source modules and commit the regenerated HTML together.
 
 ## Editing
 
-- `content/site.mjs` holds navigation, contact details and interface copy.
+- `content/site.mjs` holds navigation, contact details, the published URL,
+  project filter labels and interface copy. About describes how I use AI
+  and how I verify changes.
 - `content/projects.mjs` and `content/products.mjs` pair product introductions
   with engineering decisions, trade-offs, results and limits by slug.
   List the main programming languages in `languages` and keep engines,
@@ -33,6 +35,8 @@ Edit the source modules and commit the regenerated HTML together.
   display languages and other technologies separately. Each project's
   localized `category` appears in the index and article. Featured projects
   also show the same category beside the name on the homepage.
+  Use `field` to group projects in the index and `contribution` to
+  describe the work I did on each project in both languages.
 - `content/walkthroughs.mjs` and `content/evidence.mjs` provide execution
   steps, edge cases and source references for the ten main case studies.
   The archive has its own verification and reuse notes.
@@ -43,6 +47,9 @@ Edit the source modules and commit the regenerated HTML together.
   identify evidence checkpoints, not employment periods. Keep the project
   index in `content/projects.mjs` in the same order for these three entries.
 - `content/media.mjs` lists the assets, image dimensions, screenshots and video.
+  The index uses the PACK JOB capsule and the first Formelt and Placia
+  screenshots. Social previews use the published URL and a landscape
+  image. The desk illustration covers pages without a landscape preview.
 - `scripts/render.mjs` generates routes, shared layouts and articles.
   `scripts/figures.mjs` and `scripts/icons.mjs` supply the inline figures and icons.
 - `style.css` defines the responsive layouts. `script.js` adds keyboard
@@ -52,7 +59,8 @@ Edit the source modules and commit the regenerated HTML together.
 All three results are visible before selecting a project. The selector runs
 horizontally on desktop and vertically on narrow screens. With JavaScript
 disabled, each result links to its article. The language switch keeps the
-current page and, with JavaScript, the selected note or section. The packet
+current page and, with JavaScript, the selected note, section or project
+filter. The index shows every project when scripts are disabled. The packet
 calculator still displays the maximum four-player calculation without scripts.
 The detailed execution steps, edge cases and related engineering notes use
 native disclosures. Links to individual notes expand the matching section.
@@ -77,13 +85,17 @@ git diff --check
 ```
 
 Tests cover both languages, the eleven product routes, both 404 pages, static
-asset boundaries, local links, keyboard behavior, all 1,392 sizes in the
+asset boundaries, share cards, local links, project filters, keyboard
+behavior, all 1,392 sizes in the
 PACK JOB figure and the 49 selectable reading speeds in Forma Slides. The HTTP test starts a temporary server on `127.0.0.1:4174`.
 For visual review, check both homepages at a desktop width and a phone width,
 switch notes and languages, and follow each featured link. Check that the
 gameplay clip plays and seeks on demand, the cargo example expands, the
 packet calculator updates, and each project links to the matching evidence.
 Check the GitHub and email links on Home and About in each language.
+Check the project filters at phone width and switch languages with
+a filter active. Check the three thumbnail crops and the role and
+upstream credits on the editor pages.
 
 The `Verify and deploy portfolio` workflow runs the checks on pull requests
 and pushes to `main`. Only pushes to `main` and manual runs on `main` publish

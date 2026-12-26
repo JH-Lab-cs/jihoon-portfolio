@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="미국 증권거래위원회(SEC) 공시 파일을 검증하고 XBRL에서 재무 수치와 단위, 보고 기간을 추출하는 오프라인 도구입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="이지훈">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/ko/projects/quant-research/">
+  <meta property="og:title" content="Quant Research — 미국 증권거래위원회 공시를 분석하는 도구 | 이지훈">
+  <meta property="og:description" content="미국 증권거래위원회(SEC) 공시 파일을 검증하고 XBRL에서 재무 수치와 단위, 보고 기간을 추출하는 오프라인 도구입니다.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="해 질 무렵 도시가 내려다보이는 책상 앞에 앉은 개발자를 그린 픽셀 아트.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quant Research — 미국 증권거래위원회 공시를 분석하는 도구 | 이지훈">
+  <meta name="twitter:description" content="미국 증권거래위원회(SEC) 공시 파일을 검증하고 XBRL에서 재무 수치와 단위, 보고 기간을 추출하는 오프라인 도구입니다.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
+  <meta name="twitter:image:alt" content="해 질 무렵 도시가 내려다보이는 책상 앞에 앉은 개발자를 그린 픽셀 아트.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="../../../projects/quant-research/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../style.css?v=045566a0ee6e">
-  <script src="../../../script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="../../../style.css?v=6660f446936f">
+  <script src="../../../script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="quant-research">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -49,8 +66,8 @@
           <dl>
             <div class="case-languages"><dt>사용 언어</dt><dd>Python</dd></div>
             <div class="case-stack"><dt>사용 기술</dt><dd>XBRL · Mutation testing</dd></div>
-            <div><dt>진행 상태</dt><dd>연구 프로토타입</dd></div>
-            <div><dt>개발 방식</dt><dd>개인 프로젝트 · AI 활용</dd></div>
+            <div class="case-status"><dt>진행 상태</dt><dd>연구 프로토타입</dd></div>
+            <div class="case-role"><dt>담당한 작업</dt><dd>SEC 공시 검증과 결함 주입 테스트</dd></div>
           </dl>
           <nav class="case-toc" aria-label="이 페이지에서">
             <a href="#overview">프로젝트 개요</a><a href="#engineering">기술 사례</a><a href="#implementation">구현 방식</a><a href="#verification">검증 결과</a><a href="#boundary">검증 범위</a>
@@ -73,7 +90,7 @@
         </section><section id="implementation" class="case-section">
           <h2>구현 방식</h2>
           <p>실제 파일을 쓰는 사례까지 포함해 정상 코드에서 모든 테스트가 통과하는지 먼저 확인했습니다. 그다음 한 번에 결함을 하나씩 넣고 해당 테스트가 실패하는지 확인했습니다.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>처리 순서와 예외 상황 보기</summary><div class="invariant-note"><h3>지켜야 할 조건</h3><p>검증 결과는 실제 데이터 검사 경로를 실행한 것이어야 하며, 특정 보호 로직을 의도적으로 망가뜨리면 테스트가 실패해야 합니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>기존 실행기가 무엇을 호출하는지 추적</h4><p>5,000회 통과 보고를 만든 실행기를 확인했습니다. 대상 검증 함수를 호출하지 않아 실제 동작을 검사하지 않고도 통과 횟수가 증가할 수 있었습니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>실제 API와 CLI 진입점 실행</h4><p>공개 API와 CLI에서 검증 함수를 직접 호출했습니다. 실제 파일을 읽는 사례 두 건도 포함했습니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>정상 코드의 통과 여부 먼저 확인</h4><p>결함을 주입하기 전에 수정하지 않은 구현에서 개선된 테스트가 통과하는지 검사합니다. 원래부터 실패하던 테스트를 결함 탐지 근거로 세지 않기 위한 단계입니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>보호 로직에 결함을 넣어 탐지 확인</h4><p>정의한 변이 9개를 보호 로직에 적용하고 해당 테스트가 실패하는지 검사합니다. 정상 코드와 변이 코드의 결과를 구분해 기록했습니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">정상 구현을 API·CLI 테스트로 실행</th><td>보관된 Linux 결과에서 실제 파일 사례 2개를 포함한 79개 테스트가 생략 없이 통과했습니다.</td></tr><tr><th scope="row">보호 로직에 정의한 결함 주입</th><td>관련 테스트가 실패해야 하며, 기록된 변이 9개를 모두 탐지했습니다.</td></tr><tr><th scope="row">검증 경로에 실제 파일 입력</th><td>기록된 파일 기반 사례 2개를 생략하지 않고 실제 검사 경로로 실행합니다.</td></tr></tbody></table></div><p class="walkthrough-scope">연구 도구 개선 당시 보관한 Linux 실행 기록입니다. Mac 검증은 미완료였으며 이 검사로 투자 성과나 백테스트 결과를 입증하지는 않습니다.</p></details>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>처리 순서와 예외 상황 보기</summary><div class="invariant-note"><h3>설계 요구사항</h3><p>검증 결과는 실제 데이터 검사 경로를 실행한 것이어야 하며, 특정 보호 로직을 의도적으로 망가뜨리면 테스트가 실패해야 합니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>기존 실행기가 무엇을 호출하는지 추적</h4><p>5,000회 통과 보고를 만든 실행기를 확인했습니다. 대상 검증 함수를 호출하지 않아 실제 동작을 검사하지 않고도 통과 횟수가 증가할 수 있었습니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>실제 API와 CLI 진입점 실행</h4><p>공개 API와 CLI에서 검증 함수를 직접 호출했습니다. 실제 파일을 읽는 사례 두 건도 포함했습니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>정상 코드의 통과 여부 먼저 확인</h4><p>결함을 주입하기 전에 수정하지 않은 구현에서 개선된 테스트가 통과하는지 검사합니다. 원래부터 실패하던 테스트를 결함 탐지 근거로 세지 않기 위한 단계입니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>보호 로직에 결함을 넣어 탐지 확인</h4><p>정의한 변이 9개를 보호 로직에 적용하고 해당 테스트가 실패하는지 검사합니다. 정상 코드와 변이 코드의 결과를 구분해 기록했습니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">정상 구현을 API·CLI 테스트로 실행</th><td>보관된 Linux 결과에서 실제 파일 사례 2개를 포함한 79개 테스트가 생략 없이 통과했습니다.</td></tr><tr><th scope="row">보호 로직에 정의한 결함 주입</th><td>관련 테스트가 실패해야 하며, 기록된 변이 9개를 모두 탐지했습니다.</td></tr><tr><th scope="row">검증 경로에 실제 파일 입력</th><td>기록된 파일 기반 사례 2개를 생략하지 않고 실제 검사 경로로 실행합니다.</td></tr></tbody></table></div><p class="walkthrough-scope">연구 도구 개선 당시 보관한 Linux 실행 기록입니다. Mac 검증은 미완료였으며 이 검사로 투자 성과나 백테스트 결과를 입증하지는 않습니다.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>장점과 한계</h2>
           <p>특정 오류가 있는 공시 파일을 제대로 걸러내는지는 확인할 수 있지만, 이 결과만으로 투자 전략의 성과를 판단할 수는 없습니다.</p>

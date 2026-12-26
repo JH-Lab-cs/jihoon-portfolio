@@ -97,9 +97,57 @@
     }
   }
 
+  /** @param {string} hash */
+  function rememberSelection(hash) {
+    try {
+      window.history.replaceState(window.history.state, '', hash);
+    } catch {
+      // Local file previews can block history changes. Keep the language links usable.
+    }
+    linkTranslations(hash);
+  }
+
+  const filters = document.querySelector('.project-filters');
+  const buttons = Array.from(document.querySelectorAll('.project-filters button[data-filter]'));
+  const cards = document.querySelectorAll('.project-card');
+  const count = document.querySelector('[data-project-count]');
+  /** @param {Element} selected */
+  function filterProjects(selected) {
+    const area = selected.getAttribute('data-filter');
+    let total = 0;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === selected));
+    for (const card of cards) {
+      const visible = area === 'all' || card.getAttribute('data-field') === area;
+      card.toggleAttribute('hidden', !visible);
+      if (visible) total++;
+    }
+    if (count) {
+      count.textContent = document.documentElement.lang === 'ko'
+        ? `프로젝트 ${total}개` : `${total} ${total === 1 ? 'project' : 'projects'}`;
+    }
+  }
+  if (filters instanceof HTMLElement && buttons.length && cards.length) {
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        filterProjects(button);
+        rememberSelection('#' + button.getAttribute('data-filter'));
+      });
+    }
+    filters.hidden = false;
+  }
+
   function syncPage() {
     const hash = window.location.hash;
     const anchor = document.getElementById(hash.slice(1));
+    if (buttons.length) {
+      const match = buttons.find((button) => button.getAttribute('data-filter') === hash.slice(1));
+      // Skip links and Back to top should leave the current selection in place.
+      if (!anchor) {
+        filterProjects(match || buttons[0]);
+        linkTranslations(match ? hash : '');
+      }
+      return;
+    }
     if (anchor?.tagName === 'DETAILS') anchor.setAttribute('open', '');
     linkTranslations(anchor && /^[a-z][a-z0-9-]+$/.test(anchor.id) ? hash : '');
     if (!list || !panels.length || panels.some((panel) => !panel)) return;
@@ -122,14 +170,7 @@
     const panel = panels[index];
     if (!panel) return;
     selectTab(index);
-    const hash = '#' + panel.id;
-    // Fragment-only history changes can be unavailable in local file previews.
-    try {
-      window.history.replaceState(window.history.state, '', hash);
-    } catch {
-      // The selected tab still works without history access.
-    }
-    linkTranslations(hash);
+    rememberSelection('#' + panel.id);
   }
 
   if (list && tabs.length && panels.every(Boolean)) {

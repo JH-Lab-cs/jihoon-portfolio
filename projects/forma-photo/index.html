@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="I wanted to edit one item on a sheet without disturbing the rest. I added a game image panel to PhotoCraft so I could split the sheet into layers or export individual PNGs with their original positions.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jihoon Lee">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/projects/forma-photo/">
+  <meta property="og:title" content="Forma Photo — Split a sprite sheet into individual images | Jihoon Lee">
+  <meta property="og:description" content="I wanted to edit one item on a sheet without disturbing the rest. I added a game image panel to PhotoCraft so I could split the sheet into layers or export individual PNGs with their original positions.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/forma-photo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1450">
+  <meta property="og:image:height" content="930">
+  <meta property="og:image:alt" content="Forma Photo displays six illustrated items on a transparent grid next to the game image panel.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Forma Photo — Split a sprite sheet into individual images | Jihoon Lee">
+  <meta name="twitter:description" content="I wanted to edit one item on a sheet without disturbing the rest. I added a game image panel to PhotoCraft so I could split the sheet into layers or export individual PNGs with their original positions.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/forma-photo.png">
+  <meta name="twitter:image:alt" content="Forma Photo displays six illustrated items on a transparent grid next to the game image panel.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/forma-photo/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
-  <script src="../../script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=6660f446936f">
+  <script src="../../script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="forma-photo">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,8 +71,8 @@
           <dl>
             <div class="case-languages"><dt>Languages used</dt><dd>Rust</dd></div>
             <div class="case-stack"><dt>Built with</dt><dd>egui · PNG · PSD</dd></div>
-            <div><dt>Status</dt><dd>Personal build</dd></div>
-            <div><dt>Development</dt><dd>Personal edition · AI-assisted</dd></div>
+            <div class="case-status"><dt>Status</dt><dd>Personal project</dd></div>
+            <div class="case-role"><dt>My role</dt><dd>Sprite extraction and PNG export</dd></div>
             <div><dt>Based on</dt><dd>PhotoCraft 0.24.6</dd></div>
           </dl>
           <nav class="case-toc" aria-label="On this page">
@@ -94,7 +111,7 @@
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
           <p>A background task takes a snapshot of the visible layers and scans the alpha channel in each cell to find the outermost nontransparent pixels. It encodes one PNG at a time and writes the cell bounds, crop offsets, and image dimensions to sprites.json.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>The exported files must retain the order and placement of every original cell, including empty ones.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Check the grid</h4><p>Require equal cells and bound the total number of frames before creating a destination.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Read one cell</h4><p>Scan the visible image row by row. Include pixels with any nonzero alpha, even a faint shadow.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Record both origins</h4><p>Keep the cell position in the sheet and the crop offset within that cell. Store output padding separately.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Finish the batch</h4><p>Write the manifest after the PNGs. If the operation stops, remove only the new files created during this run.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The width is not divisible by the column count</th><td>Stop before exporting a partial column.</td></tr><tr><th scope="row">One cell has no visible pixels</th><td>Keep its index and export a transparent image with an empty content rectangle.</td></tr><tr><th scope="row">The output folder already exists</th><td>Choose a numbered folder and preserve the original files.</td></tr></tbody></table></div><p class="walkthrough-scope">The current export accepts up to 64 rows and 64 columns, with a combined limit of 1,024 frames.</p></details>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>Design requirements</h3><p>The exported files must retain the order and placement of every original cell, including empty ones.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Check the grid</h4><p>Require equal cells and bound the total number of frames before creating a destination.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Read one cell</h4><p>Scan the visible image row by row. Include pixels with any nonzero alpha, even a faint shadow.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Record both origins</h4><p>Keep the cell position in the sheet and the crop offset within that cell. Store output padding separately.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Finish the batch</h4><p>Write the manifest after the PNGs. If the operation stops, remove only the new files created during this run.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The width is not divisible by the column count</th><td>Stop before exporting a partial column.</td></tr><tr><th scope="row">One cell has no visible pixels</th><td>Keep its index and export a transparent image with an empty content rectangle.</td></tr><tr><th scope="row">The output folder already exists</th><td>Choose a numbered folder and preserve the original files.</td></tr></tbody></table></div><p class="walkthrough-scope">The current export accepts up to 64 rows and 64 columns, with a combined limit of 1,024 frames.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
           <p>The export keeps a full composite in memory, and encoding one image at a time limits parallelism. In return, I avoid holding every encoded sprite at once. The tool accepts only a grid that divides the source exactly.</p>

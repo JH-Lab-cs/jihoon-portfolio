@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="대사를 문서에 쓰고 게임용 데이터에 다시 옮기다 보면 화자가 바뀌거나 같은 ID를 두 번 쓰기 쉽습니다. 원고에서 오류를 바로 고칠 수 있도록 WordCraft에 대사 검사와 JSON 내보내기를 추가했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="이지훈">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/ko/projects/forma-write/">
+  <meta property="og:title" content="Forma Write — 대사집에서 게임용 JSON 내보내기 | 이지훈">
+  <meta property="og:description" content="대사를 문서에 쓰고 게임용 데이터에 다시 옮기다 보면 화자가 바뀌거나 같은 ID를 두 번 쓰기 쉽습니다. 원고에서 오류를 바로 고칠 수 있도록 WordCraft에 대사 검사와 JSON 내보내기를 추가했습니다.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/forma-write.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="960">
+  <meta property="og:image:alt" content="Forma Write 원고 도구가 8문단과 3문단의 ID 중복을 표시하고 대사 JSON 저장 버튼을 비활성화한 모습.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Forma Write — 대사집에서 게임용 JSON 내보내기 | 이지훈">
+  <meta name="twitter:description" content="대사를 문서에 쓰고 게임용 데이터에 다시 옮기다 보면 화자가 바뀌거나 같은 ID를 두 번 쓰기 쉽습니다. 원고에서 오류를 바로 고칠 수 있도록 WordCraft에 대사 검사와 JSON 내보내기를 추가했습니다.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/forma-write.png">
+  <meta name="twitter:image:alt" content="Forma Write 원고 도구가 8문단과 3문단의 ID 중복을 표시하고 대사 JSON 저장 버튼을 비활성화한 모습.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="../../../projects/forma-write/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../style.css?v=045566a0ee6e">
-  <script src="../../../script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="../../../style.css?v=6660f446936f">
+  <script src="../../../script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="forma-write">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -54,8 +71,8 @@
           <dl>
             <div class="case-languages"><dt>사용 언어</dt><dd>Rust</dd></div>
             <div class="case-stack"><dt>사용 기술</dt><dd>egui · DOCX · JSON</dd></div>
-            <div><dt>진행 상태</dt><dd>개인용 빌드</dd></div>
-            <div><dt>개발 방식</dt><dd>개인용 수정판 · AI 활용</dd></div>
+            <div class="case-status"><dt>진행 상태</dt><dd>개인 프로젝트</dd></div>
+            <div class="case-role"><dt>담당한 작업</dt><dd>대사 오류 검사와 JSON 내보내기</dd></div>
             <div><dt>기반 프로젝트</dt><dd>WordCraft 0.21.0</dd></div>
           </dl>
           <nav class="case-toc" aria-label="이 페이지에서">
@@ -95,7 +112,7 @@
         </section><section id="implementation" class="case-section">
           <h2>구현 방식</h2>
           <p>문단에서 처음 두 개의 세로줄만 구분자로 씁니다. 나머지 세로줄과 문장 부호는 대사 안에 보존합니다. ID마다 처음 등장한 문단 번호를 기록하고 제목과 빈 줄은 건너뜁니다. 내보낼 때 현재 원문을 다시 읽습니다.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>처리 순서와 예외 상황 보기</summary><div class="invariant-note"><h3>지켜야 할 조건</h3><p>현재 원고 전체를 유효한 대사로 내보낼 수 있을 때만 새 파일을 만듭니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>대사 문단 찾기</h4><p>#으로 시작하는 제목과 빈 줄은 건너뛰고 문서에서의 문단 번호를 기억합니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>세 필드 검사</h4><p>ID와 화자 형식을 확인하고 대사 속 문장 부호를 보존합니다. ID를 처음 읽은 문단 번호를 저장합니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>오류와 원문 연결</h4><p>오류를 선택하면 현재 문서에서 해당 문단을 찾습니다. 내용을 바꾸면 화자별 분량을 다시 계산합니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>저장 직전 재검사</h4><p>글자 조합이 끝난 뒤 원고를 다시 읽습니다. 전체 대사가 유효할 때만 새 JSON 파일을 씁니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">3문단과 8문단의 ID가 같을 때</th><td>8문단에 처음 등장한 3문단 번호를 표시하고 수정할 때까지 내보내기를 막습니다.</td></tr><tr><th scope="row">대사 안에 세로줄이 있을 때</th><td>앞의 구분자 두 개 이후에 등장한 세로줄은 대사에 남깁니다.</td></tr><tr><th scope="row">원고 중간에 표가 있을 때</th><td>일부 대사만 저장하지 않도록 쓰기 전에 지원하지 않는 구조를 알립니다.</td></tr></tbody></table></div><p class="walkthrough-scope">분석 대상은 본문 블록 3만 개, 원문 4 MiB까지이며 JSON 출력은 8 MiB로 제한합니다.</p></details>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>처리 순서와 예외 상황 보기</summary><div class="invariant-note"><h3>설계 요구사항</h3><p>현재 원고 전체를 유효한 대사로 내보낼 수 있을 때만 새 파일을 만듭니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>대사 문단 찾기</h4><p>#으로 시작하는 제목과 빈 줄은 건너뛰고 문서에서의 문단 번호를 기억합니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>세 필드 검사</h4><p>ID와 화자 형식을 확인하고 대사 속 문장 부호를 보존합니다. ID를 처음 읽은 문단 번호를 저장합니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>오류와 원문 연결</h4><p>오류를 선택하면 현재 문서에서 해당 문단을 찾습니다. 내용을 바꾸면 화자별 분량을 다시 계산합니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>저장 직전 재검사</h4><p>글자 조합이 끝난 뒤 원고를 다시 읽습니다. 전체 대사가 유효할 때만 새 JSON 파일을 씁니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">3문단과 8문단의 ID가 같을 때</th><td>8문단에 처음 등장한 3문단 번호를 표시하고 수정할 때까지 내보내기를 막습니다.</td></tr><tr><th scope="row">대사 안에 세로줄이 있을 때</th><td>앞의 구분자 두 개 이후에 등장한 세로줄은 대사에 남깁니다.</td></tr><tr><th scope="row">원고 중간에 표가 있을 때</th><td>일부 대사만 저장하지 않도록 쓰기 전에 지원하지 않는 구조를 알립니다.</td></tr></tbody></table></div><p class="walkthrough-scope">분석 대상은 본문 블록 3만 개, 원문 4 MiB까지이며 JSON 출력은 8 MiB로 제한합니다.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>장점과 한계</h2>
           <p>오류가 있으면 모두 고쳐야 다음 단계로 넘어갈 수 있습니다. 표나 삽입 개체가 뜻하지 않은 대사로 바뀌지 않도록 일반 문단만 허용합니다. 한 번에 찾아가기 쉽도록 앞에서부터 오류 12개까지 보여 줍니다.</p>

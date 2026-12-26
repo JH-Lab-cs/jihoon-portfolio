@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Press Space in Windows File Explorer to preview a file or browse a folder. Close the preview to pick up where you left off.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jihoon Lee">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/projects/folder-preview/">
+  <meta property="og:title" content="folder preview — Preview files and folders with the space bar | Jihoon Lee">
+  <meta property="og:description" content="Press Space in Windows File Explorer to preview a file or browse a folder. Close the preview to pick up where you left off.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/folder-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="860">
+  <meta property="og:image:height" content="604">
+  <meta property="og:image:alt" content="The folder preview window lists documents, images and media files with a ZIP archive selected.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="folder preview — Preview files and folders with the space bar | Jihoon Lee">
+  <meta name="twitter:description" content="Press Space in Windows File Explorer to preview a file or browse a folder. Close the preview to pick up where you left off.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/folder-preview.png">
+  <meta name="twitter:image:alt" content="The folder preview window lists documents, images and media files with a ZIP archive selected.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/folder-preview/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
-  <script src="../../script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=6660f446936f">
+  <script src="../../script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="folder-preview">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,8 +71,8 @@
           <dl>
             <div class="case-languages"><dt>Languages used</dt><dd>Rust</dd></div>
             <div class="case-stack"><dt>Built with</dt><dd>Win32 · Iced</dd></div>
-            <div><dt>Status</dt><dd>Personal build</dd></div>
-            <div><dt>Development</dt><dd>Independent · AI-assisted</dd></div>
+            <div class="case-status"><dt>Status</dt><dd>Personal project</dd></div>
+            <div class="case-role"><dt>My role</dt><dd>File previews and keyboard shortcuts</dd></div>
           </dl>
           <nav class="case-toc" aria-label="On this page">
             <a href="#overview">Overview</a><a href="#product-screens">Screenshots</a><a href="#engineering">Engineering</a><a href="#implementation">Implementation</a><a href="#verification">Verification</a><a href="#related-engineering">Related engineering notes</a><a href="#boundary">Scope and limits</a>
@@ -88,7 +105,7 @@
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
           <p>The tray app sends a size-limited request over standard input. The viewer checks it before opening the selection. For folders, it draws only the rows in view and reads each subfolder when you open it. Closing the window ends the viewer process.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>A preview request belongs to one Explorer selection. A change of focus while reading that selection must not open a stale file.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Follow the active control</h4><p>The tray registers Space when an eligible file view has focus. A text caret, an edit control or another application releases the shortcut.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Check the selection twice</h4><p>Query the matching Explorer view, then check the foreground window again. Discard a late result if the user has moved on.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Pass a bounded request</h4><p>Send a size-limited message through a pipe. The viewer checks that the path list is nonempty, within its count limit and made up of absolute paths.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Release the viewer</h4><p>The new process initializes the interface and media tools. A close action ends that process while the shortcut listener stays available.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">Rename a file</th><td>Leave Space available for typing.</td></tr><tr><th scope="row">The active window changes during lookup</th><td>Drop the stale selection before starting a viewer.</td></tr><tr><th scope="row">The panel receives invalid input</th><td>Reject malformed and oversized messages before trying to preview a path.</td></tr></tbody></table></div><p class="walkthrough-scope">Tests exercise focus rules, parsing and window lifetime separately. Native Explorer integration requires its own run.</p></details>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>Design requirements</h3><p>A preview request belongs to one Explorer selection. A change of focus while reading that selection must not open a stale file.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Follow the active control</h4><p>The tray registers Space when an eligible file view has focus. A text caret, an edit control or another application releases the shortcut.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Check the selection twice</h4><p>Query the matching Explorer view, then check the foreground window again. Discard a late result if the user has moved on.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Pass a bounded request</h4><p>Send a size-limited message through a pipe. The viewer checks that the path list is nonempty, within its count limit and made up of absolute paths.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Release the viewer</h4><p>The new process initializes the interface and media tools. A close action ends that process while the shortcut listener stays available.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">Rename a file</th><td>Leave Space available for typing.</td></tr><tr><th scope="row">The active window changes during lookup</th><td>Drop the stale selection before starting a viewer.</td></tr><tr><th scope="row">The panel receives invalid input</th><td>Reject malformed and oversized messages before trying to preview a path.</td></tr></tbody></table></div><p class="walkthrough-scope">Tests exercise focus rules, parsing and window lifetime separately. Native Explorer integration requires its own run.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
           <p>Starting a process adds a little time to each preview, but the playback engine only runs while the window is open. If another program uses Space, you can still open a file from the tray menu.</p>

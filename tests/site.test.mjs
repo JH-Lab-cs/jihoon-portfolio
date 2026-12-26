@@ -117,6 +117,36 @@ test('language switches preserve the selected page and point back symmetrically'
   }
 });
 
+test('share cards use the published route, localized copy and a public landscape image', () => {
+  const base = 'https://jh-lab-cs.github.io/jihoon-portfolio/';
+  for (const [path, doc] of documents) {
+    const locale = doc.documentElement.lang;
+    const meta = (key) => doc.querySelector(`meta[property="og:${key}"]`)?.content;
+    const card = (key) => doc.querySelector(`meta[name="twitter:${key}"]`)?.content;
+    if (doc.body.dataset.page === 'not-found') {
+      assert.equal(doc.querySelector('meta[name="robots"]').content, 'noindex');
+      assert.equal(meta('url'), undefined);
+      continue;
+    }
+    assert.equal(meta('url'), base + path.replace(/index\.html$/, ''));
+    assert.equal(meta('locale'), locale === 'ko' ? 'ko_KR' : 'en_US');
+    assert.equal(meta('locale:alternate'), locale === 'ko' ? 'en_US' : 'ko_KR');
+    assert.ok(meta('title').includes(locale === 'ko' ? '이지훈' : 'Jihoon Lee'));
+    assert.ok(meta('title').includes(doc.title.split(' — ')[0]));
+    assert.equal(meta('description'), doc.querySelector('meta[name="description"]').content);
+    assert.ok(meta('image').startsWith(base));
+    assert.ok(assets.has(meta('image').slice(base.length)));
+    assert.ok(Number(meta('image:width')) > Number(meta('image:height')));
+    assert.ok(Number(meta('image:height')) > 0);
+    assert.ok(meta('image:alt').length > 10);
+    assert.equal(meta('image:type'), meta('image').endsWith('.png') ? 'image/png' : 'image/webp');
+    assert.equal(card('card'), 'summary_large_image');
+    for (const key of ['title', 'description', 'image', 'image:alt']) assert.equal(card(key), meta(key));
+    if (doc.body.dataset.page === 'pack-job') assert.equal(meta('image'), base + 'assets/pack-job-g5-header.png');
+    if (doc.body.dataset.page === 'forma') assert.equal(meta('image'), base + 'assets/screens/formelt.png');
+  }
+});
+
 test('translation schemas match and all case studies include decision, evidence, and scope', () => {
   assert.deepEqual(Object.keys(copy.en).sort(), Object.keys(copy.ko).sort());
   for (const project of projects) {
@@ -139,6 +169,7 @@ test('HTML text escaping prevents content from creating executable elements', ()
   const malicious = structuredClone(projects[0]);
   malicious.name = '<img src=x onerror=alert(1)>';
   malicious.en.title = '<img src=x onerror=alert(1)>';
+  malicious.en.contribution = '<script>alert(2)</script>';
   malicious.languages = ['<img src=x onerror=alert(1)>'];
   malicious.en.overview = '<script>alert(1)</script>';
   const { document } = parseHTML(renderProject('en', malicious));
@@ -146,6 +177,8 @@ test('HTML text escaping prevents content from creating executable elements', ()
   assert.equal(document.querySelectorAll('[onerror]').length, 0);
   assert.ok(document.querySelector('h1').textContent.includes('<img'));
   assert.ok(document.querySelector('.case-sidebar dd').textContent.includes('<img'));
+  assert.equal(document.querySelector('.case-role dd').textContent, malicious.en.contribution);
+  assert.ok(document.querySelector('meta[property="og:title"]').content.startsWith(malicious.name));
 });
 
 test('project lists introduce each product and details separate the product from its engineering case', () => {
@@ -457,10 +490,77 @@ test('the profile connects performance and data consistency to game, desktop and
       assert.doesNotMatch(bio, /TypeScript|Python|Kotlin|Swift|Dart/);
     }
     assert.equal(home.querySelector('#more-title').textContent, ko ? '다른 프로젝트' : 'More projects');
-    assert.match(about.querySelector('.about').textContent.replace(/\s+/g, ' '),
-      /Placia.*Resol Routine.*API.*PACK JOB.*Formelt/);
+    const bio = about.querySelector('.about').textContent.replace(/\s+/g, ' ');
+    assert.match(bio, ko ? /폴더.*얼룩.*서버에 올리지 않고.*Formelt.*미리보기/ :
+      /folder.*stain.*teammate.*Formelt.*without uploading.*preview/);
+    assert.doesNotMatch(bio, /Placia|Resol Routine|PACK JOB/);
+    const practice = about.querySelector('.about-section p').textContent;
+    assert.match(practice, ko ? /개인.*AI.*직접.*Placia.*12건.*PostgreSQL.*하나/ :
+      /independently.*AI.*myself.*12.*Placia.*PostgreSQL.*one session/);
     assert.match(listing.querySelector('.page-heading').textContent, ko ? /Unity.*C#.*Rust.*모바일.*백엔드/ : /Unity.*C#.*Rust.*backends.*mobile/);
     assert.equal(home.querySelector('.note-preview:not([hidden])').id, 'note-pack-job');
+  }
+});
+
+test('both indexes keep all projects without scripts and preview only the three featured ones', () => {
+  for (const locale of ['en', 'ko']) {
+    const listing = documents.get(pagePath(locale, 'projects'));
+    assert.ok(listing.querySelector('.project-filters[hidden]'));
+    assert.equal(listing.querySelectorAll('.project-card:not([hidden])').length, projects.length);
+    const previews = [...listing.querySelectorAll('.project-thumb')];
+    assert.deepEqual(previews.map((img) => img.closest('a').getAttribute('href')), featured.map((slug) => slug + '/index.html'));
+    for (const img of previews) {
+      assert.equal(img.getAttribute('loading'), 'lazy');
+      assert.equal(img.getAttribute('alt'), '');
+      for (const key of ['width', 'height']) assert.ok(Number(img.getAttribute(key)) > 0);
+    }
+    assert.equal(new Set(projects.map((p) => p[locale].contribution)).size, projects.length);
+    for (const project of projects) {
+      const detail = documents.get(pagePath(locale, project.slug));
+      assert.equal(detail.querySelector('.case-role dt').textContent, copy[locale].contribution);
+      assert.equal(detail.querySelector('.case-role dd').textContent, project[locale].contribution);
+      assert.doesNotMatch(detail.body.textContent, /AI-assisted|AI 활용|Personal build|개인용 빌드/);
+    }
+  }
+});
+
+test('project filters handle shared links, language changes, unknown fragments and unavailable history', async () => {
+  const groups = {
+    all: projects.map((project) => project.slug),
+    games: ['pack-job'],
+    desktop: ['forma', 'folder-preview', ...editorSlugs],
+    mobile: ['placia', 'resol-routine', 'whiskory', 'resol-math'],
+    data: ['quant-research'],
+  };
+  for (const locale of ['en', 'ko']) {
+    const f = await uiFixture(locale, 'projects', '#mobile');
+    const group = f.document.querySelector('.project-filters');
+    assert.equal(group.hidden, false);
+    assert.equal(group.getAttribute('aria-label'), copy[locale].filterLabel);
+    const buttons = [...group.querySelectorAll('button[type="button"]')];
+    assert.deepEqual(buttons.map((button) => button.dataset.filter), Object.keys(groups));
+    const lang = f.document.querySelector('.language-switch a:not([hidden])');
+    const check = (field, hash = '#' + field) => {
+      assert.deepEqual(buttons.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.filter), [field]);
+      const links = f.document.querySelectorAll('.project-card:not([hidden]) .project-link');
+      assert.deepEqual([...links].map((a) => a.getAttribute('href')), groups[field].map((slug) => slug + '/index.html'));
+      assert.ok(f.document.querySelector('[data-project-count]').textContent.includes(String(links.length)));
+      assert.equal(new URL(lang.getAttribute('href'), 'https://portfolio.test').hash, hash);
+    };
+    check('mobile');
+    for (const button of buttons) {
+      button.click();
+      check(button.dataset.filter);
+      assert.equal(f.location.hash, '#' + button.dataset.filter);
+    }
+    for (const [hash, expected] of [['#top', 'data'], ['#games', 'games'], ['#unknown', 'all'], ['', 'all']]) {
+      f.location.hash = hash;
+      f.window.dispatchEvent(new f.window.Event('hashchange'));
+      check(expected, expected === 'all' ? '' : '#' + expected);
+    }
+    f.history.replaceState = () => { throw new Error('History unavailable'); };
+    buttons[2].click();
+    check('desktop');
   }
 });
 
@@ -1048,6 +1148,7 @@ test('the same three scoped results lead the homepage, project index, detail and
       const panel = home.getElementById(link.dataset.note);
       assert.ok(!link.closest('[hidden]'));
       if (item.slug === 'pack-job') {
+        assert.match(proof.decision, locale === 'ko' ? /^업데이트를 놓쳐도.*얼룩.*22비트/ : /^If a player misses.*in sync.*22 bits/);
         assert.match(proof.label, locale === 'ko' ? /4인.*패킷.*한도 충족/ : /Met the 1,024-byte packet limit/);
         assert.match(proof.decision, locale === 'ko' ? /최대 1,392칸.*네 명.*시드 128개.*로컬/ : /up to 1,392 tiles.*four players.*128 seeds.*locally/);
       }
@@ -1063,7 +1164,7 @@ test('the same three scoped results lead the homepage, project index, detail and
       assert.equal(about.querySelector(`.reading-list a[href="../${target}"] time`).getAttribute('datetime'), item.date);
       assert.equal(listing.querySelector(`.project-link[href="${item.slug}/index.html"] .list-result strong`).textContent, proof.metric);
       const detail = documents.get(pagePath(locale, item.slug));
-      assert.ok(detail.querySelector('.case-decision').textContent.includes(proof.decision));
+      assert.ok(detail.querySelector('.case-decision').textContent.startsWith(proof.decision));
       assert.ok(detail.getElementById(item.anchor));
     }
     const placia = documents.get(pagePath(locale, 'placia'));

@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jihoon Lee, software developer. I reduced packet sizes in a co-op game, cut memory use in a video encoder, and kept sign-in retries from creating duplicate sessions.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jihoon Lee">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/">
+  <meta property="og:title" content="Jihoon Lee — Software Developer">
+  <meta property="og:description" content="Jihoon Lee, software developer. I reduced packet sizes in a co-op game, cut memory use in a video encoder, and kept sign-in retries from creating duplicate sessions.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="Pixel art of a developer at a desk overlooking the city at dusk.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jihoon Lee — Software Developer">
+  <meta name="twitter:description" content="Jihoon Lee, software developer. I reduced packet sizes in a co-op game, cut memory use in a video encoder, and kept sign-in retries from creating duplicate sessions.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/pixel-desk.webp">
+  <meta name="twitter:image:alt" content="Pixel art of a developer at a desk overlooking the city at dusk.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="ko/index.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=045566a0ee6e">
-  <script src="script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="style.css?v=6660f446936f">
+  <script src="script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -173,7 +190,7 @@
         <div class="note-body">
           <p class="meta">C# · Unity · Multiplayer</p>
           <h3>A co-op cleanup game with a hungry mimic</h3>
-          <p>I used 22 bits to store the dirt levels of five tiles. That lets one packet carry the state of up to 1,392 tiles and four players. I generated maps from 128 seeds and tested the largest one locally.</p>
+          <p>If a player misses an update, the next packet brings the whole floor back in sync. I encoded the dirt levels of five tiles in 22 bits, so one packet covers up to 1,392 tiles and four players. I generated maps from 128 seeds and tested the largest one locally.</p>
           <div class="case-meta">
             <a class="text-link" href="projects/pack-job/index.html#gameplay">Watch gameplay <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
             <a class="text-link" href="projects/pack-job/index.html#packet-budget">Compare packet sizes <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
@@ -187,7 +204,7 @@
         <div class="note-body">
           <p class="meta">Rust · Iced · macOS · Windows</p>
           <h3>Convert images, video, audio, and documents on your computer</h3>
-          <p>I limited decoding and filtering to one thread each for two-pass MP4 encoding. On a Mac with Apple silicon, median peak memory use fell by 6.7% for 4K video (three runs per setting). The output files matched byte for byte.</p>
+          <p>I reduced memory use by limiting decoding and filtering to one thread each during two-pass MP4 encoding. The 4K files matched byte for byte. On a Mac with Apple silicon, median peak memory use fell by 6.7% across three runs per setting.</p>
           <div class="case-meta">
             <a class="text-link" href="projects/forma/index.html">View project <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
             <a class="text-link" href="projects/forma/index.html#encoding">See the benchmark <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
@@ -201,7 +218,7 @@
         <div class="note-body">
           <p class="meta">Swift · Kotlin · TypeScript · PostgreSQL</p>
           <h3>A travel journal that links photos to places</h3>
-          <p>I used a single PostgreSQL transaction to create an account, approve the device, and start a session. In an integration test, I sent 12 identical requests at once and got the same session back every time.</p>
+          <p>If a sign-in response gets lost, the app can retry without creating a second session. I used one PostgreSQL transaction to create the account, approve the device, and start the session. In an integration test, 12 identical requests sent at once returned the same session.</p>
           <div class="case-meta">
             <a class="text-link" href="projects/placia/index.html">View project <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
             <a class="text-link" href="projects/placia/index.html#retries">See the retry test <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></a>
@@ -210,7 +227,7 @@
       </article>
   </section>
     <details class="topics container" id="approach">
-    <summary>Backend notes by topic</summary>
+    <summary>Backend engineering notes</summary>
     <div class="capability-grid">
       <a class="capability" href="projects/placia/index.html#session-rotation">
         <span class="meta">Placia</span>

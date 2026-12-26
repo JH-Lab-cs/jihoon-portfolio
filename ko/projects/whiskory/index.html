@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="보유한 위스키와 시음 노트를 기록하고 다음에 마셔 볼 위스키를 추천받습니다. 원하는 기록만 골라 공유할 수 있습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="이지훈">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://jh-lab-cs.github.io/jihoon-portfolio/ko/projects/whiskory/">
+  <meta property="og:title" content="Whiskory — 내 위스키 컬렉션과 취향을 기록하는 서비스 | 이지훈">
+  <meta property="og:description" content="보유한 위스키와 시음 노트를 기록하고 다음에 마셔 볼 위스키를 추천받습니다. 원하는 기록만 골라 공유할 수 있습니다.">
+  <meta property="og:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/whiskory-collection.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1265">
+  <meta property="og:image:height" content="1039">
+  <meta property="og:image:alt" content="컬렉션 필터, 시음 기록과 추천 메뉴를 갖춘 Whiskory 웹 앱의 로그인 전 빈 화면.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Whiskory — 내 위스키 컬렉션과 취향을 기록하는 서비스 | 이지훈">
+  <meta name="twitter:description" content="보유한 위스키와 시음 노트를 기록하고 다음에 마셔 볼 위스키를 추천받습니다. 원하는 기록만 골라 공유할 수 있습니다.">
+  <meta name="twitter:image" content="https://jh-lab-cs.github.io/jihoon-portfolio/assets/screens/whiskory-collection.png">
+  <meta name="twitter:image:alt" content="컬렉션 필터, 시음 기록과 추천 메뉴를 갖춘 Whiskory 웹 앱의 로그인 전 빈 화면.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +28,8 @@
   <link rel="alternate" hreflang="en" href="../../../projects/whiskory/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../style.css?v=045566a0ee6e">
-  <script src="../../../script.js?v=045566a0ee6e" defer></script>
+  <link rel="stylesheet" href="../../../style.css?v=6660f446936f">
+  <script src="../../../script.js?v=6660f446936f" defer></script>
 </head>
 <body id="top" data-page="whiskory">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -50,8 +67,8 @@
           <dl>
             <div class="case-languages"><dt>사용 언어</dt><dd>TypeScript</dd></div>
             <div class="case-stack"><dt>사용 기술</dt><dd>Next.js · Firebase · React Native</dd></div>
-            <div><dt>진행 상태</dt><dd>개발 중</dd></div>
-            <div><dt>개발 방식</dt><dd>개인 프로젝트 · AI 활용</dd></div>
+            <div class="case-status"><dt>진행 상태</dt><dd>개발 중</dd></div>
+            <div class="case-role"><dt>담당한 작업</dt><dd>모바일 API 인증과 접근 권한 관리</dd></div>
           </dl>
           <nav class="case-toc" aria-label="이 페이지에서">
             <a href="#overview">프로젝트 개요</a><a href="#product-screens">실제 화면</a><a href="#engineering">기술 사례</a><a href="#implementation">구현 방식</a><a href="#verification">검증 결과</a><a href="#related-engineering">관련 개발 사례</a><a href="#boundary">검증 범위</a>
@@ -75,7 +92,7 @@
         </section><section id="implementation" class="case-section">
           <h2>구현 방식</h2>
           <p>상태 확인, 멤버십, 일부 인증 API만 허용합니다. 배포 모드, Vercel 프로젝트, API 주소, Firebase 프로젝트가 함께 일치하는지 검사합니다. 설정이 어긋나면 접근을 차단하고, 허용하지 않은 경로는 404로 응답합니다. 허용된 API 내부의 인증 검사도 유지합니다.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>처리 순서와 예외 상황 보기</summary><div class="invariant-note"><h3>지켜야 할 조건</h3><p>네이티브 앱은 필요한 스테이징 API에 연결하되, 관계없는 웹 경로나 API 자체의 권한 검사를 우회할 수 없어야 합니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>모바일 스테이징 진입점 분리</h4><p>브라우저 로그인으로 보호된 웹 프로젝트를 유지하고 모바일 스테이징을 별도로 구성합니다. 앱은 브라우저 로그인이 필요 없는 별도의 API 주소로 요청을 보냅니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>환경 설정을 한 묶음으로 검증</h4><p>배포 모드, Vercel 프로젝트 식별, 허용 주소와 Firebase 프로젝트를 함께 검사합니다. 값이 충돌하면 요청을 중단해 불완전한 설정이 잘못된 환경의 자원에 연결되지 않게 합니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>필요한 경로만 통과</h4><p>상태 확인, 멤버십, 일부 인증 API만 허용합니다. 네이티브 앱에 필요 없는 페이지를 포함해 허용 목록 밖의 요청에는 404를 반환합니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>API 안에서 권한 재검사</h4><p>허용된 요청은 기존 핸들러로 전달하고 인증·인가 검사를 그대로 적용합니다. 경로에 연결되는 것과 데이터를 읽거나 바꿀 권한을 별도로 판단합니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">네이티브 앱이 허용된 API에 요청</th><td>웹 프로젝트의 대화형 로그인 없이 해당 핸들러까지 연결합니다.</td></tr><tr><th scope="row">허용 목록 밖의 페이지에 요청</th><td>주변 웹 애플리케이션을 노출하는 대신 404를 반환합니다.</td></tr><tr><th scope="row">배포 또는 Firebase 프로젝트 설정 불일치</th><td>스테이징과 운영 설정이 섞인 상태로 진행하지 않고 차단합니다.</td></tr></tbody></table></div><p class="walkthrough-scope">빌드한 서버를 로컬에서 실행해 HTTP 검사 15건을 진행하고 Android 앱이 실행되는지 확인했습니다. 당시 스테이징 배포와 외부 서비스 로그인, iOS 검증은 남아 있었습니다.</p></details>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>처리 순서와 예외 상황 보기</summary><div class="invariant-note"><h3>설계 요구사항</h3><p>네이티브 앱은 필요한 스테이징 API에 연결하되, 관계없는 웹 경로나 API 자체의 권한 검사를 우회할 수 없어야 합니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>모바일 스테이징 진입점 분리</h4><p>브라우저 로그인으로 보호된 웹 프로젝트를 유지하고 모바일 스테이징을 별도로 구성합니다. 앱은 브라우저 로그인이 필요 없는 별도의 API 주소로 요청을 보냅니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>환경 설정을 한 묶음으로 검증</h4><p>배포 모드, Vercel 프로젝트 식별, 허용 주소와 Firebase 프로젝트를 함께 검사합니다. 값이 충돌하면 요청을 중단해 불완전한 설정이 잘못된 환경의 자원에 연결되지 않게 합니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>필요한 경로만 통과</h4><p>상태 확인, 멤버십, 일부 인증 API만 허용합니다. 네이티브 앱에 필요 없는 페이지를 포함해 허용 목록 밖의 요청에는 404를 반환합니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>API 안에서 권한 재검사</h4><p>허용된 요청은 기존 핸들러로 전달하고 인증·인가 검사를 그대로 적용합니다. 경로에 연결되는 것과 데이터를 읽거나 바꿀 권한을 별도로 판단합니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">네이티브 앱이 허용된 API에 요청</th><td>웹 프로젝트의 대화형 로그인 없이 해당 핸들러까지 연결합니다.</td></tr><tr><th scope="row">허용 목록 밖의 페이지에 요청</th><td>주변 웹 애플리케이션을 노출하는 대신 404를 반환합니다.</td></tr><tr><th scope="row">배포 또는 Firebase 프로젝트 설정 불일치</th><td>스테이징과 운영 설정이 섞인 상태로 진행하지 않고 차단합니다.</td></tr></tbody></table></div><p class="walkthrough-scope">빌드한 서버를 로컬에서 실행해 HTTP 검사 15건을 진행하고 Android 앱이 실행되는지 확인했습니다. 당시 스테이징 배포와 외부 서비스 로그인, iOS 검증은 남아 있었습니다.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>장점과 한계</h2>
           <p>앱이 접근할 수 있는 경로와 각 API의 인증 규칙을 따로 관리해야 합니다. 테스트 요청이 운영 환경으로 넘어가지 않도록 설정도 확인합니다.</p>
