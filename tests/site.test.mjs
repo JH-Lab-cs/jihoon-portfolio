@@ -201,12 +201,14 @@ test('product and walkthrough content cannot inject markup into new rendering su
   const profile = productProfiles.find((item) => item.slug === project.slug).en;
   const walk = walkthroughs.find((item) => item.project === project.slug).en;
   const originalTitle = profile.title;
+  const originalCategory = project.en.category;
   const originalDetail = profile.workflow[0].detail;
   const originalInvariant = walk.invariant;
   const originalCheck = walk.checks[0][1];
   const payload = '<img src=x onerror=alert(1)>';
   try {
     profile.title = payload;
+    project.en.category = payload;
     profile.workflow[0].detail = payload;
     walk.invariant = payload;
     walk.checks[0][1] = payload;
@@ -217,6 +219,7 @@ test('product and walkthrough content cannot inject markup into new rendering su
     }
   } finally {
     profile.title = originalTitle;
+    project.en.category = originalCategory;
     profile.workflow[0].detail = originalDetail;
     walk.invariant = originalInvariant;
     walk.checks[0][1] = originalCheck;
@@ -445,9 +448,11 @@ test('the profile connects performance and data consistency to game, desktop and
     }
     const intro = home.querySelector('.hero .intro').textContent;
     assert.match(intro, ko ? /Unity.*협동 게임.*Rust.*데스크톱.*모바일 앱.*백엔드/ :
-      /multiplayer games.*Unity.*desktop.*Rust.*mobile backends/);
-    assert.match(intro, ko ? /메모리 사용량을 줄이고.*연결이 끊겨도.*데이터가 어긋나지 않게/ :
-      /responsive.*data consistent.*connections drop/);
+      /multiplayer games.*Unity.*desktop.*Rust.*backends for mobile apps/);
+    assert.match(intro, ko ? /메모리 사용량을 줄이고.*연결이 끊겨도.*데이터의 일관성을 유지/ :
+      /responsive.*data in sync.*connections drop/);
+    assert.match(about.querySelector('#contact p').textContent,
+      ko ? /궁금한 점.*프로젝트.*편하게 이메일/ : /Have a question or a project in mind\? I’d love to hear from you\./);
     for (const bio of [intro, about.querySelector('.about').textContent]) {
       assert.doesNotMatch(bio, /TypeScript|Python|Kotlin|Swift|Dart/);
     }
@@ -812,6 +817,30 @@ test('a walkthrough deep link opens its steps and keeps the target in translatio
   assert.ok(f.document.querySelector('.language-switch a:not([hidden])').getAttribute('href').endsWith('#execution-flow'));
 });
 
+test('manual disclosure toggles update the language link without changing the current URL', async () => {
+  for (const locale of ['en', 'ko']) {
+    const f = await uiFixture(locale, 'forma', '#encoding');
+    const target = () => f.document.querySelector('.language-switch a:not([hidden])').getAttribute('href').split('#')[1];
+    const toggle = (id, open) => {
+      const section = f.document.getElementById(id);
+      section.toggleAttribute('open', open);
+      section.dispatchEvent(new f.window.Event('toggle'));
+    };
+    assert.equal(target(), 'encoding');
+    toggle('encoding-time', true);
+    assert.equal(target(), 'encoding-time');
+    toggle('encoding-time', false);
+    assert.equal(target(), 'encoding');
+    toggle('encoding-time', true);
+    toggle('execution-flow', true);
+    toggle('encoding-time', false);
+    assert.equal(target(), 'execution-flow');
+    toggle('execution-flow', false);
+    assert.equal(target(), 'implementation');
+    assert.equal(f.location.hash, '#encoding');
+  }
+});
+
 test('each related case opens from its original link and keeps its destination across languages', async () => {
   for (const { project, id } of investigations) {
     for (const locale of ['en', 'ko']) {
@@ -863,7 +892,7 @@ test('Formelt separates encoder measurements from the earlier Forma queue experi
     assert.match(forma.querySelector('#overview').textContent, ko ? /게임.*WebP.*HEIC.*JPG.*영어.*중국어/ : /game.*WebP.*HEIC.*JPG.*English.*Chinese/);
     const encoder = forma.querySelector('.case-heading #encoding');
     assert.match(encoder.textContent, ko ? /1.3.2.*[\s\S]*합성 영상.*3회.*중앙값.*Windows/ : /1.3.2.*[\s\S]*three runs.*synthetic.*median.*Windows/);
-    assert.deepEqual([...encoder.querySelectorAll('td')].map((cell) => cell.textContent),
+    assert.deepEqual([...encoder.querySelectorAll('.encoding-bench td')].map((cell) => cell.textContent),
       ['126.2 MiB', '115.6 MiB', '369.5 MiB', '344.8 MiB']);
     assert.match(forma.querySelector('#engineering .bench caption').textContent, /Forma 1\.0/);
     assert.match(forma.querySelector('#engineering > p:not(.kicker)').textContent, /Forma 1\.0/);
@@ -878,6 +907,25 @@ test('Formelt separates encoder measurements from the earlier Forma queue experi
     assert.match(forma.querySelector('#implementation-evidence').textContent, /preferences\.rs.*codec\.sh/);
     assert.deepEqual([...forma.querySelectorAll('#engineering .bench td')].map((cell) => cell.textContent),
       ['11.061 s', '2.859 s', '247.7 MiB', '178.7 MiB']);
+  }
+});
+
+test('the separate M4 timing comparison keeps its conditions and opens across languages', async () => {
+  for (const locale of ['en', 'ko']) {
+    const ko = locale === 'ko';
+    const test = documents.get(pagePath(locale, 'forma')).querySelector('#encoding details#encoding-time');
+    assert.equal(test.hasAttribute('open'), false);
+    assert.ok(test.querySelector('summary').textContent.endsWith('?'));
+    assert.match(test.querySelector('caption').textContent, ko ? /별도 4K.*6회.*중앙값/ : /Separate 4K.*Median of six runs/);
+    assert.equal(test.querySelectorAll('th[scope="col"]').length, 3);
+    assert.equal(test.querySelectorAll('th[scope="row"]').length, 2);
+    assert.deepEqual([...test.querySelectorAll('td')].map((cell) => cell.textContent),
+      [...(ko ? ['9.56초', '9.42초'] : ['9.56 s', '9.42 s']), '430.1 MiB', '395.4 MiB']);
+    const text = test.textContent.replace(/\s+/g, ' ');
+    assert.match(text, ko ? /M4 Mac.*5초.*합성 영상.*24fps.*12개.*0.14초/ : /M4 Mac.*five-second synthetic.*24 fps.*12 files.*0.14-second/);
+    const { document } = await uiFixture(locale, 'forma', '#encoding-time');
+    assert.ok(document.querySelector('#encoding-time[open]'));
+    assert.ok(document.querySelector('.language-switch a').getAttribute('href').endsWith('#encoding-time'));
   }
 });
 
@@ -966,6 +1014,28 @@ test('slide rehearsal follows the source range, rounds up once and rejects inval
   }
 });
 
+test('localized product types are visible before selection and shared across project pages', () => {
+  for (const locale of ['en', 'ko']) {
+    const home = documents.get(pagePath(locale, 'home'));
+    const listing = documents.get(pagePath(locale, 'projects'));
+    const types = locale === 'ko' ? ['협동 게임', '파일 변환 도구', '여행 기록 앱'] :
+      ['Co-op game', 'File converter', 'Travel journal'];
+    assert.deepEqual([...home.querySelectorAll('.note-links a .note-type')].map((type) => type.textContent), types);
+    for (const project of projects) {
+      const { category } = project[locale];
+      assert.match(category, locale === 'ko' ? /[가-힣]/ : /[a-z]/);
+      const doc = documents.get(pagePath(locale, project.slug));
+      assert.equal(doc.querySelector('.case-lead .kicker').textContent, category);
+      assert.ok(listing.querySelector(`.project-link[href="${project.slug}/index.html"] .identity .meta`).textContent.endsWith(' / ' + category));
+      if (!featured.includes(project.slug)) continue;
+      const link = home.getElementById('topic-' + project.slug);
+      assert.equal(link.querySelector('.note-name').textContent, project.name);
+      assert.equal(link.querySelector('.note-type').textContent, category);
+      assert.equal(link.querySelector('.note-type').closest('[hidden], [aria-hidden="true"]'), null);
+    }
+  }
+});
+
 test('the same three scoped results lead the homepage, project index, detail and verification history', () => {
   assert.deepEqual(highlights.map((item) => item.slug), featured);
   for (const locale of ['en', 'ko']) {
@@ -977,10 +1047,14 @@ test('the same three scoped results lead the homepage, project index, detail and
       const link = home.getElementById('topic-' + item.slug);
       const panel = home.getElementById(link.dataset.note);
       assert.ok(!link.closest('[hidden]'));
-      if (item.slug === 'pack-job') assert.match(proof.label, locale === 'ko' ? /4인.*1,392칸/ : /4-player.*1,392 tiles/);
+      if (item.slug === 'pack-job') {
+        assert.match(proof.label, locale === 'ko' ? /4인.*패킷.*한도 충족/ : /Met the 1,024-byte packet limit/);
+        assert.match(proof.decision, locale === 'ko' ? /최대 1,392칸.*네 명.*시드 128개.*로컬/ : /up to 1,392 tiles.*four players.*128 seeds.*locally/);
+      }
       if (item.slug === 'forma') {
         assert.match(proof.label, locale === 'ko' ? /4K.*최대 메모리/ : /Peak memory.*4K/);
         assert.match(proof.decision, locale === 'ko' ? /Mac.*3회.*중앙값/ : /Mac.*median.*three runs/);
+        assert.ok(proof.decision.includes(((1 - 344.8 / 369.5) * 100).toFixed(1) + '%'));
       }
       assert.equal(link.querySelector('strong').textContent, proof.metric);
       assert.equal(link.querySelector('.note-label').textContent, proof.label);

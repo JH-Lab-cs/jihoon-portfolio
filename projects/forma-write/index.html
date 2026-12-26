@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Forma Write — Turn a dialogue draft into game data. | JIHOON</title>
+  <title>Forma Write — Turn a dialogue script into game data | JIHOON</title>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/forma-write/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=609a080ab691">
-  <script src="../../script.js?v=609a080ab691" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
+  <script src="../../script.js?v=045566a0ee6e" defer></script>
 </head>
 <body id="top" data-page="forma-write">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,9 +32,9 @@
       <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> All projects</a>
       <section class="case-heading with-cover">
         <div class="case-lead">
-          <p class="kicker">DOCUMENT EDITOR</p>
+          <p class="kicker">Document editor</p>
           <h1>Forma Write</h1>
-          <p class="case-product-title">Turn a dialogue draft into game data.</p>
+          <p class="case-product-title">Turn a dialogue script into game data</p>
           <p class="case-summary">Copying lines from a script into a second file makes it easy to mix up speakers or reuse an ID. I added a manuscript panel to WordCraft that checks dialogue as I write and exports it to JSON.</p>
           <div class="case-meta">
             <a class="text-link" href="#engineering">Design decisions <span aria-hidden="true">↓</span></a>
@@ -64,10 +64,10 @@
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>WordCraft 0.21.0 provides the Rust document editor and DOCX support. I added templates for a game design brief and a dialogue script, plus speaker totals, recording time estimates and links from errors back to the original paragraphs.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Write the scene</h4><p>Use a heading for the scene, then give each line an ID, a speaker and the text to record.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Fix issues in place</h4><p>Select an issue to jump back to the paragraph. Check the line count and estimated recording time for each speaker.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Export in order</h4><p>Save the draft as DOCX. Export the checked dialogue as a separate UTF-8 JSON array in document order.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>Screenshots</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../assets/screens/forma-write.png" target="_blank" rel="noopener" aria-label="Finding a repeated ID — Open full size"><img src="../../assets/screens/forma-write.png" width="1440" height="960" alt="The manuscript panel highlights a duplicate dialogue ID in paragraphs three and eight and disables JSON export." loading="lazy" decoding="async"></a><figcaption><strong>Finding a repeated ID</strong><p>For this test I copied the first ID to the last line. The issue points to both paragraphs, and the JSON controls stay disabled until I fix it.</p></figcaption></figure></div></section>
+        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>WordCraft 0.21.0 provides the Rust document editor and DOCX support. I added templates for a game design brief and a dialogue script, plus line counts for each speaker, recording time estimates, and links from errors back to the original paragraphs.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Write the scene</h4><p>Use a heading for the scene, then give each line an ID, a speaker, and the text to record.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Fix issues in place</h4><p>Select an issue to jump back to the paragraph. Check the line count and estimated recording time for each speaker.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Export in order</h4><p>Save the draft as DOCX. Export the checked dialogue as a separate UTF-8 JSON array in document order.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>Screenshots</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../assets/screens/forma-write.png" target="_blank" rel="noopener" aria-label="Finding a repeated ID — View full-size image"><img src="../../assets/screens/forma-write.png" width="1440" height="960" alt="The manuscript panel highlights a duplicate dialogue ID in paragraphs three and eight and disables JSON export." loading="lazy" decoding="async"></a><figcaption><strong>Finding a repeated ID</strong><p>For this test I copied the first ID to the last line. The issue points to both paragraphs, and the JSON controls stay disabled until I fix it.</p></figcaption></figure></div></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Forma Write — View project">Forma Write <span aria-hidden="true">↑</span></a> / Dev notes</p>
-          <h2>Catch a duplicate line ID before export</h2>
+          <h2>Catching duplicate line IDs before export</h2>
           <p>The editor jumps to the duplicate ID and checks the latest draft again before exporting JSON.</p>
           <figure class="study dialogue" id="dialogue-example">
     <figcaption>Two paragraphs with the same ID</figcaption>
@@ -88,10 +88,10 @@
         </section>
         <section id="problem" class="case-section">
           <h2>The problem</h2>
-          <p>The same ID can appear in two different scenes after a line is copied. Skipping the second one silently drops dialogue. Exporting an earlier valid version after the script has changed creates a different problem.</p>
+          <p>Copying a line into another scene can leave two lines with the same ID. Ignoring the duplicate would lose dialogue. Exporting a previously validated draft could leave out recent edits.</p>
         </section><section id="decision" class="case-section">
           <h2>Design choice</h2>
-          <p>I use the document as the source for both the issue list and the final export. An error takes the writer back to a paragraph. A single invalid line blocks the entire JSON export.</p>
+          <p>Both the issue list and the export use the current document. Clicking an error takes the writer to the paragraph that needs attention. A single invalid line blocks the JSON export.</p>
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
           <p>I split a paragraph at the first two vertical bars. That leaves punctuation and any later bars inside the dialogue. I track IDs against their original paragraph numbers, ignore headings and empty paragraphs, and scan the current text once more at export.</p>
@@ -101,13 +101,13 @@
           <p>A writer must fix every error first. The format accepts plain dialogue paragraphs, so a table or embedded object cannot silently turn into a line. The panel shows the first 12 issues to keep navigation manageable.</p>
         </section><section id="verification" class="case-section">
           <h2>Verification</h2>
-          <p>I reused the ID from paragraph three in paragraph eight, selected the warning and checked that the cursor moved to paragraph eight. Undo cleared the issue. I also compared a larger export against its original script, line by line.</p>
+          <p>I gave paragraph eight the same ID as paragraph three, clicked the warning, and checked that the cursor moved to paragraph eight. Undoing the edit cleared the warning. I also compared a larger export with the original script line by line.</p>
           <div class="result-note">
-            <strong>5,000 dialogue lines checked in order</strong><p>The larger example produced 486,002 bytes of JSON. Every ID, speaker and line matched the source. A repeated save under the same name left the existing file intact.</p>
+            <strong>5,000 dialogue lines checked in order</strong><p>The larger script produced 486,002 bytes of JSON. Every ID, speaker, and line matched the source. Saving again under the same name left the original file intact.</p>
           </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>I checked the manuscript panel added to WordCraft 0.21.0 with a two-scene draft and a longer synthetic script.</p><dl><dt><code>crates/ui-egui/src/manuscript.rs</code></dt><dd>Validates IDs, locates paragraphs and rechecks the document when the writer exports.</dd><dt><code>Studio/shared/forma_export.rs</code></dt><dd>Creates a new output without overwriting an existing script.</dd><dt><code>Studio/tests/workflow.py · write-long.json</code></dt><dd>The long-document check records 8,000 paragraphs and 5,000 exported dialogue entries.</dd></dl><p class="evidence-boundary">Apple Silicon · December 20, 2026 · Sample DOCX and JSON files.</p></details>
         </section><section id="boundary" class="case-section">
           <h2>Scope and limits</h2>
-          <p>The check reads top-level body paragraphs. Tables, headers and footnotes are outside the dialogue format. The tests covered the editor and sample files. Native Word behavior and live Korean input composition still need separate checks.</p>
+          <p>The check reads top-level paragraphs in the document body. It skips tables, headers, and footnotes. I tested the editor and sample files, but I haven’t yet checked Microsoft Word or typing Korean with an input method editor.</p>
         </section>
       </article>
     </div>

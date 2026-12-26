@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="../../../projects/forma-photo/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../style.css?v=609a080ab691">
-  <script src="../../../script.js?v=609a080ab691" defer></script>
+  <link rel="stylesheet" href="../../../style.css?v=045566a0ee6e">
+  <script src="../../../script.js?v=045566a0ee6e" defer></script>
 </head>
 <body id="top" data-page="forma-photo">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -32,7 +32,7 @@
       <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> 전체 프로젝트로</a>
       <section class="case-heading with-cover">
         <div class="case-lead">
-          <p class="kicker">IMAGE EDITOR</p>
+          <p class="kicker">이미지 편집기</p>
           <h1>Forma Photo</h1>
           <p class="case-product-title">아이템 시트 한 장을 레이어와 PNG로 나누기</p>
           <p class="case-summary">아이템을 한 장에 모아 그려도 게임에서는 한 개씩 씁니다. 매번 영역을 선택해 복사하고 여백을 자르는 일을 줄이려고 PhotoCraft에 게임 이미지 도구를 추가했습니다.</p>
@@ -59,12 +59,12 @@
             <div><dt>기반 프로젝트</dt><dd>PhotoCraft 0.24.6</dd></div>
           </dl>
           <nav class="case-toc" aria-label="이 페이지에서">
-            <a href="#overview">프로젝트 개요</a><a href="#product-screens">실제 화면</a><a href="#engineering">기술 사례</a><a href="#implementation">구현 방식</a><a href="#verification">검증 결과</a><a href="#boundary">확인한 범위와 한계</a>
+            <a href="#overview">프로젝트 개요</a><a href="#product-screens">실제 화면</a><a href="#engineering">기술 사례</a><a href="#implementation">구현 방식</a><a href="#verification">검증 결과</a><a href="#boundary">검증 범위</a>
           </nav>
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>프로젝트 개요</h2><p>PhotoCraft 0.24.6의 Rust 이미지 엔진과 레이어 편집, PSD 입출력을 활용했습니다. 여기에 게임 아이콘용 투명 캔버스와 격자 미리보기를 만들고, 원본의 편집 이력을 유지한 채 아이템을 꺼내는 두 가지 방법을 더했습니다.</p><h3>사용 흐름</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>격자 맞추기</h4><p>소지품 여섯 개가 든 예제나 직접 그린 시트를 열고, 가로·세로 칸 수를 정해 캔버스에서 분할선을 확인합니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>아이템 따로 편집하기</h4><p>각 칸을 새 문서의 개별 레이어로 복사합니다. 한 아이템을 숨기거나 수정해도 원본은 그대로 남습니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>좌표와 함께 저장하기</h4><p>완전히 투명한 테두리를 잘라낸 뒤 PNG와 각 조각의 원래 위치를 담은 sprites.json을 함께 저장합니다.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>실제 화면</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../../assets/screens/forma-photo.png" target="_blank" rel="noopener" aria-label="게임 이미지 도구로 소지품 여섯 개 분리 — 원본 이미지 보기"><img src="../../../assets/screens/forma-photo.png" width="1450" height="930" alt="투명 배경 위의 소지품 여섯 개와 가로 3칸, 세로 2칸을 지정한 Forma Photo 게임 이미지 패널." loading="lazy" decoding="async"></a><figcaption><strong>게임 이미지 도구로 소지품 여섯 개 분리</strong><p>576 × 384 크기의 시트를 192픽셀 정사각형 여섯 칸으로 나눴습니다. 아이템마다 레이어를 만들거나 PNG로 따로 저장할 수 있습니다.</p></figcaption></figure></div></section>
+        <section id="overview" class="case-section product-overview"><h2>프로젝트 개요</h2><p>PhotoCraft 0.24.6의 Rust 이미지 엔진과 레이어 편집, PSD 입출력을 활용했습니다. 여기에 게임 아이콘용 투명 캔버스와 격자 미리보기를 만들고, 원본의 편집 이력을 유지한 채 아이템을 꺼내는 두 가지 방법을 더했습니다.</p><h3>사용 방법</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>격자 맞추기</h4><p>소지품 여섯 개가 든 예제나 직접 그린 시트를 열고, 가로·세로 칸 수를 정해 캔버스에서 분할선을 확인합니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>아이템 따로 편집하기</h4><p>각 칸을 새 문서의 개별 레이어로 복사합니다. 한 아이템을 숨기거나 수정해도 원본은 그대로 남습니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>좌표와 함께 저장하기</h4><p>완전히 투명한 테두리를 잘라낸 뒤 PNG와 각 조각의 원래 위치를 담은 sprites.json을 함께 저장합니다.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>실제 화면</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../../assets/screens/forma-photo.png" target="_blank" rel="noopener" aria-label="게임 이미지 도구로 소지품 여섯 개 분리 — 원본 이미지 보기"><img src="../../../assets/screens/forma-photo.png" width="1450" height="930" alt="투명 배경 위의 소지품 여섯 개와 가로 3칸, 세로 2칸을 지정한 Forma Photo 게임 이미지 패널." loading="lazy" decoding="async"></a><figcaption><strong>게임 이미지 도구로 소지품 여섯 개 분리</strong><p>576 × 384 크기의 시트를 192픽셀 정사각형 여섯 칸으로 나눴습니다. 아이템마다 레이어를 만들거나 PNG로 따로 저장할 수 있습니다.</p></figcaption></figure></div></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Forma Photo — 프로젝트 보기">Forma Photo <span aria-hidden="true">↑</span></a> / 개발 노트</p>
           <h2>투명 여백을 잘라도 아이템 위치가 바뀌지 않게</h2>
@@ -96,7 +96,7 @@
           <p>백그라운드 작업이 화면에 보이는 레이어를 합친 사본을 읽습니다. 각 칸을 한 줄씩 훑어 알파값이 0보다 큰 픽셀의 범위를 찾습니다. 한 번에 PNG 한 장씩 압축하고 칸과 잘라낸 영역, 출력 크기를 sprites.json에 기록합니다.</p>
           <details class="implementation-walkthrough" id="execution-flow"><summary>처리 순서와 예외 상황 보기</summary><div class="invariant-note"><h3>지켜야 할 조건</h3><p>그림이 없는 칸까지 포함해 원래 순서와 위치를 복원할 수 있어야 합니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>격자 검사</h4><p>저장 폴더를 만들기 전에 모든 칸의 크기가 같은지, 전체 프레임 수가 한도 안에 있는지 확인합니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>한 칸씩 읽기</h4><p>화면에 보이는 그림을 한 줄씩 읽습니다. 희미한 그림자도 남도록 알파가 0보다 큰 픽셀을 포함합니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>두 기준점 기록</h4><p>시트에서 칸이 시작하는 위치와 칸 안에서 그림이 시작하는 위치를 기록합니다. 출력할 때 더한 여백도 별도로 적습니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>일괄 저장 마치기</h4><p>PNG를 모두 내보낸 뒤 좌표 목록을 씁니다. 중간에 멈추면 이번 작업이 새로 만든 파일만 정리합니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">가로 길이가 열 수로 나누어떨어지지 않을 때</th><td>불완전한 칸이 생기지 않도록 내보내기 전에 중단합니다.</td></tr><tr><th scope="row">한 칸 전체가 투명할 때</th><td>프레임 번호를 유지하고 투명한 이미지와 크기가 0인 내용 영역을 기록합니다.</td></tr><tr><th scope="row">같은 이름의 폴더가 있을 때</th><td>새 폴더에 번호를 붙여 기존 파일을 그대로 둡니다.</td></tr></tbody></table></div><p class="walkthrough-scope">가로와 세로는 각각 64칸까지, 전체는 1,024칸까지 내보낼 수 있습니다.</p></details>
         </section><section id="tradeoff" class="case-section">
-          <h2>얻은 것과 감수한 것</h2>
+          <h2>장점과 한계</h2>
           <p>합성한 원본 한 장은 메모리에 남고, 순서대로 압축하기 때문에 병렬 처리에는 한계가 있습니다. 대신 모든 조각의 압축 결과를 한꺼번에 보관할 필요가 없습니다. 격자는 원본 크기를 정확히 나눌 수 있을 때만 허용합니다.</p>
         </section><section id="verification" class="case-section">
           <h2>검증 결과</h2>
@@ -105,7 +105,7 @@
             <strong>원본의 221,184개 픽셀을 모두 대조</strong><p>PNG 여섯 장으로 예제 시트를 복원했습니다. psd-tools로 읽은 PSD 레이어 여섯 개도 각 조각과 일치했습니다.</p>
           </div><details class="implementation-evidence" id="implementation-evidence"><summary>구현과 테스트 근거</summary><p>PhotoCraft 0.24.6에 추가한 게임 이미지 도구를 소지품 예제와 별도 판독기로 확인했습니다.</p><dl><dt><code>crates/ui-egui/src/sprites/pack.rs</code></dt><dd>보이는 영역을 계산하고 프레임마다 원래 위치를 기록합니다.</dd><dt><code>crates/ui-egui/src/sprites/pack/layers.rs</code></dt><dd>원본 시트를 수정하지 않고 레이어가 분리된 새 문서를 만듭니다.</dd><dt><code>Studio/tests/photo_read.py</code></dt><dd>내보낸 예제의 레이어 위치와 투명도, 보이는 색을 대조합니다.</dd></dl><p class="evidence-boundary">2026년 12월 20일 Apple Silicon Mac에서 소지품 여섯 개를 사용한 검증입니다.</p></details>
         </section><section id="boundary" class="case-section">
-          <h2>확인한 범위와 한계</h2>
+          <h2>검증 범위</h2>
           <p>예제 그림과 일반 픽셀 레이어를 확인했습니다. Photoshop에서 직접 열고 편집하는 과정이나 스마트 개체와 복잡한 효과의 보존 여부는 확인하지 않았습니다.</p>
         </section>
       </article>

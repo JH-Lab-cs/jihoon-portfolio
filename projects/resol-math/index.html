@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An archived Flutter app exploring problem capture, additional input, and result review, with useful workflows preserved for later adaptation.">
+  <meta name="description" content="I built a Flutter prototype that lets students photograph a math problem, add details, and review the result on screen.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Resol App — Math — A photo-based math learning prototype. | JIHOON</title>
+  <title>Resol App — Math — A math app that starts with a photo | JIHOON</title>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/resol-math/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=609a080ab691">
-  <script src="../../script.js?v=609a080ab691" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
+  <script src="../../script.js?v=045566a0ee6e" defer></script>
 </head>
 <body id="top" data-page="resol-math">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,10 +32,10 @@
       <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> All projects</a>
       <section class="case-heading">
         <div class="case-lead">
-          <p class="kicker">ARCHIVED EXPLORATION</p>
+          <p class="kicker">Math learning app</p>
           <h1>Resol App — Math</h1>
-          <p class="case-product-title">A photo-based math learning prototype.</p>
-          <p class="case-summary">An archived Flutter app exploring problem capture, additional input, and result review, with useful workflows preserved for later adaptation.</p>
+          <p class="case-product-title">A math app that starts with a photo</p>
+          <p class="case-summary">I built a Flutter prototype that lets students photograph a math problem, add details, and review the result on screen.</p>
           <div class="case-meta">
             <a class="text-link" href="#engineering">Design decisions <span aria-hidden="true">↓</span></a>
           </div>
@@ -58,33 +58,33 @@
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>I built the photo upload and result screens, then archived the code and tests before finishing the solving service.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Capture a problem</h4><p>The prototype starts with camera capture and an image-upload flow.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Add context</h4><p>Provide requested details and follow the processing status.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Review a result</h4><p>Result-screen and image-coordinate work are preserved with the archived source.</p></div></li></ol></section>
+        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>I finished the upload and results screens, then archived the code and tests before I finished building the solver.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Capture a problem</h4><p>Take a photo of a math problem and upload it.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Add context</h4><p>Fill in missing details and check the status of the request.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Review a result</h4><p>I kept the code for the results screen and for mapping coordinates back to the photo.</p></div></li></ol></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Resol App — Math — View project">Resol App — Math <span aria-hidden="true">↑</span></a> / Project notes</p>
-          <h2>What I kept when I retired the math app</h2>
+          <h2>What I kept when I archived the math app</h2>
           <p>I grouped the code, tests, and dependencies by feature so I could evaluate six parts of the app for reuse.</p>
         </section>
         <section id="problem" class="case-section">
           <h2>The problem</h2>
-          <p>Keeping a complete retired repository does not explain which parts can be adapted safely or which dependencies they still require.</p>
+          <p>If I came back to the repository months later, how would I know which features I could reuse and what else I’d need to bring along?</p>
         </section><section id="decision" class="case-section">
           <h2>Design choice</h2>
-          <p>Group the original implementation into six feature collections with dependency maps, available tests, usage conditions, and recorded limitations. Preserve provenance instead of presenting the extracted code as a new independent library.</p>
+          <p>I grouped the original files by feature and documented dependencies, tests, limitations, and where each file came from. I kept the original code intact so I could trace it back to the app.</p>
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
-          <p>The catalog includes HTTP and token storage, camera upload and polling, and image-coordinate input. Original files are kept alongside dependency records and related tests. Some components still depend on the full Flutter application, so integration work is required before reuse.</p>
+          <p>The six groups cover features such as HTTP requests, token storage, photo uploads, polling, and image coordinates. Each includes the original files, a dependency map, and related tests. Some code still relies on the full Flutter app.</p>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
-          <p>Preserving context helps assess reuse, but a feature collection is not an independently installable package. Adoption in another active product has not been established. A separate Dart import-boundary checker in the broader archive is a standalone CLI with examples and self-tests.</p>
+          <p>The notes make it easier to assess reuse, but the six groups still need integration work. I haven’t verified them in another product. The archive also includes a separate Dart CLI that checks import boundaries, with examples and its own tests.</p>
         </section><section id="verification" class="case-section">
           <h2>Verification</h2>
-          <p>Available test files cover authentication and request-ID headers, HTTP 429 handling, token storage, and coordinate normalization. The archived snapshot records 25 passing tests; its analyzer still exited with 91 informational findings. Checksums preserve the source provenance.</p>
+          <p>The tests cover authentication, request IDs, HTTP 429 responses, token storage, and coordinate normalization. The archived run shows 25 passing tests and 91 informational findings from the analyzer, which exited with code 1. Checksums let me verify the original files.</p>
           <div class="result-note">
-            <strong>Six documented feature collections</strong><p>Source, dependency maps, related tests, and adaptation limits are preserved together.</p>
+            <strong>Six features documented for reuse</strong><p>Each feature has its source files, dependency map, tests, and notes on what would need to change.</p>
           </div>
         </section><section id="boundary" class="case-section">
           <h2>Scope and limits</h2>
-          <p>The application is retired. The catalog is a reference for adaptation, with remaining Flutter dependencies and analyzer findings documented.</p>
+          <p>I stopped developing the app. The archive documents the remaining Flutter dependencies and analyzer findings for anyone adapting the code.</p>
         </section>
       </article>
     </div>

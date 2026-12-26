@@ -3,12 +3,12 @@ export const productProfiles = [
     "slug": "pack-job",
     "en": {
       "title": "A co-op cleanup game with a hungry mimic",
-      "summary": "In this first-person game for one to four players, the mimic on your shoulder can swallow loot or carry a teammate back to the boat.",
-      "context": "The boat leaves in 20 seconds. Sell one more item or rescue a teammate? That choice drives the main co-op cleanup mode. I’m also developing online prop hide-and-seek.",
+      "summary": "In this first-person game for one to four players, you clean up dangerous sites and escape by boat. The mimic on your shoulder can swallow loot or carry a teammate to safety.",
+      "context": "The boat leaves in 20 seconds. Do you sell one last item or go back for a teammate? That’s the final call in the main co-op cleanup mode. I’m also working on an online hide-and-seek mode where players disguise themselves as props.",
       "workflow": [
         {
           "title": "Scrub the floor",
-          "detail": "Use a mop, sponge, or pressure washer. Solo players start with 60% of the usual dirt."
+          "detail": "Use a mop, sponge, or pressure washer. If you play solo, there’s 40% less dirt to clean."
         },
         {
           "title": "Carry cargo or a teammate",
@@ -16,7 +16,7 @@ export const productProfiles = [
         },
         {
           "title": "Get back in 20 seconds",
-          "detail": "Call the boat at 70% clean on easy, 80% on normal, or 90% on hard. Keep selling until departure. A passenger in your mimic escapes with you."
+          "detail": "You can call the boat once you’ve cleaned 70% of the site on Easy, 80% on Normal, or 90% on Hard. You can sell loot until the boat leaves. Anyone inside your mimic escapes with you."
         }
       ]
     },
@@ -27,7 +27,7 @@ export const productProfiles = [
       "workflow": [
         {
           "title": "청소 도구로 얼룩 지우기",
-          "detail": "대걸레와 스펀지, 고압 세척기로 얼룩을 지웁니다. 혼자 할 때는 오염량을 60%로 줄였습니다."
+          "detail": "대걸레와 스펀지, 고압 세척기로 얼룩을 지웁니다. 혼자 플레이할 때는 청소할 양이 40% 줄어듭니다."
         },
         {
           "title": "미믹으로 물건과 동료 나르기",
@@ -35,7 +35,7 @@ export const productProfiles = [
         },
         {
           "title": "남은 20초 안에 탈출하기",
-          "detail": "쉬움 70%, 보통 80%, 어려움 90%를 청소하면 배를 부를 수 있습니다. 출항 직전까지 판매할 수 있고 미믹에 탄 동료도 함께 탈출합니다."
+          "detail": "쉬움에서는 70%, 보통에서는 80%, 어려움에서는 90%를 청소하면 배를 부를 수 있습니다. 출항 직전까지 귀중품을 팔 수 있고, 미믹에 탄 동료도 함께 탈출합니다."
         }
       ]
     }
@@ -43,39 +43,39 @@ export const productProfiles = [
   {
     "slug": "forma",
     "en": {
-      "title": "A local converter for images, video, audio, and documents",
-      "summary": "I built Formelt (formerly Forma) to convert photos without uploading them. Version 1.3.2 adds PDF page selection and two-pass MP4 encoding for a target file size.",
-      "context": "I convert game icons to WebP and HEIC photos to JPG. Formelt runs on Windows x64 and Apple Silicon Macs, supports Korean, English, and Simplified Chinese, and reads existing Forma presets.",
+      "title": "Convert images, video, audio, and documents on your computer",
+      "summary": "I built Formelt (formerly Forma) to convert photos without uploading them. In version 1.3.2, you can choose which PDF pages to convert and use two-pass encoding to target a specific MP4 file size.",
+      "context": "I convert game icons to WebP and HEIC photos to JPG. Formelt runs on Windows x64 and Macs with Apple silicon. It supports Korean, English, and Simplified Chinese and can still read your Forma presets.",
       "workflow": [
         {
-          "title": "Add a mixed folder",
-          "detail": "See each file’s name, size, and output format."
+          "title": "Add a folder",
+          "detail": "Drop in a folder with different file types to see each file’s name, size, and output format."
         },
         {
-          "title": "Check individual files",
-          "detail": "Apply a preset, then adjust individual files. Formelt restricts JPG output for transparent images."
+          "title": "Adjust file settings",
+          "detail": "Apply a preset to the whole batch, then fine-tune individual files. Formelt limits when you can save transparent images as JPGs."
         },
         {
           "title": "Save a new copy",
-          "detail": "Formelt checks each output before saving it in Converted. Retry only the files that failed."
+          "detail": "Formelt checks each file before saving it in the Converted folder. If a conversion fails, you can retry just that file."
         }
       ]
     },
     "ko": {
       "title": "사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환",
-      "summary": "사진을 서버에 올리지 않고 변환하려고 만들었습니다. Forma에서 이름을 바꾼 Formelt 1.3.2는 PDF 페이지 선택과 목표 용량에 맞춘 MP4 2패스 인코딩을 지원합니다.",
-      "context": "게임 아이콘은 WebP로, HEIC 사진은 JPG로 바꿉니다. Windows x64와 Apple Silicon Mac에서 한국어·영어·중국어 간체를 지원하고 기존 Forma 설정도 읽습니다.",
+      "summary": "사진을 서버에 올리지 않고 변환하고 싶어 만들었습니다. Forma에서 이름을 바꾼 Formelt 1.3.2에서는 PDF에서 원하는 페이지만 고르거나 MP4를 목표 용량에 맞춰 2패스로 인코딩할 수 있습니다.",
+      "context": "게임 아이콘은 WebP로, HEIC 사진은 JPG로 바꿉니다. Windows x64와 Apple Silicon Mac에서 실행됩니다. 한국어·영어·중국어 간체를 지원하며 기존 Forma 프리셋도 그대로 쓸 수 있습니다.",
       "workflow": [
         {
-          "title": "한꺼번에 추가",
+          "title": "폴더 추가하기",
           "detail": "폴더를 넣으면 파일별로 이름과 용량, 출력 형식을 보여 줍니다."
         },
         {
-          "title": "파일마다 설정",
+          "title": "파일별로 설정하기",
           "detail": "공통 설정을 적용한 뒤 개별 파일만 바꿀 수 있습니다. 투명 이미지에는 JPG 출력을 제한합니다."
         },
         {
-          "title": "원본과 따로 저장",
+          "title": "원본과 따로 저장하기",
           "detail": "결과를 검사한 뒤 Converted 폴더에 저장합니다. 실패한 파일만 다시 시도할 수 있습니다."
         }
       ]
@@ -84,13 +84,13 @@ export const productProfiles = [
   {
     "slug": "folder-preview",
     "en": {
-      "title": "Press Space to look inside a file or folder.",
-      "summary": "A Windows utility that previews the current File Explorer selection in a temporary window. Move between files, inspect a folder, then return to your selection.",
-      "context": "When filenames tell you little, opening each item in a different program makes it easy to lose your place. This viewer keeps folders, documents and media in a single window and leaves the default file associations alone.",
+      "title": "Preview files and folders with the space bar",
+      "summary": "Press Space in Windows File Explorer to preview a file or browse a folder. Close the preview to pick up where you left off.",
+      "context": "When filenames tell you little, opening each item in a different program makes it easy to lose your place. I built a single viewer for folders, documents, and media that leaves your default apps alone.",
       "workflow": [
         {
           "title": "Select an item",
-          "detail": "With focus in the Explorer file list, press Space to inspect a selection. Editing a filename leaves Space available for typing."
+          "detail": "Select a file or folder in Explorer and press Space. If you’re renaming a file, the space bar still works as usual."
         },
         {
           "title": "Browse in place",
@@ -98,7 +98,7 @@ export const productProfiles = [
         },
         {
           "title": "Return to Explorer",
-          "detail": "Press Space or Escape to close the viewer. The tray app continues to listen for the next eligible selection."
+          "detail": "Press Space or Escape to close the viewer. The tray app stays ready for the next preview."
         }
       ]
     },
@@ -125,9 +125,9 @@ export const productProfiles = [
   {
     "slug": "forma-photo",
     "en": {
-      "title": "Cut a sprite sheet into game-ready images.",
+      "title": "Split a sprite sheet into individual images",
       "summary": "I wanted to edit one item on a sheet without disturbing the rest. I added a game image panel to PhotoCraft so I could split the sheet into layers or export individual PNGs with their original positions.",
-      "context": "PhotoCraft 0.24.6 provides the Rust image engine, layer editor and PSD support. My changes add transparent canvas presets, a grid preview and two ways to extract sprites. The original document stays open with its edit history intact.",
+      "context": "PhotoCraft 0.24.6 provides the Rust image engine, layer editor, and PSD support. My changes add transparent canvas presets, a grid preview, and two ways to extract sprites. The original document stays open with its edit history intact.",
       "workflow": [
         {
           "title": "Choose a grid",
@@ -166,20 +166,20 @@ export const productProfiles = [
   {
     "slug": "forma-slides",
     "en": {
-      "title": "Rehearse a pitch without leaving the slide editor.",
-      "summary": "When I move slides around, I need the script to follow. I added a rehearsal panel to DeckCraft that spots missing notes, estimates speaking time and saves the script in presentation order.",
+      "title": "Rehearse a pitch in the slide editor",
+      "summary": "When I reorder slides, I want my script to follow. I added a rehearsal panel to DeckCraft that flags missing notes, estimates speaking time, and saves the script in slide order.",
       "context": "DeckCraft 0.20.0 supplies the Rust presentation editor and PPTX support. I added Korean templates, including an editable five-slide game pitch. The rehearsal panel uses the notes attached to each slide as the script.",
       "workflow": [
         {
           "title": "Start with a pitch",
-          "detail": "Replace the sample artwork, the first playable decision and the playtest questions with your own."
+          "detail": "Customize the game pitch template with your artwork, the first choice a player makes, and your playtest questions."
         },
         {
-          "title": "Check the talk",
+          "title": "Review your notes",
           "detail": "Jump to visible slides missing a title or notes and adjust the reading speed to estimate the length of the talk."
         },
         {
-          "title": "Take the script",
+          "title": "Export your script",
           "detail": "Copy the script or save it as a new text file. Hidden slides stay out of the rehearsal."
         }
       ]
@@ -194,7 +194,7 @@ export const productProfiles = [
           "detail": "게임 기획 발표 서식에서 그림과 문장을 내 게임에 맞게 바꿉니다. 각 장에서 할 말은 발표자 노트에 씁니다."
         },
         {
-          "title": "비어 있는 장 찾기",
+          "title": "빠진 제목과 노트 찾기",
           "detail": "제목이나 노트가 빠진 장으로 바로 이동합니다. 분당 낭독 글자 수를 조절하면 전체 예상 시간이 바뀝니다."
         },
         {
@@ -207,13 +207,13 @@ export const productProfiles = [
   {
     "slug": "forma-write",
     "en": {
-      "title": "Turn a dialogue draft into game data.",
+      "title": "Turn a dialogue script into game data",
       "summary": "Copying lines from a script into a second file makes it easy to mix up speakers or reuse an ID. I added a manuscript panel to WordCraft that checks dialogue as I write and exports it to JSON.",
-      "context": "WordCraft 0.21.0 provides the Rust document editor and DOCX support. I added templates for a game design brief and a dialogue script, plus speaker totals, recording time estimates and links from errors back to the original paragraphs.",
+      "context": "WordCraft 0.21.0 provides the Rust document editor and DOCX support. I added templates for a game design brief and a dialogue script, plus line counts for each speaker, recording time estimates, and links from errors back to the original paragraphs.",
       "workflow": [
         {
           "title": "Write the scene",
-          "detail": "Use a heading for the scene, then give each line an ID, a speaker and the text to record."
+          "detail": "Use a heading for the scene, then give each line an ID, a speaker, and the text to record."
         },
         {
           "title": "Fix issues in place",
@@ -249,113 +249,113 @@ export const productProfiles = [
     slug: 'placia',
     en: {
       title: 'A travel journal that links photos to places',
-      summary: 'Plan a trip, track spending, and revisit photos by location. Travel records stay on your device.',
-      context: 'I’m building the account and device services alongside the app. Placia keeps itineraries, reservations, and photos together on the device.',
+      summary: 'Plan a trip, track expenses, and browse photos by location. Your travel records stay on your device.',
+      context: 'I’m building both the travel app and the backend that handles sign-in and device registration. Itineraries, reservations, and photos stay on your device.',
       workflow: [
-        { title: 'Organize photos', detail: 'Bring travel photos and their places together to revisit a trip.' },
-        { title: 'Plan a trip', detail: 'Keep itineraries, checklists, budgets, and reservation records in the same travel workspace.' },
-        { title: 'Keep a personal record', detail: 'Review and update travel memories on the device.' },
+        { title: 'Organize photos', detail: 'Find photos from a trip by the places you visited.' },
+        { title: 'Plan a trip', detail: 'Keep your itinerary, checklist, budget, and reservations together for each trip.' },
+        { title: 'Revisit a trip', detail: 'Review and edit your travel journal on your device.' },
       ],
     },
     ko: {
       title: '장소별로 사진을 모아 보는 여행 기록 앱',
-      summary: '일정과 예산을 짜고 방문한 장소별로 사진을 돌아봅니다. 여행 기록은 기기에 보관합니다.',
-      context: '여행 일정과 예약 내역, 사진을 기기에서 함께 관리합니다. 앱과 함께 계정과 기기를 관리하는 백엔드를 개발하고 있습니다.',
+      summary: '여행 일정과 예산을 짜고, 지출을 기록하고, 다녀온 장소별로 사진을 찾아볼 수 있습니다. 여행 기록은 기기에 보관합니다.',
+      context: '여행 앱과 함께 로그인과 기기 등록을 처리하는 백엔드를 개발하고 있습니다. 일정과 예약 내역, 사진은 기기에 저장합니다.',
       workflow: [
-        { title: '사진과 장소 정리', detail: '여행 사진을 장소와 함께 모아 지난 여행을 돌아봅니다.' },
-        { title: '여행 계획 관리', detail: '일정, 체크리스트, 예산과 예약 정보를 여행 기록 안에서 관리합니다.' },
-        { title: '나만의 기록 보관', detail: '기기에 남긴 여행의 기억을 살펴보고 수정합니다.' },
+        { title: '사진 찾기', detail: '방문한 장소를 기준으로 그곳에서 찍은 사진을 찾습니다.' },
+        { title: '여행 계획 세우기', detail: '여행별로 일정, 체크리스트, 예산과 예약 정보를 한곳에 모읍니다.' },
+        { title: '지난 여행 돌아보기', detail: '기기에 저장한 여행 기록을 다시 읽고 수정합니다.' },
       ],
     },
   },
   {
     slug: 'whiskory',
     en: {
-      title: 'A personal whiskey collection and tasting journal.',
-      summary: 'Keep track of your bottles, record tasting notes, explore recommendations, and choose what to share across web and mobile.',
-      context: 'One backend handles collections, recommendations, and optional sharing. The native app is in development.',
+      title: 'A whiskey collection and tasting journal',
+      summary: 'Track the bottles you own, write tasting notes, and find whiskeys to try next. You choose which entries to share.',
+      context: 'The web and mobile apps share a backend for collections, recommendations, and sharing. I’m still building the native app.',
       workflow: [
         { title: 'Manage a collection', detail: 'Keep a record of your whiskey bottles in a personal collection.' },
-        { title: 'Record your taste', detail: 'Save tasting notes and explore recommendations for your next bottle.' },
-        { title: 'Choose what to share', detail: 'Control public visibility through an image publication and review workflow under development.' },
+        { title: 'Write tasting notes', detail: 'Save tasting notes and explore recommendations for your next bottle.' },
+        { title: 'Choose what to share', detail: 'Choose which entries to make public. I’m working on a review step for shared photos.' },
       ],
     },
     ko: {
       title: '내 위스키 컬렉션과 취향을 기록하는 서비스',
-      summary: '보유한 위스키와 시음 기록을 관리하고, 추천을 탐색하며 원하는 기록을 선택해 공유하는 웹·모바일 서비스입니다.',
+      summary: '보유한 위스키와 시음 노트를 기록하고 다음에 마셔 볼 위스키를 추천받습니다. 원하는 기록만 골라 공유할 수 있습니다.',
       context: '하나의 백엔드에서 컬렉션과 추천, 공유 범위를 관리합니다. 네이티브 앱은 개발 중입니다.',
       workflow: [
-        { title: '컬렉션 관리', detail: '내가 보유한 위스키를 개인 컬렉션에 기록합니다.' },
-        { title: '시음과 취향 기록', detail: '시음 노트를 남기고 다음에 마셔볼 위스키의 추천을 탐색합니다.' },
-        { title: '선택적 공유', detail: '공개 범위를 정하고 이미지를 공유할 수 있도록 심사 흐름을 개발합니다.' },
+        { title: '컬렉션 관리', detail: '소장한 위스키를 한 병씩 등록합니다.' },
+        { title: '시음과 취향 기록', detail: '시음 노트를 남기고 추천 목록에서 다음에 마셔 볼 위스키를 고릅니다.' },
+        { title: '공유할 기록 고르기', detail: '공개할 기록을 직접 선택합니다. 공유할 사진을 검토하는 기능은 개발 중입니다.' },
       ],
     },
   },
   {
     slug: 'resol-routine',
     en: {
-      title: 'Daily English practice with a clearer view of progress.',
-      summary: 'A listening and reading app for Korean secondary-school learners, connecting vocabulary review and quiz history with parent reports.',
-      context: 'Students can revisit their answers across devices. Only linked parents with access can view reports. The app and its sync service are in development.',
+      title: 'Daily English practice and progress reports',
+      summary: 'I built this app for middle and high school students in Korea to practice listening and reading, review vocabulary, and see how they did on quizzes.',
+      context: 'Students can review their answers on another device. Parents can see progress reports only if their accounts are linked and they have permission. I’m still developing the app and its sync service.',
       workflow: [
         { title: 'Practice each day', detail: 'Work through English listening and reading activities.' },
-        { title: 'Review vocabulary', detail: 'Complete quizzes and revisit answers and personal vocabulary.' },
-        { title: 'Follow progress', detail: 'Connect study history with reports for an authorized, linked parent.' },
+        { title: 'Review vocabulary', detail: 'Take a quiz, check your answers, and revisit words you’ve saved.' },
+        { title: 'Follow progress', detail: 'Parents with access can track progress through reports based on completed quizzes.' },
       ],
     },
     ko: {
-      title: '매일의 영어 학습과 복습을 연결하는 앱',
-      summary: '중·고등학생의 듣기·읽기 학습과 단어 복습을 돕고, 퀴즈 기록을 학부모 리포트로 연결하는 영어 학습 앱입니다.',
-      context: '학생은 기기를 바꿔도 답안을 다시 볼 수 있고, 연결된 학부모는 권한이 있을 때만 리포트를 엽니다. 앱과 기록 동기화 기능을 개발 중입니다.',
+      title: '영어 듣기·읽기 학습과 복습을 돕는 앱',
+      summary: '중고등학생이 매일 영어를 듣고 읽으며 단어를 복습하고 퀴즈 결과를 확인할 수 있도록 만들었습니다.',
+      context: '학생은 기기를 바꿔도 답안을 다시 볼 수 있습니다. 학부모는 자녀 계정과 연결되어 있고 열람 권한이 있어야 학습 리포트를 볼 수 있습니다. 앱과 기록 동기화 기능을 개발 중입니다.',
       workflow: [
-        { title: '매일 듣기·읽기', detail: '영어 듣기와 읽기 활동을 진행합니다.' },
+        { title: '매일 듣기·읽기', detail: '매일 영어 지문을 듣고 읽습니다.' },
         { title: '단어와 답안 복습', detail: '퀴즈를 풀고 답안과 개인 단어장을 다시 확인합니다.' },
-        { title: '학습 현황 확인', detail: '학습 기록을 연결된 학부모가 권한에 따라 확인하는 리포트로 모읍니다.' },
+        { title: '학습 현황 확인', detail: '열람 권한이 있는 학부모는 퀴즈 기록을 바탕으로 만든 리포트에서 자녀의 학습 현황을 확인합니다.' },
       ],
     },
   },
   {
     slug: 'quant-research',
     en: {
-      title: 'Financial filings prepared for systematic research.',
-      summary: 'An offline research pipeline that validates SEC filing packages and extracts XBRL facts, units, and reporting periods.',
-      context: 'I built this tool to keep the original filings alongside the extracted figures. Trading strategies and backtests are outside its scope.',
+      title: 'An offline tool for analyzing SEC filings',
+      summary: 'I built a tool that checks SEC filings and extracts financial figures from XBRL along with their units and reporting periods.',
+      context: 'I wanted to trace each figure back to its source, so the tool keeps the original filing with the extracted data. It doesn’t evaluate trading strategies or run backtests.',
       workflow: [
-        { title: 'Prepare filings', detail: 'Supply SEC filing packages to the offline validation pipeline.' },
+        { title: 'Prepare filings', detail: 'Load a set of SEC filings and check the files locally.' },
         { title: 'Extract financial data', detail: 'Read XBRL facts with their units and reporting periods.' },
-        { title: 'Preserve research inputs', detail: 'Keep validated filing material as a basis for later analysis.' },
+        { title: 'Keep the sources', detail: 'Save the original filings so you can verify the figures later.' },
       ],
     },
     ko: {
-      title: '공시 데이터를 검증하고 정리하는 투자 연구 도구',
-      summary: 'SEC 공시 파일을 검증·보관하고 XBRL 재무 관측값과 단위, 보고기간을 추출하는 오프라인 연구 프로젝트입니다.',
+      title: '미국 증권거래위원회 공시를 분석하는 도구',
+      summary: '미국 증권거래위원회(SEC) 공시 파일을 검증하고 XBRL에서 재무 수치와 단위, 보고 기간을 추출하는 오프라인 도구입니다.',
       context: '수치를 원문에서 다시 확인할 수 있도록 공시 자료와 추출 결과를 함께 보관합니다. 투자 전략과 백테스트는 다루지 않습니다.',
       workflow: [
-        { title: '공시 자료 준비', detail: 'SEC 공시 패키지를 오프라인 검증 파이프라인에 입력합니다.' },
-        { title: '재무 정보 추출', detail: 'XBRL 관측값과 연결된 단위·보고기간을 읽어냅니다.' },
-        { title: '연구 입력 보관', detail: '검증한 공시 자료를 후속 분석의 기초 자료로 남깁니다.' },
+        { title: '공시 자료 준비', detail: 'SEC 공시 자료를 불러와 컴퓨터에서 파일을 검증합니다.' },
+        { title: '재무 정보 추출', detail: 'XBRL에서 재무 수치와 해당 단위, 보고 기간을 읽어냅니다.' },
+        { title: '공시 원문 보관', detail: '나중에 수치를 다시 확인할 수 있도록 공시 원문을 보관합니다.' },
       ],
     },
   },
   {
     slug: 'resol-math',
     en: {
-      title: 'A photo-based math learning prototype.',
-      summary: 'An archived Flutter app exploring problem capture, additional input, and result review, with useful workflows preserved for later adaptation.',
-      context: 'I built the photo upload and result screens, then archived the code and tests before finishing the solving service.',
+      title: 'A math app that starts with a photo',
+      summary: 'I built a Flutter prototype that lets students photograph a math problem, add details, and review the result on screen.',
+      context: 'I finished the upload and results screens, then archived the code and tests before I finished building the solver.',
       workflow: [
-        { title: 'Capture a problem', detail: 'The prototype starts with camera capture and an image-upload flow.' },
-        { title: 'Add context', detail: 'Provide requested details and follow the processing status.' },
-        { title: 'Review a result', detail: 'Result-screen and image-coordinate work are preserved with the archived source.' },
+        { title: 'Capture a problem', detail: 'Take a photo of a math problem and upload it.' },
+        { title: 'Add context', detail: 'Fill in missing details and check the status of the request.' },
+        { title: 'Review a result', detail: 'I kept the code for the results screen and for mapping coordinates back to the photo.' },
       ],
     },
     ko: {
-      title: '사진 입력으로 시작하는 수학 학습 프로토타입',
-      summary: '문제 촬영, 추가 정보 입력과 결과 확인 흐름을 탐색한 Flutter 앱입니다. 개발 종료 후 주요 기능을 재사용 자료로 정리했습니다.',
+      title: '사진으로 수학 문제를 입력하는 학습 앱',
+      summary: '학생이 수학 문제를 촬영하고 필요한 정보를 추가한 뒤 결과를 확인할 수 있도록 Flutter로 화면을 만들었습니다.',
       context: '촬영부터 결과 확인까지 화면을 구현했습니다. 풀이 서비스를 모두 연결하기 전에 개발을 종료하고 코드와 테스트를 보관했습니다.',
       workflow: [
-        { title: '문제 촬영', detail: '카메라 촬영과 이미지 업로드로 시작하는 흐름을 구현했습니다.' },
-        { title: '추가 정보 입력', detail: '추가 입력과 처리 상태 조회로 풀이 요청 과정을 탐색했습니다.' },
+        { title: '문제 촬영', detail: '수학 문제를 사진으로 찍어 업로드합니다.' },
+        { title: '추가 정보 입력', detail: '빠진 정보를 입력하고 요청의 처리 상태를 확인합니다.' },
         { title: '결과 화면 확인', detail: '결과 화면과 이미지 좌표 처리 코드를 원본 소스와 함께 보관했습니다.' },
       ],
     },

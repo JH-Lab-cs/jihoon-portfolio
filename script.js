@@ -172,6 +172,19 @@
   syncPage();
   window.addEventListener('hashchange', syncPage);
 
+  // Native disclosures can open without changing the URL fragment.
+  for (const section of document.querySelectorAll('.case-heading details[id], .case-article details[id]')) {
+    section.addEventListener('toggle', () => {
+      const hash = '#' + section.id;
+      if (section.hasAttribute('open')) {
+        linkTranslations(hash);
+      } else if (translations[0]?.getAttribute('href')?.endsWith(hash)) {
+        const parent = section.parentElement?.closest('[id]');
+        linkTranslations(parent ? '#' + parent.id : '');
+      }
+    });
+  }
+
   const toc = Array.from(document.querySelectorAll('.case-toc a'));
   if (toc.length) {
     const sections = toc.map((link) => document.getElementById(link.getAttribute('href')?.slice(1) || ''));

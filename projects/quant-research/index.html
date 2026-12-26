@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An offline research pipeline that validates SEC filing packages and extracts XBRL facts, units, and reporting periods.">
+  <meta name="description" content="I built a tool that checks SEC filings and extracts financial figures from XBRL along with their units and reporting periods.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Quant Research — Financial filings prepared for systematic research. | JIHOON</title>
+  <title>Quant Research — An offline tool for analyzing SEC filings | JIHOON</title>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/quant-research/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=609a080ab691">
-  <script src="../../script.js?v=609a080ab691" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
+  <script src="../../script.js?v=045566a0ee6e" defer></script>
 </head>
 <body id="top" data-page="quant-research">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,10 +32,10 @@
       <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> All projects</a>
       <section class="case-heading">
         <div class="case-lead">
-          <p class="kicker">DATA &amp; VERIFICATION</p>
+          <p class="kicker">Financial data tool</p>
           <h1>Quant Research</h1>
-          <p class="case-product-title">Financial filings prepared for systematic research.</p>
-          <p class="case-summary">An offline research pipeline that validates SEC filing packages and extracts XBRL facts, units, and reporting periods.</p>
+          <p class="case-product-title">An offline tool for analyzing SEC filings</p>
+          <p class="case-summary">I built a tool that checks SEC filings and extracts financial figures from XBRL along with their units and reporting periods.</p>
           <div class="case-meta">
             <a class="text-link" href="#engineering">Design decisions <span aria-hidden="true">↓</span></a>
           </div>
@@ -58,7 +58,7 @@
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>I built this tool to keep the original filings alongside the extracted figures. Trading strategies and backtests are outside its scope.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Prepare filings</h4><p>Supply SEC filing packages to the offline validation pipeline.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Extract financial data</h4><p>Read XBRL facts with their units and reporting periods.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Preserve research inputs</h4><p>Keep validated filing material as a basis for later analysis.</p></div></li></ol></section>
+        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>I wanted to trace each figure back to its source, so the tool keeps the original filing with the extracted data. It doesn’t evaluate trading strategies or run backtests.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Prepare filings</h4><p>Load a set of SEC filings and check the files locally.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Extract financial data</h4><p>Read XBRL facts with their units and reporting periods.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Keep the sources</h4><p>Save the original filings so you can verify the figures later.</p></div></li></ol></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Quant Research — View project">Quant Research <span aria-hidden="true">↑</span></a> / Dev notes</p>
           <h2>Would the tests catch a broken validator?</h2>
@@ -66,26 +66,26 @@
         </section>
         <section id="problem" class="case-section">
           <h2>The problem</h2>
-          <p>An earlier stress runner reported 5,000 passes without calling the validators it was meant to exercise. The number looked reassuring but could not establish that the relevant safeguards worked.</p>
+          <p>An earlier stress test reported 5,000 passes without ever calling the functions it was supposed to check.</p>
         </section><section id="decision" class="case-section">
           <h2>Design choice</h2>
-          <p>Replace pass-count evidence with tests that exercise the public API and CLI. Then challenge those tests by deliberately weakening safeguards and checking whether the suite detects the change.</p>
+          <p>I rewrote the tests to call the public API and CLI. Then I deliberately broke individual validation rules to see if the tests would catch each change.</p>
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
-          <p>The repaired suite runs the actual validation path, including real-file cases. Mutation checks introduce specific defects into the protection logic and require the corresponding tests to fail. A passing baseline is checked before the mutations are evaluated.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>A test result must exercise the actual validation path and fail when a targeted safeguard is deliberately broken.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Trace what the old runner executed</h4><p>Review the runner behind the 5,000-pass report. It did not call the validators it claimed to exercise, so its counter could rise without testing the relevant behavior.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Exercise the public API and CLI</h4><p>Run the real validation entry points, including cases that read actual files. This ties the result to executable input handling rather than a success counter detached from the implementation.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Establish a passing baseline</h4><p>Run the repaired suite against the unchanged implementation before injecting defects. A baseline failure cannot be counted as evidence that a mutation was detected.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Challenge the safeguards</h4><p>Introduce nine defined mutations into protection logic and check that the corresponding tests fail. Record both the baseline and mutation outcomes so the checks can be distinguished.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The normal implementation runs through API and CLI tests</th><td>The archived Linux suite passes 79 tests without skips, including two real-file cases.</td></tr><tr><th scope="row">A defined defect is injected into a safeguard</th><td>The relevant tests fail; all nine recorded mutations were detected.</td></tr><tr><th scope="row">Validation receives real files</th><td>Run the two recorded file-based cases through the actual validation path without skipping them.</td></tr></tbody></table></div><p class="walkthrough-scope">These are archived Linux verification results from the research repair. Mac verification was incomplete, and no trading performance or backtest result is established by these checks.</p></details>
+          <p>I ran the full suite, including tests with real files, to establish a passing baseline. Then I introduced one defect at a time and checked that the right test failed.</p>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>A test result must exercise the actual validation path and fail when a targeted safeguard is deliberately broken.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Trace what the old runner executed</h4><p>Review the runner behind the 5,000-pass report. It did not call the validators it claimed to exercise, so its counter could rise without testing the relevant behavior.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Exercise the public API and CLI</h4><p>I ran the validators through the public API and CLI and included two cases that read real files.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Establish a passing baseline</h4><p>Run the repaired suite against the unchanged implementation before injecting defects. A baseline failure cannot be counted as evidence that a mutation was detected.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Challenge the safeguards</h4><p>Introduce nine defined mutations into protection logic and check that the corresponding tests fail. Record both the baseline and mutation outcomes so the checks can be distinguished.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The normal implementation runs through API and CLI tests</th><td>The archived Linux suite passes 79 tests without skips, including two real-file cases.</td></tr><tr><th scope="row">A defined defect is injected into a safeguard</th><td>The corresponding test fails. The suite caught all nine defects.</td></tr><tr><th scope="row">Validation receives real files</th><td>Run the two recorded file-based cases through the actual validation path without skipping them.</td></tr></tbody></table></div><p class="walkthrough-scope">I recorded these results on Linux. Testing on macOS was still in progress. I didn’t measure trading performance or run a backtest.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
-          <p>Narrowing the executable scope makes verification more concrete, while leaving larger research and trading features outside the current result. A useful test count needs a clearly defined behavior behind it.</p>
+          <p>These tests tell me whether the tool rejects specific kinds of bad input. They say nothing about the quality of a trading strategy.</p>
         </section><section id="verification" class="case-section">
           <h2>Verification</h2>
-          <p>Archived Linux verification records show 79 tests passed without skips, including two real-file tests. All nine injected mutations were detected. These are recorded software verification results.</p>
+          <p>The archived Linux run shows 79 tests passed with no skips, including two that used real files. The suite detected all nine defects I introduced.</p>
           <div class="result-note">
-            <strong>9 / 9 injected defects detected</strong><p>Recorded mutation checks challenged the tests, not just the application.</p>
-          </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>References are from the archived v10.66 research repair. The execution results belong to its recorded Linux environment.</p><dl><dt><code>mutation_check.py</code></dt><dd>First checks that each target test passes on the normal implementation. Injects one safeguard defect at a time in a temporary copy and does not count an unrelated process error as detection.</dd><dt><code>tests/test_pipeline.py</code></dt><dd>Executes the actual Python API and subprocess CLI, checking repeat-run idempotency, recomputed results, and rejection of tampered output.</dd><dt><code>tests/test_real.py</code></dt><dd>Uses an externally supplied fixture package for two real-file cases. Verifies hashes, parsing, and reruns while explicitly rejecting a claim of backtest readiness.</dd></dl><p class="evidence-boundary">The recorded run included both real-file cases and detected all nine defined mutations. Running these cases again requires the corresponding external fixture package.</p></details>
+            <strong>All 9 injected defects detected</strong><p>Each broken rule caused a test to fail, giving me a way to check the tests themselves.</p>
+          </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>These files come from version 10.66 of the research tool. I used the archived Linux test results.</p><dl><dt><code>mutation_check.py</code></dt><dd>First checks that each target test passes on the normal implementation. Injects one safeguard defect at a time in a temporary copy and does not count an unrelated process error as detection.</dd><dt><code>tests/test_pipeline.py</code></dt><dd>Executes the actual Python API and subprocess CLI, checking repeat-run idempotency, recomputed results, and rejection of tampered output.</dd><dt><code>tests/test_real.py</code></dt><dd>Uses an externally supplied fixture package for two real-file cases. Verifies hashes, parsing, and reruns while explicitly rejecting a claim of backtest readiness.</dd></dl><p class="evidence-boundary">The suite ran both file-based tests and caught all nine mutations. Repeating the tests requires the original set of sample files.</p></details>
         </section><section id="boundary" class="case-section">
           <h2>Scope and limits</h2>
-          <p>Mac verification remained unfinished at the reviewed checkpoint. The project has not established a working trading strategy, live trading, or historical backtest readiness.</p>
+          <p>I hadn’t finished testing on macOS when I archived these results. I didn’t evaluate trading strategies, run backtests, or test live trading.</p>
         </section>
       </article>
     </div>

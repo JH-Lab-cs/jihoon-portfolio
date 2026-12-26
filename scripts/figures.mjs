@@ -73,8 +73,25 @@ export function encodingFigure(locale) {
       </tbody>
     </table>
     <p>${ko
-      ? 'Apple Silicon Mac에서 같은 합성 영상과 내장 FFmpeg로 설정을 바꿔 가며 3회씩 측정했습니다. 매번 두 패스 중 인코더의 최대 상주 메모리(RSS)가 더 큰 값을 골라 중앙값을 냈습니다. 앱 전체와 Windows는 제외했습니다.'
-      : 'I alternated settings for three runs each on an Apple Silicon Mac, using the same synthetic clips and bundled FFmpeg. I took the higher peak RSS across both passes, then the median across runs. This covers the encoder only. I didn’t test Windows.'}</p>
+      ? 'Apple Silicon Mac에서 내장 FFmpeg로 같은 합성 영상을 변환했습니다. 두 설정을 번갈아 3회씩 실행하고, 매번 두 패스의 최대 상주 메모리(RSS) 중 큰 값을 골라 중앙값을 구했습니다. 인코더만 측정했으며 Windows에서는 테스트하지 않았습니다.'
+      : 'I alternated between settings for three runs each on a Mac with Apple silicon, using the same synthetic clips and bundled FFmpeg. For each run, I took the higher of the two passes’ peak memory readings (RSS). The table shows the median for each setting. I measured only the encoder on macOS. I haven’t tested Windows.'}</p>
+    <details id="encoding-time">
+      <summary>${ko ? '인코딩 시간도 달라졌을까?' : 'Did encoding take longer?'}</summary>
+      <table class="bench">
+        <caption>${ko ? '별도 4K 테스트 · 설정별 6회 중앙값' : 'Separate 4K test · Median of six runs per setting'}</caption>
+        <thead><tr><th scope="col">${ko ? '측정 항목' : 'Metric'}</th><th scope="col">${ko ? '스레드 2개씩' : '2 threads'}</th><th scope="col">${ko ? '스레드 1개씩' : '1 thread'}</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">${ko ? '소요 시간' : 'Time'}</th><td>9.56${ko ? '초' : ' s'}</td><td>9.42${ko ? '초' : ' s'}</td></tr>
+          <tr><th scope="row">${ko ? '최대 RSS' : 'Peak RSS'}</th><td>430.1 MiB</td><td>395.4 MiB</td></tr>
+        </tbody>
+      </table>
+      <p>${ko
+        ? '2026년 12월 26일, M4 Mac에서 5초짜리 4K 합성 영상(24fps)을 사용했습니다. 디코딩과 필터링에 쓰는 스레드 수만 바꾸고 내장 FFmpeg가 두 패스를 마칠 때까지 걸린 시간을 쟀습니다.'
+        : 'On December 26, 2026, I timed both FFmpeg passes on an M4 Mac using a five-second synthetic 4K clip at 24 fps. I changed only the thread count for decoding and filtering, from two each to one each.'}</p>
+      <p>${ko
+        ? '출력 파일 12개는 바이트 단위까지 같았습니다. 실행 시간은 6.81~11.86초로 편차가 컸습니다. 중앙값 차이 0.14초만으로는 어느 설정이 더 빠른지 판단하기 어렵습니다.'
+        : 'All 12 files matched byte for byte. Times ranged from 6.81 to 11.86 seconds, so the 0.14-second gap between medians is too small to draw a conclusion about speed.'}</p>
+    </details>
   </figure>`;
 }
 
@@ -82,7 +99,7 @@ export function encodingFigure(locale) {
 export function retryFigure(locale) {
   const ko = locale === 'ko';
   return `<figure id="retries" class="study case-proof">
-    <figcaption>${ko ? '같은 로그인 요청을 동시에 12번 보내면' : 'What happens when 12 sign-in requests arrive at once?'}</figcaption>
+    <figcaption>${ko ? '같은 로그인 요청 12건을 동시에 보내면?' : 'What happens when 12 sign-in requests arrive at once?'}</figcaption>
     <ol class="retry-flow">
       <li><b>12</b>${ko ? '동일 요청' : 'Identical requests'}</li>
       <li><b>1</b>${ko ? '새 계정' : 'New account'}</li>
@@ -90,7 +107,7 @@ export function retryFigure(locale) {
     </ol>
     <p>${ko
       ? 'PostgreSQL 통합 테스트에서 같은 멱등 키로 보낸 12건의 응답과 실제로 저장된 세션 수를 대조했습니다. 같은 키라도 기기 정보가 달라지면 요청을 거부합니다.'
-      : 'The test checks the responses and counts the sessions in PostgreSQL. Reusing the same idempotency key with a different device must fail.'}</p>
+      : 'I sent all 12 requests with the same idempotency key, compared the responses, and counted the sessions in PostgreSQL. If a different device reuses that key, the request fails.'}</p>
   </figure>`;
 }
 
@@ -108,7 +125,7 @@ function formaFigure(locale) {
     </table>
     <p>${ko
       ? 'Apple Silicon Mac에서 한 이미지의 하드 링크 100개로 각 버전을 한 번씩 측정했습니다. RSS는 스크롤 중 관련 프로세스가 물리 메모리에 올린 용량을 합한 값입니다.'
-      : 'One run per version on an Apple Silicon Mac using 100 hard links to one image. Peak RSS is the highest sampled sum of resident memory across the processes during the first scroll.'}</p>
+      : 'I ran each version once on a Mac with Apple silicon using 100 hard links to one image. Peak RSS is the highest combined resident memory I measured across the processes during the first scroll.'}</p>
   </figure>`;
 }
 

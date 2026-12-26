@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Windows utility that previews the current File Explorer selection in a temporary window. Move between files, inspect a folder, then return to your selection.">
+  <meta name="description" content="Press Space in Windows File Explorer to preview a file or browse a folder. Close the preview to pick up where you left off.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>folder preview — Press Space to look inside a file or folder. | JIHOON</title>
+  <title>folder preview — Preview files and folders with the space bar | JIHOON</title>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/folder-preview/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=609a080ab691">
-  <script src="../../script.js?v=609a080ab691" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
+  <script src="../../script.js?v=045566a0ee6e" defer></script>
 </head>
 <body id="top" data-page="folder-preview">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,10 +32,10 @@
       <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> All projects</a>
       <section class="case-heading with-cover">
         <div class="case-lead">
-          <p class="kicker">WINDOWS UTILITY</p>
+          <p class="kicker">Windows utility</p>
           <h1>folder preview</h1>
-          <p class="case-product-title">Press Space to look inside a file or folder.</p>
-          <p class="case-summary">A Windows utility that previews the current File Explorer selection in a temporary window. Move between files, inspect a folder, then return to your selection.</p>
+          <p class="case-product-title">Preview files and folders with the space bar</p>
+          <p class="case-summary">Press Space in Windows File Explorer to preview a file or browse a folder. Close the preview to pick up where you left off.</p>
           <div class="case-meta">
             <a class="text-link" href="#engineering">Design decisions <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#product-screens">See screenshots <span aria-hidden="true">↓</span></a>
@@ -63,10 +63,10 @@
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>When filenames tell you little, opening each item in a different program makes it easy to lose your place. This viewer keeps folders, documents and media in a single window and leaves the default file associations alone.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Select an item</h4><p>With focus in the Explorer file list, press Space to inspect a selection. Editing a filename leaves Space available for typing.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Browse in place</h4><p>Step through neighboring files or enter a subfolder. Only the rows that fit the current view need to be drawn.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Return to Explorer</h4><p>Press Space or Escape to close the viewer. The tray app continues to listen for the next eligible selection.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>Screenshots</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../assets/screens/folder-preview.png" target="_blank" rel="noopener" aria-label="Inside a sample folder — Open full size"><img src="../../assets/screens/folder-preview.png" width="860" height="604" alt="The folder preview window lists documents, images and media files with a ZIP archive selected." loading="lazy" decoding="async"></a><figcaption><strong>Inside a sample folder</strong><p>The viewer running under Wine with a test directory. The active row and keyboard hints stay in the same window.</p></figcaption></figure></div></section>
+        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>When filenames tell you little, opening each item in a different program makes it easy to lose your place. I built a single viewer for folders, documents, and media that leaves your default apps alone.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Select an item</h4><p>Select a file or folder in Explorer and press Space. If you’re renaming a file, the space bar still works as usual.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Browse in place</h4><p>Step through neighboring files or enter a subfolder. Only the rows that fit the current view need to be drawn.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Return to Explorer</h4><p>Press Space or Escape to close the viewer. The tray app stays ready for the next preview.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>Screenshots</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../assets/screens/folder-preview.png" target="_blank" rel="noopener" aria-label="Inside a sample folder — View full-size image"><img src="../../assets/screens/folder-preview.png" width="860" height="604" alt="The folder preview window lists documents, images and media files with a ZIP archive selected." loading="lazy" decoding="async"></a><figcaption><strong>Inside a sample folder</strong><p>The viewer running under Wine with a test directory. The active row and keyboard hints stay in the same window.</p></figcaption></figure></div></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="folder preview — View project">folder preview <span aria-hidden="true">↑</span></a> / Dev notes</p>
-          <h2>Closing the decoder with the preview window</h2>
+          <h2>Freeing playback resources when the preview closes</h2>
           <p>I moved playback to a separate process. When the preview closes, only the shortcut handler stays active.</p>
           <figure class="study">
     <figcaption>The viewer runs on demand</figcaption>
@@ -81,22 +81,22 @@
         </section>
         <section id="problem" class="case-section">
           <h2>The problem</h2>
-          <p>Space already has a job in a filename, a search box or another app. I wanted it to open a preview only when a file list owned the focus. I also wanted an idle tray icon to stay independent of image decoding, audio and the window itself.</p>
+          <p>Pressing Space should still insert a space when you rename a file or type in a search box. I wanted the shortcut to work only in the file list, without keeping an entire media player running between previews.</p>
         </section><section id="decision" class="case-section">
           <h2>Design choice</h2>
-          <p>A small resident process listens for changes in focus and registers the shortcut only in eligible file views. When you press Space it checks the selection again and starts a separate viewer. That viewer owns the window and the decoded content.</p>
+          <p>The tray app tracks which window has focus and registers the shortcut only in supported file lists. When you press Space, it checks the selection again and starts a separate viewer to display the file.</p>
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
-          <p>The tray process passes a bounded request through standard input. The viewer validates the request before opening the selection. For a folder it creates rows for the visible area and reads a child directory when you enter it. Closing the window ends the viewer process.</p>
+          <p>The tray app sends a size-limited request over standard input. The viewer checks it before opening the selection. For folders, it draws only the rows in view and reads each subfolder when you open it. Closing the window ends the viewer process.</p>
           <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>A preview request belongs to one Explorer selection. A change of focus while reading that selection must not open a stale file.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Follow the active control</h4><p>The tray registers Space when an eligible file view has focus. A text caret, an edit control or another application releases the shortcut.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Check the selection twice</h4><p>Query the matching Explorer view, then check the foreground window again. Discard a late result if the user has moved on.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Pass a bounded request</h4><p>Send a size-limited message through a pipe. The viewer checks that the path list is nonempty, within its count limit and made up of absolute paths.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Release the viewer</h4><p>The new process initializes the interface and media tools. A close action ends that process while the shortcut listener stays available.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">Rename a file</th><td>Leave Space available for typing.</td></tr><tr><th scope="row">The active window changes during lookup</th><td>Drop the stale selection before starting a viewer.</td></tr><tr><th scope="row">The panel receives invalid input</th><td>Reject malformed and oversized messages before trying to preview a path.</td></tr></tbody></table></div><p class="walkthrough-scope">Tests exercise focus rules, parsing and window lifetime separately. Native Explorer integration requires its own run.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
-          <p>A new process adds startup time to each preview. In return, keeping the shortcut available does not require keeping the playback engine alive. If another program owns Space, the tray menu still offers a way to open a file.</p>
+          <p>Starting a process adds a little time to each preview, but the playback engine only runs while the window is open. If another program uses Space, you can still open a file from the tray menu.</p>
         </section><section id="verification" class="case-section">
           <h2>Verification</h2>
-          <p>I ran the Windows x64 build under Wine, switched focus 40 times and checked that the shortcut was released after the tray app quit. I closed a folder with Space, a video with Escape and a third window with its close control, then checked that each viewer process exited.</p>
+          <p>I ran the Windows x64 build under Wine, switched focus 40 times, and verified that quitting the tray app released the shortcut. I closed a folder with Space, a video with Escape, and a third window with the close button. All three viewer processes exited.</p>
           <div class="result-note">
-            <strong>All three viewer processes exited</strong><p>Exit took 347 ms for the folder, 314 ms for the video and 269 ms for the window close control. These timings measure process termination after a close request.</p>
+            <strong>All three viewer processes exited</strong><p>After the close request, the folder preview took 347 ms to exit, the video took 314 ms, and the third window took 269 ms.</p>
           </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>I checked the tray code alongside the panel and focus tests.</p><dl><dt><code>shell/explorer.rs</code></dt><dd>Checks which control owns the focus and rechecks the foreground after querying the selection.</dd><dt><code>shell/mod.rs</code></dt><dd>Registers Space and passes a validated request to a one-shot viewer.</dd><dt><code>browser.rs</code></dt><dd>Bounds folder listings and keeps the selected row in view after a resize.</dd><dt><code>packaging/check_panel.c · check_tray.c</code></dt><dd>Exercise the packaged viewer’s close paths and the tray’s shortcut behavior.</dd></dl><p class="evidence-boundary">Windows x64 build under Wine · December 20, 2026.</p></details>
         </section><section class="related-engineering" id="related-engineering">
     <h2>Related engineering notes</h2>
@@ -105,12 +105,12 @@
       <dl>
         <dt>Situation</dt><dd>A folder with thousands of items can lose the selected row when a window shrinks.</dd>
         <dt>Decision</dt><dd>I cap the listing at 10,000 entries. The view calculates a visible range from the window height and adjusts the scroll offset to keep the selection in view.</dd>
-        <dt>Check</dt><dd>A synthetic folder had 10,005 entries. I checked the 10,000-entry limit, selected the last row and resized the viewer to 530 × 360. The selection remained visible.</dd>
+        <dt>What I checked</dt><dd>A synthetic folder had 10,005 entries. I checked the 10,000-entry limit, selected the last row and resized the viewer to 530 × 360. The selection remained visible.</dd>
       </dl>
     </details>
   </section><section id="boundary" class="case-section">
           <h2>Scope and limits</h2>
-          <p>The Windows build was cross-compiled on a Mac. Wine let me exercise focus and process lifetime with test windows. Native Explorer tabs, selection behavior and real Windows hardware still need a separate check.</p>
+          <p>I cross-compiled the Windows build on a Mac and tested it under Wine. I still need to check tabs and file selection in File Explorer on Windows hardware.</p>
         </section>
       </article>
     </div>

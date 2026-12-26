@@ -30,7 +30,9 @@ Edit the source modules and commit the regenerated HTML together.
   List the main programming languages in `languages` and keep engines,
   frameworks, platforms and topics in `tags`. The earlier projects table,
   project list and case studies share the same language list. Case studies
-  display languages and other technologies separately.
+  display languages and other technologies separately. Each project's
+  localized `category` appears in the index and article. Featured projects
+  also show the same category beside the name on the homepage.
 - `content/walkthroughs.mjs` and `content/evidence.mjs` provide execution
   steps, edge cases and source references for the ten main case studies.
   The archive has its own verification and reuse notes.
@@ -54,8 +56,11 @@ current page and, with JavaScript, the selected note or section. The packet
 calculator still displays the maximum four-player calculation without scripts.
 The detailed execution steps, edge cases and related engineering notes use
 native disclosures. Links to individual notes expand the matching section.
+Opening a disclosure in a case study updates the language switch so it can
+open the same section in the other language.
 Home and About share one greeting per language in `content/site.mjs`.
-Check the heading, result labels and tables at narrow widths in both languages.
+Check the heading, project types, result labels and tables at narrow widths
+in both languages. Expand the Formelt timing comparison at `#encoding-time`.
 
 Keep `projects/forma/` and `#note-forma` for links to the converter after its
 rename to Formelt. Forma Photo, Slides and Write retain their original names.
@@ -148,6 +153,17 @@ Evidence comes from separate dated reviews of the game, apps and editors.
   and synthetic inputs. Median peak encoder RSS changed from 126.2 to
   115.6 MiB for 1080p and 369.5 to 344.8 MiB for 4K. The files matched
   byte for byte. This excludes the UI, Rust worker and Windows runtime.
+- A separate Formelt 1.3.2 comparison on December 26, 2026 timed both
+  passes of the bundled FFmpeg 9.1 on an M4 Mac. The input was a silent
+  five-second 3840 × 2160 H.264 test pattern at 24 fps (FFmpeg `testsrc2`,
+  libx264, veryfast, CRF 18). The output used the app's 4K two-pass
+  settings at 8 Mbps. Only decoder and filter thread counts changed.
+  The encoder kept two threads. After one warm-up per setting, I ran
+  the sequence 2, 1, 1, 2 three times. The medians for two threads each
+  and one each were 9.56 and 9.42 seconds of wall time and 430.1 and
+  395.4 MiB of peak RSS, respectively. The higher RSS of the two processes
+  was used for each run. All twelve files matched byte for byte. The run
+  times spanned 6.81 to 11.86 seconds, so the timing difference is inconclusive.
 - The earlier Forma 1.0 benchmark uses two recorded runs with 100 hard links to the same PNG on Apple
   Silicon. Time to list readiness includes a 0.6-second wait. Peak memory is
   a sampled sum over processes during the first scroll.

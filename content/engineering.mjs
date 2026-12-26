@@ -1,10 +1,10 @@
 export const capabilities = [
-  { project: 'placia', anchor: 'session-rotation', en: { title: 'Authentication & session lifecycle', detail: 'Refresh-token rotation, reuse detection, session-family revocation, and expiry checks.' }, ko: { title: '인증과 세션 생명주기', detail: '갱신 토큰 교체, 재사용 탐지, 세션 계열 폐기와 만료 조건을 다룹니다.' } },
-  { project: 'placia', anchor: 'implementation', en: { title: 'Transactions & concurrency', detail: 'Atomic registration, ordered locks, database constraints, and concurrent request tests.' }, ko: { title: '트랜잭션과 동시성 제어', detail: '등록 절차의 원자성, 잠금 순서, DB 제약과 동시 요청을 검증합니다.' } },
-  { project: 'resol-routine', anchor: 'report-authorization', en: { title: 'Authorization & data isolation', detail: 'Account ownership, active relationships, feature entitlements, and access revocation.' }, ko: { title: '인가와 데이터 접근 분리', detail: '계정 소유권, 유효한 가족 관계, 기능 이용 권한과 접근 폐기를 확인합니다.' } },
-  { project: 'resol-routine', anchor: 'event-ingestion', en: { title: 'Idempotency & event processing', detail: 'Account/device-scoped event keys, immutable replays, and aggregation after commit.' }, ko: { title: '멱등성과 이벤트 처리', detail: '계정·기기별 이벤트 키, 재전송 데이터의 불변성과 커밋 후 집계를 다룹니다.' } },
-  { project: 'whiskory', anchor: 'recommendation-quota', en: { title: 'API security & resource controls', detail: 'Route allowlists, environment isolation, transactional quotas, and privacy rechecks.' }, ko: { title: 'API 보안과 자원 사용 제어', detail: '허용 경로, 환경 분리, 트랜잭션 기반 할당량과 공개 권한 재검사를 구현합니다.' } },
-  { project: 'quant-research', anchor: 'implementation', en: { title: 'Validation & test reliability', detail: 'Strict data contracts, real API/CLI execution, and mutation tests that challenge safeguards.' }, ko: { title: '입력 검증과 테스트 신뢰성', detail: '명확한 데이터 계약, 실제 API·CLI 실행과 변이 테스트로 보호 로직을 확인합니다.' } },
+  { project: 'placia', anchor: 'session-rotation', en: { title: 'Managing sign-in sessions', detail: 'What happens when two requests use the same refresh token?' }, ko: { title: '로그인 세션 관리', detail: '이미 사용한 갱신 토큰이 다시 들어오면 어떻게 처리할까요?' } },
+  { project: 'placia', anchor: 'implementation', en: { title: 'Transactions & concurrency', detail: 'How can 12 sign-in requests create just one session?' }, ko: { title: '트랜잭션과 동시성 제어', detail: '동시에 도착한 로그인 요청 12건에 세션을 하나만 발급하려면 어떻게 해야 할까요?' } },
+  { project: 'resol-routine', anchor: 'report-authorization', en: { title: 'Authorization & data isolation', detail: 'How do I check which parents can see a student’s progress?' }, ko: { title: '인가와 데이터 접근 분리', detail: '학부모가 자녀의 학습 기록을 보려면 어떤 권한이 필요할까요?' } },
+  { project: 'resol-routine', anchor: 'event-ingestion', en: { title: 'Idempotency & event processing', detail: 'What keeps a quiz submission from being counted twice?' }, ko: { title: '멱등성과 이벤트 처리', detail: '퀴즈 답안을 여러 번 보내도 한 번만 집계하려면 어떻게 해야 할까요?' } },
+  { project: 'whiskory', anchor: 'recommendation-quota', en: { title: 'API usage limits', detail: 'Can three requests at once get past a daily limit of two?' }, ko: { title: 'API 사용량 제한', detail: '하루 두 번만 추천을 받을 수 있는데 세 번을 동시에 요청하면 어떻게 될까요?' } },
+  { project: 'quant-research', anchor: 'implementation', en: { title: 'Validation & test reliability', detail: 'Would the tests fail if I broke a validation rule?' }, ko: { title: '입력 검증과 테스트 신뢰성', detail: '검증 규칙을 일부러 망가뜨리면 테스트가 이를 찾아낼까요?' } },
 ];
 
 export const investigations = [
@@ -13,9 +13,9 @@ export const investigations = [
     "id": "mimic-cargo",
     "en": {
       "title": "What if a teammate blocks the drop spot?",
-      "scenario": "A guest swallows a valuable. A teammate steps in front of them just as they press release. Removing the item first would leave the host trying to undo a failed placement.",
+      "scenario": "A guest’s mimic swallows a piece of loot. Just as the guest tries to drop it, a teammate steps in the way. If the host removed the loot first, it would have to undo the failed drop.",
       "solution": "I check the proposed spot before changing ownership. If it is occupied, the same item stays in the mimic. If the spot is clear, the original item returns to the floor and another player can sell it.",
-      "check": "A host and a guest interrupt the swallow, retry it, attempt a blocked release and then use an open spot. The sale credits the seller once. The first collector receives no duplicate payout."
+      "check": "In a test with a host and a guest, I interrupted a pickup, retried it, and tried dropping the item in both blocked and open spots. Only the seller got paid, and only once."
     },
     "ko": {
       "title": "미믹이 뱉을 자리를 동료가 막았다면?",
@@ -28,10 +28,10 @@ export const investigations = [
     "project": "pack-job",
     "id": "voice-doors",
     "en": {
-      "title": "Same distance, different sides of a door",
+      "title": "How a closed door changes voice chat",
       "scenario": "A player in the next room can be closer than someone down an open hallway. A distance check alone would make the player behind the wall sound clearer.",
-      "solution": "The host uses the active rooms and doorways to distinguish a clear path, an open detour and intervening walls. Room-local doorway coordinates follow a room when it rotates or moves.",
-      "check": "In local multiplayer a synthetic voice at close range went from 50% to 100% and back to 50% as a door opened and closed. Checks covered 200 entrances across 84 room variants. These were test assemblies, with live microphone testing still pending."
+      "solution": "The host checks whether sound can travel directly, reach a player through an open doorway, or has to pass through a wall. Doorway positions move and rotate with the room.",
+      "check": "In a local multiplayer test, a nearby synthetic voice went from 50% volume to 100% when the door opened and back to 50% when it closed. I checked 200 entrances across 84 test room layouts. I haven’t tested live microphones yet."
     },
     "ko": {
       "title": "거리는 같은데 문을 열면 왜 더 잘 들릴까?",
@@ -45,9 +45,9 @@ export const investigations = [
     "id": "crew-bucket",
     "en": {
       "title": "Who gets the bucket if its carrier falls?",
-      "scenario": "If a player dies or rides in a mimic while holding the shared bucket, the crew can receive a state in which an unavailable player still owns it.",
-      "solution": "I release the carrier before looking for a safe return spot. If every spot is occupied, the crew can still receive updates. The bucket recovers when a spot opens.",
-      "check": "A PlayMode case occupies every return spot when the carrier dies. A separate comparison replayed 1,728 contracts from matching dirt states and compared cleaning, sale, purchase and payout results during the refactor."
+      "scenario": "If a player dies or gets into a mimic while carrying the shared bucket, everyone else might still see them holding it.",
+      "solution": "I clear the bucket’s owner before looking for a safe place to put it. The crew keeps receiving updates even if every spot is taken. The bucket returns as soon as a spot opens.",
+      "check": "I tested what happens when the carrier dies with every return spot blocked. I also replayed 1,728 contracts before and after the refactor, starting with the same dirt levels and comparing cleaning, sales, purchases, and payouts."
     },
     "ko": {
       "title": "물통을 들고 있던 동료가 쓰러지면",
@@ -76,14 +76,14 @@ export const investigations = [
     project: 'placia', id: 'session-rotation',
     en: {
       title: 'What if a refresh token is used twice?',
-      scenario: 'A previously used refresh token must not continue a session or leave its newer descendants usable.',
-      solution: 'Store purpose-separated token digests and rotate refresh tokens inside a PostgreSQL transaction. Reuse revokes the session family. Lock ordering and database-time checks account for expiry while requests wait.',
-      check: 'PostgreSQL integration cases cover 12 concurrent refreshes, descendant revocation, unrelated-session isolation, and absolute expiry. Strict replay rejection can also end a session when legitimate refresh requests overlap.',
+      scenario: 'If someone reuses an old refresh token, the server needs to invalidate the newer sessions derived from it, too.',
+      solution: 'I store separate token digests for each purpose and rotate refresh tokens in a PostgreSQL transaction. Reusing a token revokes its entire session family. I acquire locks in a fixed order and check the database clock in case a token expires while a request waits.',
+      check: 'I tested 12 simultaneous refreshes, revocation of linked sessions, isolation of unrelated sessions, and absolute expiration in PostgreSQL. This strict policy can also end a session if two legitimate refresh requests overlap.',
     },
     ko: {
       title: '이미 쓴 갱신 토큰이 다시 들어오면',
-      scenario: '이미 사용한 갱신 토큰으로 세션을 연장하거나 이후 발급된 세션을 계속 사용할 수 없도록 해야 합니다.',
-      solution: '토큰 원문 대신 용도를 구분한 다이제스트를 저장하고 PostgreSQL 트랜잭션에서 토큰을 교체합니다. 이전 토큰을 다시 쓰면 같은 세션 계열을 폐기합니다. 잠금 순서와 DB 시간을 기준으로 대기 중 만료도 반영합니다.',
+      scenario: '이전에 쓴 갱신 토큰이 다시 들어오면 그 토큰으로 연장한 세션도 더는 쓸 수 없어야 합니다.',
+      solution: '토큰은 용도별로 해시값을 저장하고 PostgreSQL 트랜잭션 안에서 교체합니다. 이미 쓴 토큰이 다시 들어오면 연결된 세션을 모두 폐기합니다. 잠금 순서를 고정하고 대기 중 만료 여부는 데이터베이스 시각을 기준으로 확인합니다.',
       check: 'PostgreSQL 통합 테스트는 동시 갱신 12건, 후속 세션 폐기, 다른 세션과의 분리, 최대 수명을 검증합니다. 재사용을 엄격히 거부하므로 정상 갱신 요청이 겹쳐도 해당 세션이 종료될 수 있습니다.',
     },
   },
@@ -91,24 +91,24 @@ export const investigations = [
     project: 'placia', id: 'encrypted-retry',
     en: {
       title: 'When can a retry recover an approved session?',
-      scenario: 'Retrying an authentication request must not expose credentials issued under a different approval state or restore a revoked session.',
-      solution: 'Encrypt replies with AES-256-GCM, fresh nonces, and authenticated request bindings. Separate pending and approved request digests. Exact approved retries can recover only an existing live session.',
-      check: 'Tests modify request bindings and ciphertext bytes, race 12 approved retries, and reject restoration after rotation, logout, revocation, or account blocking. This is server-side encryption; production key operations remain a separate concern.',
+      scenario: 'A retry could return credentials from a different stage of approval or bring back a revoked session.',
+      solution: 'I encrypt each response with AES-256-GCM using a fresh nonce and bind it to the original request. Pending and approved requests have separate digests. Only an exact match to an approved request can recover a session that’s still valid.',
+      check: 'I tested modified request data and ciphertext, 12 simultaneous retries, and attempts to restore a session after rotation, sign-out, revocation, or an account block. These tests cover server-side encryption. Production key management is still unverified.',
     },
     ko: {
       title: '재시도한 요청에 기존 세션을 돌려주는 조건',
-      scenario: '인증 재시도가 다른 승인 상태에서 발급된 자격 증명을 노출하거나 폐기된 세션을 복원해서는 안 됩니다.',
+      scenario: '재시도한 요청에 다른 승인 단계의 인증 정보를 돌려주거나 이미 폐기한 세션을 되살리면 안 됩니다.',
       solution: '매번 새로운 nonce를 사용하는 AES-256-GCM으로 응답을 암호화하고 요청과의 연결 정보도 인증합니다. 승인 전후 요청의 다이제스트를 구분하며, 동일한 승인 요청에만 유효한 기존 세션을 반환합니다.',
-      check: '요청 연결 정보와 암호문 바이트의 변조, 승인 요청 12건의 동시 재시도, 토큰 교체·로그아웃·폐기·계정 차단 이후의 복원 거부를 검사합니다. 서버 측 암호화이며 운영 암호화 키 관리는 별도의 작업입니다.',
+      check: '요청 연결 정보와 암호문 바이트의 변조, 승인 요청 12건의 동시 재시도, 토큰 교체·로그아웃·폐기·계정 차단 이후의 복원 거부를 검사합니다. 서버 측 암호화이며 운영 환경의 키 관리는 별도로 확인해야 합니다.',
     },
   },
   {
     project: 'placia', id: 'recovery-chain',
     en: {
       title: 'Verifying each recovery key change',
-      scenario: 'Recovery-key replacement must have one valid successor and must stop the former root from approving a new device.',
-      solution: 'Require the next generation, the exact previous envelope hash, and the current root’s signature. Update the root and opaque recovery envelope in one transaction, preventing conflicting successors from both committing.',
-      check: 'Service integration tests enroll and rotate records, simulate device loss, reject the old root, and approve a new device with the current root. Client-side decryption and physical-device recovery are outside these server tests.',
+      scenario: 'If two requests try to replace a recovery key at once, only one can succeed. The old key must lose the ability to approve devices.',
+      solution: 'I check the generation number, the previous recovery envelope’s hash, and the current root key’s signature. A single transaction replaces both the root key and the encrypted recovery envelope so only one update can succeed.',
+      check: 'After registering and rotating a key, I simulated a lost device. The server rejected the old key and accepted the new one. I haven’t tested decryption on the client or recovery on a physical device.',
     },
     ko: {
       title: '복구 키를 바꿀 때 이전 서명까지 확인하기',
@@ -121,9 +121,9 @@ export const investigations = [
     project: 'whiskory', id: 'recommendation-quota',
     en: {
       title: 'Counting simultaneous AI requests against one quota',
-      scenario: 'Three overlapping recommendation requests must not bypass a two-attempt daily limit or leave usage reservations unfinished.',
-      solution: 'Reserve usage in a Firestore transaction before invoking the provider and settle the reservation after completion. A failure after provider invocation still counts as an attempt; a failure before invocation releases the reservation.',
-      check: 'Recorded staging requests returned two successes and one HTTP 429, with two charged attempts and zero pending reservations. Regression tests also verify that usage belonging to another AI feature is preserved.',
+      scenario: 'What if three requests for a recommendation arrive at once, but the user has only two attempts per day?',
+      solution: 'I reserve one attempt in a Firestore transaction. Once the app calls the provider, the attempt counts even if the call fails. If something goes wrong before the call, the app releases the reservation.',
+      check: 'In staging, two requests succeeded and the third returned HTTP 429. The app counted two attempts and left no pending reservations. A regression test checks that the other AI feature’s usage stays intact.',
     },
     ko: {
       title: 'AI 요청이 몰려도 사용 한도를 지키려면',
@@ -136,28 +136,28 @@ export const investigations = [
     project: 'whiskory', id: 'privacy-consistency',
     en: {
       title: 'Rechecking sharing permissions before saving',
-      scenario: 'Public pages and image-reporting endpoints were reading different profile representations. A privacy change could also occur between initial lookup and report submission.',
-      solution: 'Use the canonical user document and the same public profile and bottle filters. Recheck those conditions inside the report transaction so a change to private visibility prevents the write.',
-      check: 'Regression tests cover absent or stale mirror records, private or deleted bottles, and privacy withdrawal during submission. An identical report retry retains one report instead of increasing the count.',
+      scenario: 'The public page and the image report API read different copies of the same profile. A user could also make a photo private while someone was reporting it.',
+      solution: 'I made both use the same user record and visibility checks. The transaction checks visibility again before saving a report, so it stops if the profile or bottle has become private.',
+      check: 'I tested missing and outdated profile copies, private and deleted bottles, and a switch to private while submitting a report. Sending the same report twice still produced just one entry.',
     },
     ko: {
       title: '저장 직전에 공유 권한을 다시 확인하는 이유',
       scenario: '공개 화면과 이미지 신고 API가 서로 다른 프로필 자료를 참고했습니다. 최초 조회와 신고 저장 사이에 공개 설정이 바뀌는 상황도 처리해야 했습니다.',
-      solution: '기준 사용자 문서와 동일한 공개 프로필·바틀 필터를 사용하도록 통일했습니다. 신고 저장 트랜잭션 안에서도 조건을 다시 검사해, 처리 중 비공개로 전환되면 저장을 거부합니다.',
-      check: '복제 프로필이 없거나 오래된 경우, 비공개·삭제된 바틀, 제출 도중 공개 철회를 회귀 테스트로 확인합니다. 같은 신고를 재전송해도 신고 수가 중복 증가하지 않는 동작을 유지했습니다.',
+      solution: '공개 화면과 신고 API가 같은 사용자 문서를 읽고 프로필과 위스키의 공개 여부도 같은 기준으로 판단하도록 했습니다. 신고 저장 트랜잭션 안에서도 조건을 다시 검사해, 처리 중 비공개로 전환되면 저장을 거부합니다.',
+      check: '복제 프로필이 없거나 오래된 경우, 비공개·삭제된 위스키, 제출 도중 공개 철회를 회귀 테스트로 확인합니다. 같은 신고를 재전송해도 신고 수가 중복 증가하지 않는 동작을 유지했습니다.',
     },
   },
   {
     project: 'whiskory', id: 'moderation-resilience',
     en: {
-      title: 'Keeping the review queue usable when a field is malformed',
+      title: 'Reviewing photos when a bottle name is invalid',
       scenario: 'A malformed bottle name could interrupt the review queue or block action on an existing image report.',
-      solution: 'Use a bounded fallback label for existing requests while preserving ownership, image identity, consent, and moderation-state validation. New publication requests still require a valid name. Keep the stored source value unchanged.',
+      solution: 'For existing reports, I show a short fallback label and leave the stored name alone. The app still checks the owner, image, consent, and review status. New submissions still need a valid name.',
       check: 'Regression tests cover pagination past affected records, review and withdrawal of existing requests, and removal of reported images. Separate tests continue to reject malformed new publication requests.',
     },
     ko: {
       title: '표시할 값에 오류가 있어도 심사를 계속하려면',
-      scenario: '잘못된 바틀 이름 하나로 심사 목록이 중단되거나 기존 이미지 신고의 제재가 막힐 수 있었습니다.',
+      scenario: '위스키 이름 하나가 잘못 입력되면 심사 목록이 멈추거나 접수된 사진 신고를 처리할 수 없었습니다.',
       solution: '기존 요청에는 길이를 제한한 안전한 대체 이름을 표시하되 소유자, 이미지 식별, 동의와 심사 상태 검증을 유지합니다. 새 공개 요청에는 계속 유효한 이름을 요구하고, 저장된 원래 값은 변경하지 않습니다.',
       check: '문제가 있는 항목 이후의 페이지 조회, 기존 요청의 심사와 철회, 신고 이미지 제거를 회귀 테스트로 확인합니다. 잘못된 신규 공개 요청은 계속 거부하는지 별도로 검사합니다.',
     },
@@ -166,9 +166,9 @@ export const investigations = [
     project: 'resol-routine', id: 'event-ingestion',
     en: {
       title: 'Counting each study event once',
-      scenario: 'Offline retries can duplicate study events, replace earlier evidence, or suppress a legitimate submission from another device.',
-      solution: 'Scope uniqueness to the authenticated student, device, and event key. Preserve the original payload on replay. Trigger aggregation only after the database transaction commits.',
-      check: 'Repository tests cover matching keys across accounts and devices, modified replay payloads, duplicate-only batches, and forced rollback. Rollback must not dispatch aggregation. Recorded local checks used an in-memory queue.',
+      scenario: 'When a device reconnects, resending a quiz could duplicate the result, overwrite earlier answers, or hide a valid submission from another device.',
+      solution: 'I identify each submission by student, device, and event key. A retry leaves the original answers intact. The server updates the totals only after the transaction commits.',
+      check: 'I tested key reuse across accounts and devices, changed answers, and batches of duplicates. I also forced a rollback and checked that it queued no work. The local tests used an in-memory queue.',
     },
     ko: {
       title: '재전송된 학습 기록을 한 번만 집계하기',
@@ -182,7 +182,7 @@ export const investigations = [
     en: {
       title: 'Who can read a student’s report?',
       scenario: 'A subscription must not grant access to an unrelated student’s learning history.',
-      solution: 'Check the authenticated parent’s active child relationship before resolving the CHILD_REPORTS entitlement. Access requires both the relationship and the feature; neither is sufficient on its own.',
+      solution: 'I first check that the signed-in parent has an active link to the student. Then I check for the CHILD_REPORTS permission. The parent needs both to read the report.',
       check: 'Tests cover a linked parent with the feature, a linked parent without it, and an unrelated subscriber. Further cases verify subscription expiry and the removal of entitlement sources after unlinking.',
     },
     ko: {
@@ -196,13 +196,13 @@ export const investigations = [
     project: 'resol-routine', id: 'account-deletion',
     en: {
       title: 'Deleting a parent account while keeping the child’s account',
-      scenario: 'Deleting a parent account must remove its access without deleting the linked child’s account or leaving usable credentials behind.',
-      solution: 'Require authentication and an active refresh token owned by the same account. Delete the account’s tokens and family links through database relationships. Retain only the role in the anonymized deletion audit.',
+      scenario: 'When a parent deletes their account, the child should keep theirs and the parent’s credentials should stop working.',
+      solution: 'I require the parent to sign in and present a valid refresh token for the same account. Deleting the account removes its tokens and family links. The anonymized audit log retains only the account’s role.',
       check: 'Tests reject a mismatched token, preserve the child account, reject old access and refresh tokens, and permit registration with the freed email address.',
     },
     ko: {
       title: '학부모가 탈퇴해도 자녀 계정은 남도록',
-      scenario: '부모 계정을 삭제할 때 해당 계정의 접근을 없애면서 연결된 자녀 계정은 보존하고, 사용할 수 있는 인증 정보가 남지 않도록 해야 합니다.',
+      scenario: '학부모가 탈퇴하면 이전 로그인 정보로는 접근할 수 없어야 합니다. 연결된 자녀 계정은 그대로 남아야 합니다.',
       solution: '로그인 인증과 함께 같은 계정에 속한 활성 갱신 토큰을 요구합니다. DB 관계를 통해 계정의 토큰과 가족 연결을 삭제하며, 익명화한 삭제 감사 기록에는 역할만 남깁니다.',
       check: '잘못된 토큰의 거부, 자녀 계정 보존, 기존 접근·갱신 토큰의 거부와 삭제한 이메일의 재사용을 테스트합니다.',
     },

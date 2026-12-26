@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A listening and reading app for Korean secondary-school learners, connecting vocabulary review and quiz history with parent reports.">
+  <meta name="description" content="I built this app for middle and high school students in Korea to practice listening and reading, review vocabulary, and see how they did on quizzes.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Resol Routine — Daily English practice with a clearer view of progress. | JIHOON</title>
+  <title>Resol Routine — Daily English practice and progress reports | JIHOON</title>
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/resol-routine/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=609a080ab691">
-  <script src="../../script.js?v=609a080ab691" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=045566a0ee6e">
+  <script src="../../script.js?v=045566a0ee6e" defer></script>
 </head>
 <body id="top" data-page="resol-routine">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,10 +32,10 @@
       <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> All projects</a>
       <section class="case-heading">
         <div class="case-lead">
-          <p class="kicker">LEARNING &amp; SYNC</p>
+          <p class="kicker">English learning app</p>
           <h1>Resol Routine</h1>
-          <p class="case-product-title">Daily English practice with a clearer view of progress.</p>
-          <p class="case-summary">A listening and reading app for Korean secondary-school learners, connecting vocabulary review and quiz history with parent reports.</p>
+          <p class="case-product-title">Daily English practice and progress reports</p>
+          <p class="case-summary">I built this app for middle and high school students in Korea to practice listening and reading, review vocabulary, and see how they did on quizzes.</p>
           <div class="case-meta">
             <a class="text-link" href="#engineering">Design decisions <span aria-hidden="true">↓</span></a>
           </div>
@@ -58,7 +58,7 @@
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>Students can revisit their answers across devices. Only linked parents with access can view reports. The app and its sync service are in development.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Practice each day</h4><p>Work through English listening and reading activities.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Review vocabulary</h4><p>Complete quizzes and revisit answers and personal vocabulary.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Follow progress</h4><p>Connect study history with reports for an authorized, linked parent.</p></div></li></ol></section>
+        <section id="overview" class="case-section product-overview"><h2>Overview</h2><p>Students can review their answers on another device. Parents can see progress reports only if their accounts are linked and they have permission. I’m still developing the app and its sync service.</p><h3>How it works</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>Practice each day</h4><p>Work through English listening and reading activities.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Review vocabulary</h4><p>Take a quiz, check your answers, and revisit words you’ve saved.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Follow progress</h4><p>Parents with access can track progress through reports based on completed quizzes.</p></div></li></ol></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Resol Routine — View project">Resol Routine <span aria-hidden="true">↑</span></a> / Dev notes</p>
           <h2>Keeping quiz results in the right account</h2>
@@ -67,45 +67,45 @@
         </section>
         <section id="problem" class="case-section">
           <h2>The problem</h2>
-          <p>A completed quiz must retain enough evidence to restore its answers and produce a consistent report. Retries must remain scoped to the correct account, and a parent report needs more than a valid login to be accessible.</p>
+          <p>Students need to see their original answers after switching devices. Retrying a submission must keep it in the same account. A parent also needs permission to see the student’s report.</p>
         </section><section id="decision" class="case-section">
           <h2>Design choice</h2>
-          <p>Validate versioned learning events and preserve complete quiz evidence. Scope synchronization and retry handling to the account, and require an active child link plus the relevant entitlement before serving a parent report.</p>
+          <p>I validate quiz submissions by version, keep every answer, and handle retries separately for each account. Parents need both an active link to the student and permission to view reports.</p>
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
-          <p>Version 2 vocabulary-completion events require a complete answered-item list, unique item identifiers, and consistent totals, correct counts, and incorrect-item evidence. Version 1 retains its separate contract. Synchronization restores quiz evidence and personal-word changes. Report access checks authentication, the child relationship, and entitlement independently.</p>
-          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>A retried study event preserves the first accepted answers, remains isolated to its student and device, and triggers aggregation only after a successful commit.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Validate the version 2 quiz contract</h4><p>For version 2 vocabulary-completion events, validate the full answered-item list, unique item IDs, and consistency between totals, correct counts, and incorrect-item evidence. Version 1 retains its separate contract.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Keep retries within their account and device</h4><p>Use the database uniqueness boundary (student_id, device_id, idempotency_key). A replay cannot overwrite the original payload; another student or device can submit its own event with the same key.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Commit before requesting aggregation</h4><p>Persist the accepted event and dispatch aggregation only after the transaction commits. If the transaction rolls back, there must be no aggregation job for an event that does not exist.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Restore evidence and authorize reports</h4><p>Synchronization restores quiz answers and personal-word changes. Parent reports separately require the authenticated parent’s active child relationship and the CHILD_REPORTS entitlement.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The same device repeats an event with changed answers</th><td>Keep the original accepted answers rather than replacing the learning evidence.</td></tr><tr><th scope="row">A different student or device uses the same event key</th><td>Treat it in its own scope instead of suppressing a legitimate submission.</td></tr><tr><th scope="row">The database transaction is forced to roll back</th><td>Do not dispatch aggregation for the uncommitted event.</td></tr></tbody></table></div><p class="walkthrough-scope">Repository tests cover these replay and rollback cases. Recorded local HTTP checks also inspect answer restoration and report totals. The local queue was in memory; distributed queue behavior was not established.</p></details>
+          <p>For version 2, I check that all answers are present, item IDs are unique, and the score and list of mistakes agree with the answers. Version 1 keeps its original rules. Sync restores answers and vocabulary changes. The report API checks sign-in, the parent–child link, and access rights separately.</p>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What the code must guarantee</h3><p>A retried study event preserves the first accepted answers, remains isolated to its student and device, and triggers aggregation only after a successful commit.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Check the quiz answers</h4><p>For version 2, I check for missing answers and duplicate question IDs. I also compare the answers with the totals, score, and list of mistakes. Version 1 keeps its original rules.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Keep retries within their account and device</h4><p>The database requires a unique combination of student_id, device_id, and idempotency_key. A retry leaves the original answers intact. Another student or device can use the same key independently.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Commit before requesting aggregation</h4><p>The server queues a job to update the totals only after the transaction commits. A rollback leaves the queue untouched.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Restore answers and check report access</h4><p>Sync restores quiz answers and edits to the student’s vocabulary list. Parents must sign in, have an active link to the student, and hold the CHILD_REPORTS permission.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>Edge cases</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The same device repeats an event with changed answers</th><td>Keep the answers from the first submission.</td></tr><tr><th scope="row">A different student or device uses the same event key</th><td>Accept it as a separate submission.</td></tr><tr><th scope="row">The database transaction is forced to roll back</th><td>Do not dispatch aggregation for the uncommitted event.</td></tr></tbody></table></div><p class="walkthrough-scope">I tested retries and rollbacks, then checked restored answers and report totals over HTTP. Those tests used a local in-memory queue. I haven’t verified a distributed queue.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
-          <p>Clients must send complete answers and consistent totals. A valid submission can still misrepresent what the student did.</p>
+          <p>The app has to send every answer along with matching totals. Even a consistent submission can’t prove who actually took the quiz.</p>
         </section><section id="verification" class="case-section">
           <h2>Verification</h2>
-          <p>Recorded local HTTP integration checks covered restored answers, report totals, isolation between accounts, and authenticated account deletion. Repository tests cover duplicate retries, account scope, and parent-report permissions.</p>
+          <p>In local HTTP tests, I checked restored answers, report totals, separation between accounts, and account deletion after sign-in. The test suite also covers duplicate submissions and parents’ access to reports.</p>
           <div class="result-note">
-            <strong>Account-scoped synchronization</strong><p>Quiz evidence and retries stay tied to the account that owns them.</p>
-          </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>Event ingestion, transaction lifecycle, and parent-report tests were inspected together to trace data ownership from upload through reporting.</p><dl><dt><code>backend/app/services/sync_service.py</code></dt><dd>Uses student, device, and event key to detect duplicates and retains the original accepted payload.</dd><dt><code>backend/app/db/session.py</code></dt><dd>Dispatches scheduled aggregation after commit succeeds and clears scheduled work on rollback. Enqueue failures after commit are logged; this is not a transactional outbox.</dd><dt><code>backend/tests/test_sync_event_ingestion.py</code></dt><dd>Checks the same key across different students and devices, changed retry payloads, duplicate-only batches, and forced commit failures without aggregation.</dd><dt><code>backend/tests/test_parent_report_vocab_v2.py</code></dt><dd>Checks authorization withdrawal and verifies that parent reports omit answered-item IDs, incorrect-item IDs, and personal vocabulary text.</dd></dl><p class="evidence-boundary">The reviewed reports expose aggregated study information. Personal-word changes do not count as report activity. Durable queue delivery is not established by the local checks.</p></details>
+            <strong>Quiz history stays with the right student</strong><p>The app can retry a submission or restore answers on another device without mixing up students’ records.</p>
+          </div><details class="implementation-evidence" id="implementation-evidence"><summary>Source and test references</summary><p>I traced each student’s data from upload to the parent report, checking event handling, transactions, and report tests along the way.</p><dl><dt><code>backend/app/services/sync_service.py</code></dt><dd>Uses student, device, and event key to detect duplicates and retains the original accepted payload.</dd><dt><code>backend/app/db/session.py</code></dt><dd>Queues work after a successful commit and clears it on rollback. If the queue rejects a job, the server logs the failure. There’s no transactional outbox.</dd><dt><code>backend/tests/test_sync_event_ingestion.py</code></dt><dd>Checks the same key across different students and devices, changed retry payloads, duplicate-only batches, and forced commit failures without aggregation.</dd><dt><code>backend/tests/test_parent_report_vocab_v2.py</code></dt><dd>Checks authorization withdrawal and verifies that parent reports omit answered-item IDs, incorrect-item IDs, and personal vocabulary text.</dd></dl><p class="evidence-boundary">Reports show study totals and exclude edits to a student’s vocabulary list. The local tests didn’t cover whether queued jobs survive a restart.</p></details>
         </section><section class="related-engineering" id="related-engineering">
     <h2>Related engineering notes</h2>
     <details class="engineering-note" id="event-ingestion">
       <summary><h3>Counting each study event once</h3></summary>
       <dl>
-        <dt>Situation</dt><dd>Offline retries can duplicate study events, replace earlier evidence, or suppress a legitimate submission from another device.</dd>
-        <dt>Decision</dt><dd>Scope uniqueness to the authenticated student, device, and event key. Preserve the original payload on replay. Trigger aggregation only after the database transaction commits.</dd>
-        <dt>Check</dt><dd>Repository tests cover matching keys across accounts and devices, modified replay payloads, duplicate-only batches, and forced rollback. Rollback must not dispatch aggregation. Recorded local checks used an in-memory queue.</dd>
+        <dt>Situation</dt><dd>When a device reconnects, resending a quiz could duplicate the result, overwrite earlier answers, or hide a valid submission from another device.</dd>
+        <dt>Decision</dt><dd>I identify each submission by student, device, and event key. A retry leaves the original answers intact. The server updates the totals only after the transaction commits.</dd>
+        <dt>What I checked</dt><dd>I tested key reuse across accounts and devices, changed answers, and batches of duplicates. I also forced a rollback and checked that it queued no work. The local tests used an in-memory queue.</dd>
       </dl>
     </details><details class="engineering-note" id="report-authorization">
       <summary><h3>Who can read a student’s report?</h3></summary>
       <dl>
         <dt>Situation</dt><dd>A subscription must not grant access to an unrelated student’s learning history.</dd>
-        <dt>Decision</dt><dd>Check the authenticated parent’s active child relationship before resolving the CHILD_REPORTS entitlement. Access requires both the relationship and the feature; neither is sufficient on its own.</dd>
-        <dt>Check</dt><dd>Tests cover a linked parent with the feature, a linked parent without it, and an unrelated subscriber. Further cases verify subscription expiry and the removal of entitlement sources after unlinking.</dd>
+        <dt>Decision</dt><dd>I first check that the signed-in parent has an active link to the student. Then I check for the CHILD_REPORTS permission. The parent needs both to read the report.</dd>
+        <dt>What I checked</dt><dd>Tests cover a linked parent with the feature, a linked parent without it, and an unrelated subscriber. Further cases verify subscription expiry and the removal of entitlement sources after unlinking.</dd>
       </dl>
     </details><details class="engineering-note" id="account-deletion">
       <summary><h3>Deleting a parent account while keeping the child’s account</h3></summary>
       <dl>
-        <dt>Situation</dt><dd>Deleting a parent account must remove its access without deleting the linked child’s account or leaving usable credentials behind.</dd>
-        <dt>Decision</dt><dd>Require authentication and an active refresh token owned by the same account. Delete the account’s tokens and family links through database relationships. Retain only the role in the anonymized deletion audit.</dd>
-        <dt>Check</dt><dd>Tests reject a mismatched token, preserve the child account, reject old access and refresh tokens, and permit registration with the freed email address.</dd>
+        <dt>Situation</dt><dd>When a parent deletes their account, the child should keep theirs and the parent’s credentials should stop working.</dd>
+        <dt>Decision</dt><dd>I require the parent to sign in and present a valid refresh token for the same account. Deleting the account removes its tokens and family links. The anonymized audit log retains only the account’s role.</dd>
+        <dt>What I checked</dt><dd>Tests reject a mismatched token, preserve the child account, reject old access and refresh tokens, and permit registration with the freed email address.</dd>
       </dl>
     </details>
   </section><section id="boundary" class="case-section">

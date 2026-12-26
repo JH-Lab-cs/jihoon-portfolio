@@ -176,11 +176,17 @@ function notes(locale) {
       <a class="text-link" href="${href('projects')}">${c.allWork} ${icon.arr}</a>
     </div>
     <div class="note-links" aria-labelledby="notes-title">
-      ${highlights.map((item) => `<a id="topic-${item.slug}" href="${href(item.slug)}" data-note="note-${item.slug}">
-        <span class="note-name">${escapeHtml(findProject(item.slug).name)}</span>
-        <strong>${escapeHtml(item[locale].metric)}</strong>
-        <span class="note-label">${escapeHtml(item[locale].label)}</span>
-      </a>`).join('')}
+      ${highlights.map((item) => {
+        const project = findProject(item.slug);
+        return `<a id="topic-${item.slug}" href="${href(item.slug)}" data-note="note-${item.slug}">
+          <span class="note-title">
+            <span class="note-name">${escapeHtml(project.name)}</span>
+            <span class="note-type">${escapeHtml(project[locale].category)}</span>
+          </span>
+          <strong>${escapeHtml(item[locale].metric)}</strong>
+          <span class="note-label">${escapeHtml(item[locale].label)}</span>
+        </a>`;
+      }).join('')}
     </div>
     ${highlights.map((item, index) => {
       const { slug, anchor } = item;
@@ -301,7 +307,7 @@ export function renderProjects(locale) {
         return `<article class="project-card">
           <a class="project-link" href="${href(project.slug)}">
             <div class="identity">
-              <p class="meta">${String(index + 1).padStart(2, '0')} / ${escapeHtml(project.category)}</p>
+              <p class="meta">${String(index + 1).padStart(2, '0')} / ${escapeHtml(project[locale].category)}</p>
               <h3>${escapeHtml(project.name)}</h3>
               <p class="status">${escapeHtml(project[locale].status)}</p>
               ${projectLanguages(locale, project)}
@@ -309,7 +315,7 @@ export function renderProjects(locale) {
             <div class="project-copy">
               <h4>${escapeHtml(product.title)}</h4>
               <p>${escapeHtml(product.summary)}</p>
-              ${proof ? `<p class="list-result"><strong>${escapeHtml(proof.metric)}</strong> · ${escapeHtml(proof.label)}</p>` : ''}
+              ${proof ? `<p class="list-result"><strong>${escapeHtml(proof.metric)}</strong> <span>${escapeHtml(proof.label)}</span></p>` : ''}
               <ul class="project-features">${product.workflow.map((item) => `<li>${escapeHtml(item.title)}</li>`).join('')}</ul>
             </div>
             ${icon.arr}
@@ -406,7 +412,7 @@ export function renderProject(locale, project) {
       <a class="breadcrumb" href="${href('projects')}">${icon.arr} ${c.returnWork}</a>
       <section class="case-heading${cover ? ' with-cover' : ''}">
         <div class="case-lead">
-          <p class="kicker">${escapeHtml(project.category)}</p>
+          <p class="kicker">${escapeHtml(p.category)}</p>
           <h1>${escapeHtml(project.name)}</h1>
           <p class="case-product-title">${escapeHtml(product.title)}</p>
           <p class="case-summary">${escapeHtml(product.summary)}</p>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. These are the performance limits and failure cases I worked through.">
+  <meta name="description" content="I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. Here’s how I tackled performance bottlenecks and handled failures in each project.">
   <meta name="theme-color" content="#171823">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../ko/projects/index.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=609a080ab691">
-  <script src="../script.js?v=609a080ab691" defer></script>
+  <link rel="stylesheet" href="../style.css?v=045566a0ee6e">
+  <script src="../script.js?v=045566a0ee6e" defer></script>
 </head>
 <body id="top" data-page="projects">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,22 +29,22 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="page-heading container">
-      <h1>Projects<span>.</span></h1><p>I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. These are the performance limits and failure cases I worked through.</p>
+      <h1>Projects<span>.</span></h1><p>I build games with Unity and C#, desktop tools with Rust, and backends for mobile apps. Here’s how I tackled performance bottlenecks and handled failures in each project.</p>
     </section>
     <section class="all-projects container" aria-label="All projects">
       <h2 class="sr-only">All projects</h2>
       <article class="project-card">
           <a class="project-link" href="pack-job/index.html">
             <div class="identity">
-              <p class="meta">01 / CO-OP GAME</p>
+              <p class="meta">01 / Co-op game</p>
               <h3>PACK JOB</h3>
               <p class="status">In development</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">C#</small></span>
             </div>
             <div class="project-copy">
               <h4>A co-op cleanup game with a hungry mimic</h4>
-              <p>In this first-person game for one to four players, the mimic on your shoulder can swallow loot or carry a teammate back to the boat.</p>
-              <p class="list-result"><strong>1,128 → 1,024 B</strong> · 4-player update · 1,392 tiles</p>
+              <p>In this first-person game for one to four players, you clean up dangerous sites and escape by boat. The mimic on your shoulder can swallow loot or carry a teammate to safety.</p>
+              <p class="list-result"><strong>1,128 → 1,024 B</strong> <span>Met the 1,024-byte packet limit</span></p>
               <ul class="project-features"><li>Scrub the floor</li><li>Carry cargo or a teammate</li><li>Get back in 20 seconds</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
@@ -52,46 +52,46 @@
         </article><article class="project-card">
           <a class="project-link" href="forma/index.html">
             <div class="identity">
-              <p class="meta">02 / DESKTOP APP</p>
+              <p class="meta">02 / File converter</p>
               <h3>Formelt</h3>
               <p class="status">Personal build</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">Rust</small></span>
             </div>
             <div class="project-copy">
-              <h4>A local converter for images, video, audio, and documents</h4>
-              <p>I built Formelt (formerly Forma) to convert photos without uploading them. Version 1.3.2 adds PDF page selection and two-pass MP4 encoding for a target file size.</p>
-              <p class="list-result"><strong>369.5 → 344.8 MiB</strong> · Peak memory in 4K encoding</p>
-              <ul class="project-features"><li>Add a mixed folder</li><li>Check individual files</li><li>Save a new copy</li></ul>
+              <h4>Convert images, video, audio, and documents on your computer</h4>
+              <p>I built Formelt (formerly Forma) to convert photos without uploading them. In version 1.3.2, you can choose which PDF pages to convert and use two-pass encoding to target a specific MP4 file size.</p>
+              <p class="list-result"><strong>369.5 → 344.8 MiB</strong> <span>Peak memory in 4K encoding</span></p>
+              <ul class="project-features"><li>Add a folder</li><li>Adjust file settings</li><li>Save a new copy</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
         </article><article class="project-card">
           <a class="project-link" href="placia/index.html">
             <div class="identity">
-              <p class="meta">03 / TRAVEL &amp; PRIVACY</p>
+              <p class="meta">03 / Travel journal</p>
               <h3>Placia</h3>
               <p class="status">In development</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">Swift · Kotlin · TypeScript</small></span>
             </div>
             <div class="project-copy">
               <h4>A travel journal that links photos to places</h4>
-              <p>Plan a trip, track spending, and revisit photos by location. Travel records stay on your device.</p>
-              <p class="list-result"><strong>12 requests → 1 session</strong> · Simultaneous sign-in retries</p>
-              <ul class="project-features"><li>Organize photos</li><li>Plan a trip</li><li>Keep a personal record</li></ul>
+              <p>Plan a trip, track expenses, and browse photos by location. Your travel records stay on your device.</p>
+              <p class="list-result"><strong>12 requests → 1 session</strong> <span>Concurrent sign-in requests</span></p>
+              <ul class="project-features"><li>Organize photos</li><li>Plan a trip</li><li>Revisit a trip</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
         </article><article class="project-card">
           <a class="project-link" href="resol-routine/index.html">
             <div class="identity">
-              <p class="meta">04 / LEARNING &amp; SYNC</p>
+              <p class="meta">04 / English learning app</p>
               <h3>Resol Routine</h3>
               <p class="status">In development</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">Dart · Python</small></span>
             </div>
             <div class="project-copy">
-              <h4>Daily English practice with a clearer view of progress.</h4>
-              <p>A listening and reading app for Korean secondary-school learners, connecting vocabulary review and quiz history with parent reports.</p>
+              <h4>Daily English practice and progress reports</h4>
+              <p>I built this app for middle and high school students in Korea to practice listening and reading, review vocabulary, and see how they did on quizzes.</p>
               <ul class="project-features"><li>Practice each day</li><li>Review vocabulary</li><li>Follow progress</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
@@ -99,29 +99,29 @@
         </article><article class="project-card">
           <a class="project-link" href="whiskory/index.html">
             <div class="identity">
-              <p class="meta">05 / WEB &amp; MOBILE</p>
+              <p class="meta">05 / Whiskey journal</p>
               <h3>Whiskory</h3>
               <p class="status">In development</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">TypeScript</small></span>
             </div>
             <div class="project-copy">
-              <h4>A personal whiskey collection and tasting journal.</h4>
-              <p>Keep track of your bottles, record tasting notes, explore recommendations, and choose what to share across web and mobile.</p>
-              <ul class="project-features"><li>Manage a collection</li><li>Record your taste</li><li>Choose what to share</li></ul>
+              <h4>A whiskey collection and tasting journal</h4>
+              <p>Track the bottles you own, write tasting notes, and find whiskeys to try next. You choose which entries to share.</p>
+              <ul class="project-features"><li>Manage a collection</li><li>Write tasting notes</li><li>Choose what to share</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
         </article><article class="project-card">
           <a class="project-link" href="folder-preview/index.html">
             <div class="identity">
-              <p class="meta">06 / WINDOWS UTILITY</p>
+              <p class="meta">06 / Windows utility</p>
               <h3>folder preview</h3>
               <p class="status">Personal build</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">Rust</small></span>
             </div>
             <div class="project-copy">
-              <h4>Press Space to look inside a file or folder.</h4>
-              <p>A Windows utility that previews the current File Explorer selection in a temporary window. Move between files, inspect a folder, then return to your selection.</p>
+              <h4>Preview files and folders with the space bar</h4>
+              <p>Press Space in Windows File Explorer to preview a file or browse a folder. Close the preview to pick up where you left off.</p>
               <ul class="project-features"><li>Select an item</li><li>Browse in place</li><li>Return to Explorer</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
@@ -129,13 +129,13 @@
         </article><article class="project-card">
           <a class="project-link" href="forma-photo/index.html">
             <div class="identity">
-              <p class="meta">07 / IMAGE EDITOR</p>
+              <p class="meta">07 / Image editor</p>
               <h3>Forma Photo</h3>
               <p class="status">Personal build</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">Rust</small></span>
             </div>
             <div class="project-copy">
-              <h4>Cut a sprite sheet into game-ready images.</h4>
+              <h4>Split a sprite sheet into individual images</h4>
               <p>I wanted to edit one item on a sheet without disturbing the rest. I added a game image panel to PhotoCraft so I could split the sheet into layers or export individual PNGs with their original positions.</p>
               <ul class="project-features"><li>Choose a grid</li><li>Edit one item</li><li>Export PNGs</li></ul>
             </div>
@@ -144,28 +144,28 @@
         </article><article class="project-card">
           <a class="project-link" href="forma-slides/index.html">
             <div class="identity">
-              <p class="meta">08 / PRESENTATION EDITOR</p>
+              <p class="meta">08 / Presentation editor</p>
               <h3>Forma Slides</h3>
               <p class="status">Personal build</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">Rust</small></span>
             </div>
             <div class="project-copy">
-              <h4>Rehearse a pitch without leaving the slide editor.</h4>
-              <p>When I move slides around, I need the script to follow. I added a rehearsal panel to DeckCraft that spots missing notes, estimates speaking time and saves the script in presentation order.</p>
-              <ul class="project-features"><li>Start with a pitch</li><li>Check the talk</li><li>Take the script</li></ul>
+              <h4>Rehearse a pitch in the slide editor</h4>
+              <p>When I reorder slides, I want my script to follow. I added a rehearsal panel to DeckCraft that flags missing notes, estimates speaking time, and saves the script in slide order.</p>
+              <ul class="project-features"><li>Start with a pitch</li><li>Review your notes</li><li>Export your script</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
         </article><article class="project-card">
           <a class="project-link" href="forma-write/index.html">
             <div class="identity">
-              <p class="meta">09 / DOCUMENT EDITOR</p>
+              <p class="meta">09 / Document editor</p>
               <h3>Forma Write</h3>
               <p class="status">Personal build</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">Rust</small></span>
             </div>
             <div class="project-copy">
-              <h4>Turn a dialogue draft into game data.</h4>
+              <h4>Turn a dialogue script into game data</h4>
               <p>Copying lines from a script into a second file makes it easy to mix up speakers or reuse an ID. I added a manuscript panel to WordCraft that checks dialogue as I write and exports it to JSON.</p>
               <ul class="project-features"><li>Write the scene</li><li>Fix issues in place</li><li>Export in order</li></ul>
             </div>
@@ -174,29 +174,29 @@
         </article><article class="project-card">
           <a class="project-link" href="quant-research/index.html">
             <div class="identity">
-              <p class="meta">10 / DATA &amp; VERIFICATION</p>
+              <p class="meta">10 / Financial data tool</p>
               <h3>Quant Research</h3>
               <p class="status">Research prototype</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">Python</small></span>
             </div>
             <div class="project-copy">
-              <h4>Financial filings prepared for systematic research.</h4>
-              <p>An offline research pipeline that validates SEC filing packages and extracts XBRL facts, units, and reporting periods.</p>
-              <ul class="project-features"><li>Prepare filings</li><li>Extract financial data</li><li>Preserve research inputs</li></ul>
+              <h4>An offline tool for analyzing SEC filings</h4>
+              <p>I built a tool that checks SEC filings and extracts financial figures from XBRL along with their units and reporting periods.</p>
+              <ul class="project-features"><li>Prepare filings</li><li>Extract financial data</li><li>Keep the sources</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>
           </a>
         </article><article class="project-card">
           <a class="project-link" href="resol-math/index.html">
             <div class="identity">
-              <p class="meta">11 / ARCHIVED EXPLORATION</p>
+              <p class="meta">11 / Math learning app</p>
               <h3>Resol App — Math</h3>
               <p class="status">Archived</p>
               <span class="language-line"><span class="language-label">Languages used</span><small class="project-languages">Dart · Python</small></span>
             </div>
             <div class="project-copy">
-              <h4>A photo-based math learning prototype.</h4>
-              <p>An archived Flutter app exploring problem capture, additional input, and result review, with useful workflows preserved for later adaptation.</p>
+              <h4>A math app that starts with a photo</h4>
+              <p>I built a Flutter prototype that lets students photograph a math problem, add details, and review the result on screen.</p>
               <ul class="project-features"><li>Capture a problem</li><li>Add context</li><li>Review a result</li></ul>
             </div>
             <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg>

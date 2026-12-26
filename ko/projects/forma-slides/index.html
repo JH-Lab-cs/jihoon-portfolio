@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="../../../projects/forma-slides/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../style.css?v=609a080ab691">
-  <script src="../../../script.js?v=609a080ab691" defer></script>
+  <link rel="stylesheet" href="../../../style.css?v=045566a0ee6e">
+  <script src="../../../script.js?v=045566a0ee6e" defer></script>
 </head>
 <body id="top" data-page="forma-slides">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -32,7 +32,7 @@
       <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> 전체 프로젝트로</a>
       <section class="case-heading with-cover">
         <div class="case-lead">
-          <p class="kicker">PRESENTATION EDITOR</p>
+          <p class="kicker">프레젠테이션 편집기</p>
           <h1>Forma Slides</h1>
           <p class="case-product-title">슬라이드를 고치며 발표 대본까지 점검하기</p>
           <p class="case-summary">게임 기획 발표를 준비하다 슬라이드 순서를 바꾸면 따로 적어 둔 대본도 다시 맞춰야 합니다. 발표자 노트를 그대로 대본으로 쓸 수 있도록 DeckCraft에 발표 점검 패널을 추가했습니다.</p>
@@ -59,12 +59,12 @@
             <div><dt>기반 프로젝트</dt><dd>DeckCraft 0.20.0</dd></div>
           </dl>
           <nav class="case-toc" aria-label="이 페이지에서">
-            <a href="#overview">프로젝트 개요</a><a href="#product-screens">실제 화면</a><a href="#engineering">기술 사례</a><a href="#implementation">구현 방식</a><a href="#verification">검증 결과</a><a href="#boundary">확인한 범위와 한계</a>
+            <a href="#overview">프로젝트 개요</a><a href="#product-screens">실제 화면</a><a href="#engineering">기술 사례</a><a href="#implementation">구현 방식</a><a href="#verification">검증 결과</a><a href="#boundary">검증 범위</a>
           </nav>
         </div>
       </aside>
       <article class="case-article">
-        <section id="overview" class="case-section product-overview"><h2>프로젝트 개요</h2><p>DeckCraft 0.20.0의 Rust 편집기와 PPTX 입출력을 기반으로 한글 서식과 발표 점검 기능을 만들었습니다. 게임의 첫 선택과 플레이 테스트 질문을 담은 다섯 장짜리 예제도 직접 편집할 수 있습니다.</p><h3>사용 흐름</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>기획 발표 열기</h4><p>게임 기획 발표 서식에서 그림과 문장을 내 게임에 맞게 바꿉니다. 각 장에서 할 말은 발표자 노트에 씁니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>비어 있는 장 찾기</h4><p>제목이나 노트가 빠진 장으로 바로 이동합니다. 분당 낭독 글자 수를 조절하면 전체 예상 시간이 바뀝니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>대본 가져가기</h4><p>숨긴 장을 제외하고 현재 순서대로 대본을 복사하거나 새 TXT 파일로 저장합니다.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>실제 화면</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../../assets/screens/forma-slides.png" target="_blank" rel="noopener" aria-label="기획 발표 다섯 장을 한눈에 점검 — 원본 이미지 보기"><img src="../../../assets/screens/forma-slides.png" width="1380" height="900" alt="Forma Slides에서 게임 기획 발표를 열고 오른쪽 패널에 노트 193자와 낭독 시간 39초를 표시한 모습." loading="lazy" decoding="async"></a><figcaption><strong>기획 발표 다섯 장을 한눈에 점검</strong><p>다섯 장의 제목과 노트를 모두 채웠습니다. 분당 300자로 읽으면 대본 193자의 예상 낭독 시간은 39초입니다.</p></figcaption></figure></div></section>
+        <section id="overview" class="case-section product-overview"><h2>프로젝트 개요</h2><p>DeckCraft 0.20.0의 Rust 편집기와 PPTX 입출력을 기반으로 한글 서식과 발표 점검 기능을 만들었습니다. 게임의 첫 선택과 플레이 테스트 질문을 담은 다섯 장짜리 예제도 직접 편집할 수 있습니다.</p><h3>사용 방법</h3><ol class="product-workflow"><li><span aria-hidden="true">01</span><div><h4>기획 발표 열기</h4><p>게임 기획 발표 서식에서 그림과 문장을 내 게임에 맞게 바꿉니다. 각 장에서 할 말은 발표자 노트에 씁니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>빠진 제목과 노트 찾기</h4><p>제목이나 노트가 빠진 장으로 바로 이동합니다. 분당 낭독 글자 수를 조절하면 전체 예상 시간이 바뀝니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>대본 가져가기</h4><p>숨긴 장을 제외하고 현재 순서대로 대본을 복사하거나 새 TXT 파일로 저장합니다.</p></div></li></ol></section><section class="product-screens case-section" id="product-screens"><h2>실제 화면</h2><div class="screen-gallery screen-gallery-wide"><figure><a class="screen-image-link" href="../../../assets/screens/forma-slides.png" target="_blank" rel="noopener" aria-label="기획 발표 다섯 장을 한눈에 점검 — 원본 이미지 보기"><img src="../../../assets/screens/forma-slides.png" width="1380" height="900" alt="Forma Slides에서 게임 기획 발표를 열고 오른쪽 패널에 노트 193자와 낭독 시간 39초를 표시한 모습." loading="lazy" decoding="async"></a><figcaption><strong>기획 발표 다섯 장을 한눈에 점검</strong><p>다섯 장의 제목과 노트를 모두 채웠습니다. 분당 300자로 읽으면 대본 193자의 예상 낭독 시간은 39초입니다.</p></figcaption></figure></div></section>
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="Forma Slides — 프로젝트 보기">Forma Slides <span aria-hidden="true">↑</span></a> / 개발 노트</p>
           <h2>노트 한 줄을 고칠 때 100장을 다시 읽지 않으려면</h2>
@@ -93,7 +93,7 @@
           <p>문서가 바뀌면 현재 순서로 슬라이드를 순회합니다. 같은 위치에 같은 슬라이드가 남아 있으면 저장한 요약을 쓰고, 달라진 장만 제목과 노트를 다시 읽습니다. 숨기지 않은 장의 글자 수를 합산하고 화면에 보이는 목록만 그립니다.</p>
           <details class="implementation-walkthrough" id="execution-flow"><summary>처리 순서와 예외 상황 보기</summary><div class="invariant-note"><h3>지켜야 할 조건</h3><p>예상 시간, 누락 목록, 내보낸 대본이 같은 발표 순서와 숨김 설정을 따라야 합니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>문서와 수정 번호 확인</h4><p>다른 발표 파일의 수정 번호가 우연히 같아도 섞이지 않게 문서 식별자를 함께 확인합니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>변경 없는 행 재사용</h4><p>해당 위치에 저장해 둔 약한 참조와 현재 슬라이드를 대조합니다. 같으면 짧은 제목과 글자 수를 재사용합니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>발표 시간 계산</h4><p>보이는 장의 노트에서 공백을 뺀 글자 수에 60을 곱하고 분당 낭독 글자 수로 나눈 뒤 초 단위로 올림합니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>현재 순서대로 저장</h4><p>복사하거나 내보낼 때 현재 발표 파일을 읽습니다. 원래 장 번호를 유지한 채 보이는 장의 제목과 노트를 순서대로 담습니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">슬라이드를 숨겼을 때</th><td>예상 시간과 노트 누락 검사, 대본에서 모두 제외합니다.</td></tr><tr><th scope="row">발표할 장의 제목이 비었을 때</th><td>점검 목록에 표시하고 누르면 바로 그 장으로 이동합니다.</td></tr><tr><th scope="row">기존 파일 이름으로 저장할 때</th><td>원래 파일을 그대로 두고 다른 이름을 선택하도록 안내합니다.</td></tr></tbody></table></div><p class="walkthrough-scope">낭독 속도는 분당 120~600자 사이에서 바꿀 수 있습니다. 속도만 바꾸면 기존 글자 수로 시간을 다시 계산합니다.</p></details>
         </section><section id="tradeoff" class="case-section">
-          <h2>얻은 것과 감수한 것</h2>
+          <h2>장점과 한계</h2>
           <p>순서를 크게 바꾸면 여러 장을 다시 검사하고, 합계를 구할 때는 전체 목록을 순회합니다. 대신 대본 전문을 한 벌 더 보관할 필요가 없습니다. 전체 텍스트는 복사하거나 저장할 때 만듭니다.</p>
         </section><section id="verification" class="case-section">
           <h2>검증 결과</h2>
@@ -102,7 +102,7 @@
             <strong>다섯 장의 제목과 노트가 모두 일치</strong><p>별도 판독기에서 예제의 도형 88개를 확인했습니다. 예제를 반복해 만든 도형 1,760개짜리 파일도 열렸고, 대본을 같은 이름으로 재저장하려 할 때 기존 파일이 보존됐습니다.</p>
           </div><details class="implementation-evidence" id="implementation-evidence"><summary>구현과 테스트 근거</summary><p>DeckCraft 0.20.0에 추가한 기능을 예제 발표의 원본 노트와 내보낸 대본으로 확인했습니다.</p><dl><dt><code>crates/ui-egui/src/rehearsal.rs</code></dt><dd>바뀌지 않은 장의 요약을 재사용하고 숨긴 장을 대본과 시간 계산에서 제외합니다.</dd><dt><code>crates/engine/src/templates/personal.rs</code></dt><dd>다섯 장의 게임 기획 발표를 포함한 편집용 서식을 만듭니다.</dd><dt><code>Studio/tests/office_read.py · Studio/tests/slides_load.py</code></dt><dd>별도 판독기로 발표 자료를 읽고 슬라이드를 반복한 장문 예제를 만듭니다.</dd></dl><p class="evidence-boundary">2026년 12월 20일 Apple Silicon Mac에서 예제 발표와 반복본을 확인했습니다.</p></details>
         </section><section id="boundary" class="case-section">
-          <h2>확인한 범위와 한계</h2>
+          <h2>검증 범위</h2>
           <p>예상 시간은 글자 수를 기준으로 계산합니다. 멈춤이나 시연, 질의응답 시간은 포함하지 않습니다. 편집기와 python-pptx, LibreOffice에서 예제를 확인했고 PowerPoint에서 직접 편집하는 과정은 검증하지 않았습니다.</p>
         </section>
       </article>
