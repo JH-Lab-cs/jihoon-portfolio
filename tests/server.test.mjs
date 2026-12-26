@@ -77,6 +77,10 @@ test('HTTP delivery serves both languages and enforces static-file boundaries', 
     assert.equal(image.headers.get('content-type'), type);
     assert.ok((await image.arrayBuffer()).byteLength > 1000);
   }
+  const log = await get('/assets/formelt-1.3.2-mp4.csv');
+  assert.equal(log.status, 200);
+  assert.match(log.headers.get('content-type'), /^text\/csv/);
+  assert.equal((await log.text()).trim().split(/\r?\n/).length, 37);
   const clip = '/assets/pack-job-play.mp4';
   const video = await get(clip, { method: 'HEAD' });
   assert.equal(video.status, 200);

@@ -1,4 +1,5 @@
-import { sprite, gameplay } from '../content/media.mjs';
+import { readFileSync } from 'node:fs';
+import { sprite, gameplay, mp4Trials } from '../content/media.mjs';
 import { copy } from '../content/site.mjs';
 
 /** @typedef {'en'|'ko'} Locale */
@@ -58,6 +59,47 @@ export function gameplayFigure(locale, asset) {
       <p id="clip-description">${c.videoCaption}</p>
     </figcaption>
   </figure>`;
+}
+
+// The public log starts with three integer columns, one line per completed conversion.
+const measurements = readFileSync(new URL(`../${mp4Trials}`, import.meta.url), 'utf8').trim().split(/\r?\n/);
+if (!measurements.shift()?.startsWith('height,cap_bytes,output_bytes,')) throw new Error('Unexpected MP4 trial columns');
+/** @type {Map<string, {height: number, limit: number, largest: number}>} */
+const sizeResults = new Map();
+for (const row of measurements) {
+  const [height, limit, bytes] = row.split(',', 3).map(Number);
+  if (![height, limit, bytes].every(n => Number.isSafeInteger(n) && n > 0) || bytes >= limit) {
+    throw new Error('Check the MP4 size results before publishing');
+  }
+  const key = `${height}-${limit}`;
+  sizeResults.set(key, { height, limit, largest: Math.max(bytes, sizeResults.get(key)?.largest ?? 0) });
+}
+
+/** @param {Locale} locale @param {string} csv */
+export function fileSizeStudy(locale, csv) {
+  const ko = locale === 'ko';
+  const format = new Intl.NumberFormat(ko ? 'ko-KR' : 'en-US');
+  return `<h3 id="file-size">${ko ? 'MP4 변환 36회 모두 용량 제한을 지켰습니다' : 'All 36 MP4s came in under their size limits'}</h3>
+    <p>${ko
+      ? '합성 영상 6개로 테스트했습니다. 10초짜리 1080p 영상 두 개에 1&nbsp;MB 상한을 적용했을 때 가장 큰 파일은 978,662바이트였습니다. 36회 모두 변환 전후 원본의 SHA-256 해시가 일치했습니다.'
+      : 'I tested six synthetic clips. With a 1&nbsp;MB limit on the two 10-second 1080p clips, the largest file was 978,662 bytes. The source file’s SHA-256 hash stayed the same after every conversion.'}</p>
+    <details id="mp4-limits" class="study">
+      <summary>${ko ? '용량별 결과와 측정 방법' : 'How I tested the size limits'}</summary>
+      <table class="bench">
+        <caption>${ko ? '영상 2개를 3회씩 변환해 가장 큰 파일의 용량을 표시했습니다.' : 'Largest output in each group of six runs (two clips, three runs each)'}</caption>
+        <thead><tr><th scope="col">${ko ? '해상도' : 'Input'}</th><th scope="col">${ko ? '상한' : 'Limit'}</th><th scope="col">${ko ? '최대 용량' : 'Largest file'}</th></tr></thead>
+        <tbody>${Array.from(sizeResults.values(), ({height, limit, largest}) =>
+          `<tr><th scope="row">${height}p</th><td>${format.format(limit / 1000)} kB</td><td>${format.format(largest)} B</td></tr>`).join('')}
+        </tbody>
+      </table>
+      <p>${ko
+        ? '2026년 12월 26일, M4 Mac(16&nbsp;GB, macOS 27.0.1)에서 Formelt 1.3.2의 변환 도구를 직접 실행했습니다. 합성 영상 6개(270p 5초, 720p 8초, 1080p 10초)에 각각 두 가지 상한을 적용해 2패스로 3회씩 변환했습니다. 1&nbsp;kB는 1,000바이트입니다.'
+        : 'On December 26, 2026, I ran the Formelt 1.3.2 conversion worker on an M4 Mac (16&nbsp;GB, macOS 27.0.1). I used six synthetic clips (5 seconds at 270p, 8 at 720p and 10 at 1080p). I tested two limits per clip, with three two-pass encodes per limit. One kB equals 1,000 bytes.'}</p>
+      <p>${ko
+        ? '모든 출력 파일의 프레임 수와 재생 시간이 원본과 같았고, 오디오를 디코딩해 무음이 아닌 것도 확인했습니다. 화질과 음질은 평가하지 않았습니다. CSV에는 변환 프로세스가 시작해서 종료될 때까지 걸린 시간을 기록했습니다.'
+        : 'Every output matched its source in frame count and duration. I also decoded the audio and checked for a nonzero signal. I didn’t rate picture or sound quality. The CSV records elapsed time from worker launch to exit.'}</p>
+      <div class="case-meta"><a class="text-link" href="${csv}" download>${ko ? '36회 측정 기록 받기 (CSV)' : 'Download results (CSV)'} <span aria-hidden="true">↓</span></a></div>
+    </details>`;
 }
 
 /** @param {Locale} locale */

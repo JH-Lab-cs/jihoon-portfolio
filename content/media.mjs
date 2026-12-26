@@ -161,8 +161,10 @@ export const sprite = 'assets/forma-sprite.png';
 
 export const gameplay = { poster: 'assets/pack-job-g5-main.png', src: 'assets/pack-job-play.mp4' };
 
+export const mp4Trials = 'assets/formelt-1.3.2-mp4.csv';
+
 export const publicAssets = [
-  gameplay.poster, gameplay.src,
+  gameplay.poster, gameplay.src, mp4Trials,
   'style.css', 'script.js', 'assets/favicon.svg', desk.src, desk.mimic.src,
   ...covers.map((cover) => cover.src),
   ...editors.map((editor) => editor.src), sprite,

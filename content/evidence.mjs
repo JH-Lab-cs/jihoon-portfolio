@@ -49,32 +49,32 @@ export const implementationEvidence = [
   {
     "project": "forma",
     "en": {
-      "context": "I checked the two-pass settings and the tests for output size, duration, and audio.",
+      "context": "I checked how Formelt splits the available space between video and audio, then tested the two-pass encoder in the packaged Mac app.",
       "references": [
         {
           "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
           "detail": "The app saves settings without source paths or queue entries. The bundled media helper is built with networking disabled."
         },
         {
-          "path": "src/media/two_pass.rs · packaging/smoke.py",
-          "detail": "Formelt 1.3.2 sets thread counts for both passes and checks the MP4 size limit, duration and audio."
+          "path": "src/size_limit.rs · src/media/two_pass.rs · packaging/smoke.py",
+          "detail": "Formelt sets a bitrate for each stream and checks the resulting MP4. If the file is too large, it can repeat the second pass at a lower bitrate."
         }
       ],
-      "boundary": "Formelt 1.3.2 · Memory test on December 21, 2026. Separate timing test on December 26."
+      "boundary": "Formelt 1.3.2 · Memory test on December 21, 2026. Separate timing and file size tests on December 26."
     },
     "ko": {
-      "context": "두 패스에 적용한 설정과 결과 파일의 용량, 재생 시간, 오디오를 검사하는 테스트를 확인했습니다.",
+      "context": "영상과 오디오에 용량을 배분하는 코드를 확인한 뒤, Mac용 앱에 포함된 2패스 인코더를 테스트했습니다.",
       "references": [
         {
           "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
           "detail": "원본 경로와 작업 목록을 설정에서 제외하고 미디어 도구의 네트워크 기능을 빌드 단계에서 끕니다."
         },
         {
-          "path": "src/media/two_pass.rs · packaging/smoke.py",
-          "detail": "Formelt 1.3.2의 두 패스에 적용한 스레드 설정과 MP4 용량, 재생 시간, 오디오 검사입니다."
+          "path": "src/size_limit.rs · src/media/two_pass.rs · packaging/smoke.py",
+          "detail": "영상과 오디오의 비트레이트를 정하고 변환한 MP4를 검사합니다. 용량을 초과하면 비트레이트를 낮춰 두 번째 패스만 다시 실행할 수 있습니다."
         }
       ],
-      "boundary": "Formelt 1.3.2로 2026년 12월 21일에 메모리를 측정하고 26일에 인코딩 시간을 별도로 측정했습니다."
+      "boundary": "Formelt 1.3.2로 2026년 12월 21일에 메모리를 측정하고 26일에 인코딩 시간과 파일 용량을 각각 별도로 측정했습니다."
     }
   },
   {

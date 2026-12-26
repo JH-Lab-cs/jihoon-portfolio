@@ -9,7 +9,7 @@ import { copy, contactEmail, github } from '../content/site.mjs';
 import { capabilities, investigations } from '../content/engineering.mjs';
 import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
-import { projectMedia, publicAssets } from '../content/media.mjs';
+import { projectMedia, publicAssets, mp4Trials } from '../content/media.mjs';
 import { highlights } from '../content/highlights.mjs';
 import { implementationEvidence, previewEvidence } from '../content/evidence.mjs';
 
@@ -1079,6 +1079,58 @@ test('Formelt links the current MP4 results and the earlier preview study to the
     const f = await uiFixture(locale, 'forma', '#preview-evidence');
     assert.ok(f.document.querySelector('#preview-evidence[open]'));
     assert.ok(f.document.querySelector('.language-switch a:not([hidden])').getAttribute('href').endsWith('#preview-evidence'));
+  }
+});
+
+test('Formelt file size claims match the six synthetic inputs and all 36 public measurements', async () => {
+  const csv = await readFile(new URL('../' + mp4Trials, import.meta.url), 'utf8');
+  const [header, ...lines] = csv.trim().split(/\r?\n/);
+  assert.equal(header, 'height,cap_bytes,output_bytes,order,repeat,pattern,width,fps,input_ms,input_bytes,input_frames,output_frames,output_ms,video_ms,audio_ms,audio_nonzero,source_unchanged,encode_ms');
+  assert.equal(lines.length, 36);
+  const groups = new Map();
+  const trials = new Set();
+  for (const [index, line] of lines.entries()) {
+    const values = line.split(',');
+    assert.equal(values.length, header.split(',').length);
+    for (const value of values) assert.match(value, /^(?:\d+(?:\.\d+)?|testsrc2?|True)$/);
+    const row = Object.fromEntries(header.split(',').map((key, i) => [key, values[i]]));
+    assert.equal(Number(row.order), index + 1);
+    assert.match(row.repeat, /^[123]$/);
+    assert.match(row.pattern, /^testsrc2?$/);
+    assert.equal(row.source_unchanged, 'True');
+    assert.equal(row.audio_nonzero, 'True');
+    assert.equal(row.input_frames, row.output_frames);
+    assert.equal(Number(row.input_frames), Number(row.fps) * Number(row.input_ms) / 1000);
+    for (const key of ['output_ms', 'video_ms', 'audio_ms']) assert.equal(row[key], row.input_ms);
+    assert.ok(Number(row.encode_ms) > 0);
+    assert.ok(Number(row.output_bytes) > 0 && Number(row.output_bytes) < Number(row.cap_bytes));
+    assert.ok(Number(row.cap_bytes) < Number(row.input_bytes));
+    const group = row.height + 'p/' + row.cap_bytes;
+    trials.add([group, row.pattern, row.repeat].join('/'));
+    groups.set(group, Math.max(groups.get(group) ?? 0, Number(row.output_bytes)));
+  }
+  assert.equal(trials.size, 36);
+  assert.equal(groups.size, 6);
+  assert.equal(groups.get('1080p/1000000'), 978662);
+  for (const locale of ['en', 'ko']) {
+    const doc = documents.get(pagePath(locale, 'forma'));
+    const detail = doc.querySelector('#verification details#mp4-limits');
+    assert.ok(!detail.hasAttribute('open'));
+    assert.match(doc.querySelector('#file-size').textContent, /36/);
+    assert.match(doc.querySelector('#file-size + p').textContent, /978,662.*SHA-256/);
+    assert.match(doc.querySelector('meta[property="og:description"]').content, /36/);
+    assert.match(documents.get(pagePath(locale, 'home')).querySelector('#note-forma .note-body').textContent, /36/);
+    assert.match(detail.textContent, /M4 Mac.*16\u00a0GB.*macOS 27\.0\.1/);
+    const url = new URL(detail.querySelector('a[download]').getAttribute('href'), 'https://portfolio.test/' + pagePath(locale, 'forma'));
+    assert.equal(url.pathname, '/' + mp4Trials);
+    const table = [...detail.querySelectorAll('tbody tr')].map(row => [...row.children].map(cell => cell.textContent));
+    assert.deepEqual(table, [...groups].map(([key, bytes]) => {
+      const [height, limit] = key.split('/');
+      return [height, (Number(limit) / 1000).toLocaleString('en-US') + ' kB', bytes.toLocaleString('en-US') + ' B'];
+    }));
+    const { document } = await uiFixture(locale, 'forma', '#mp4-limits');
+    assert.ok(document.querySelector('#mp4-limits[open]'));
+    assert.ok(document.querySelector('.language-switch a').getAttribute('href').endsWith('#mp4-limits'));
   }
 });
 

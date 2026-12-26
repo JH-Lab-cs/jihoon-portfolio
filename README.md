@@ -87,6 +87,17 @@ benchmarks. The current Formelt 1.3.2 study uses `#verification` and
 `#engineering` and uses `#preview-verification` and `#preview-evidence`.
 Keep each study's measurements, scope and references together.
 
+The file size check at `#mp4-limits` uses the [36-run measurement log](assets/formelt-1.3.2-mp4.csv).
+The Formelt 1.3.2 worker encoded FFmpeg testsrc and testsrc2 MOV clips with
+mono audio on an M4 Mac with 16 GB of memory and macOS 27.0.1. Each input
+had two size limits and three runs per limit. The table shows the largest
+MP4 per resolution and limit. File sizes are in decimal bytes. The CSV
+records elapsed milliseconds from starting the encode worker through exit.
+It excludes input inspection and output verification. Times varied widely.
+The audio check verifies a nonzero decoded signal. The source check compares
+SHA-256 before and after conversion. The test did not rate visual or audio
+quality. Keep only synthetic measurements in the public log.
+
 ## Verification and deployment
 
 ```sh

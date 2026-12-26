@@ -44,8 +44,8 @@ export const productProfiles = [
     "slug": "forma",
     "en": {
       "title": "Convert images, video, audio, and documents on your computer",
-      "summary": "I built Formelt (formerly Forma) to convert photos without uploading them. In version 1.3.2, you can choose which PDF pages to convert and use two-pass encoding to target a specific MP4 file size.",
-      "context": "I convert game icons to WebP and HEIC photos to JPG. Formelt runs on Windows x64 and Macs with Apple silicon. It supports Korean, English, and Simplified Chinese and can still read your Forma presets.",
+      "summary": "I built Formelt (formerly Forma) to convert photos without uploading them. In version 1.3.2, you can select individual PDF pages and set a file size limit for MP4 exports.",
+      "context": "I convert game icons to WebP and HEIC photos to JPG. I built Formelt for Windows x64 and Macs with Apple silicon. I’ve tested the latest build on macOS. It supports Korean, English, and Simplified Chinese and can still read your Forma presets.",
       "workflow": [
         {
           "title": "Add a folder",
@@ -63,8 +63,8 @@ export const productProfiles = [
     },
     "ko": {
       "title": "사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환",
-      "summary": "사진을 서버에 올리지 않고 변환하고 싶어 만들었습니다. Forma에서 이름을 바꾼 Formelt 1.3.2에서는 PDF에서 원하는 페이지만 고르거나 MP4를 목표 용량에 맞춰 2패스로 인코딩할 수 있습니다.",
-      "context": "게임 아이콘은 WebP로, HEIC 사진은 JPG로 바꿉니다. Windows x64와 Apple Silicon Mac에서 실행됩니다. 한국어·영어·중국어 간체를 지원하며 기존 Forma 프리셋도 그대로 쓸 수 있습니다.",
+      "summary": "사진을 서버에 올리지 않고 변환하고 싶어 만들었습니다. Forma에서 이름을 바꾼 Formelt 1.3.2에서는 PDF의 특정 페이지만 변환하거나 MP4 파일의 최대 용량을 지정할 수 있습니다.",
+      "context": "게임 아이콘은 WebP로, HEIC 사진은 JPG로 바꿉니다. Windows x64와 Apple Silicon Mac용으로 빌드했고, 최신 버전의 동작은 macOS에서 확인했습니다. 한국어·영어·중국어 간체를 지원하며 기존 Forma 프리셋도 그대로 쓸 수 있습니다.",
       "workflow": [
         {
           "title": "폴더 추가하기",

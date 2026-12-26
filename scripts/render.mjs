@@ -7,8 +7,8 @@ import { projects } from '../content/projects.mjs';
 import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
 import { icon } from './icons.mjs';
-import { engineeringFigure, mimicFigure, gameplayFigure, encodingFigure, retryFigure } from './figures.mjs';
-import { covers, desk, editors, projectMedia } from '../content/media.mjs';
+import { engineeringFigure, mimicFigure, gameplayFigure, encodingFigure, fileSizeStudy, retryFigure } from './figures.mjs';
+import { covers, desk, editors, projectMedia, mp4Trials } from '../content/media.mjs';
 import { encodingStudy, highlights } from '../content/highlights.mjs';
 import { implementationEvidence, previewEvidence } from '../content/evidence.mjs';
 
@@ -427,8 +427,8 @@ function renderEvidence(locale, evidence, id = 'implementation-evidence') {
   return `<details class="implementation-evidence" id="${id}"><summary>${c.sourceEvidenceTitle}</summary><p>${escapeHtml(evidence.context)}</p><dl>${evidence.references.map((reference) => `<dt><code>${escapeHtml(reference.path)}</code></dt><dd>${escapeHtml(reference.detail)}</dd>`).join('')}</dl><p class="evidence-boundary">${escapeHtml(evidence.boundary)}</p></details>`;
 }
 
-/** @param {Locale} locale @param {string} evidence */
-function renderEncodingStudy(locale, evidence) {
+/** @param {Locale} locale @param {string} evidence @param {string} csv */
+function renderEncodingStudy(locale, evidence, csv) {
   const c = copy[locale];
   const study = encodingStudy[locale];
   return `<section class="engineering-intro" id="verification">
@@ -440,6 +440,7 @@ function renderEncodingStudy(locale, evidence) {
       <a class="text-link" href="#encoding">${study.memory} <span aria-hidden="true">↑</span></a>
       <a class="text-link" href="#encoding-time">${study.timing} <span aria-hidden="true">↑</span></a>
     </div>
+    ${fileSizeStudy(locale, csv)}
     <h3 id="local-files">${c.localFiles}</h3><p>${escapeHtml(c.localFilesDetail)}</p>
     ${evidence}
   </section>`;
@@ -519,7 +520,7 @@ export function renderProject(locale, project) {
       </aside>
       <article class="case-article">
         ${renderOverview(locale, project, overviewTitle)}
-        ${isForma ? renderEncodingStudy(locale, evidence) : ''}
+        ${isForma ? renderEncodingStudy(locale, evidence, asset(mp4Trials)) : ''}
         ${isGame ? relatedNotes : ''}
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="${escapeHtml(project.name)} — ${c.viewProject}">${escapeHtml(project.name)} <span aria-hidden="true">↑</span></a> / ${isForma ? c.legacyQueue : project.kind === 'case' ? c.caseLabel : c.projectLabel}</p>
@@ -542,7 +543,7 @@ export function renderProject(locale, project) {
     <nav class="next-project container" aria-label="${c.nextProject}">
       <a class="breadcrumb" href="${href('projects')}">${icon.arr} ${c.returnWork}</a>
       <a href="${href(next.slug)}"><span>${c.nextProject}</span><strong>${escapeHtml(next.name)} ${icon.arr}</strong></a>
-    </nav>`, `${project.name} — ${product.title} | JIHOON`, product.summary);
+    </nav>`, `${project.name} — ${product.title} | JIHOON`, isForma ? encodingStudy[locale].description : product.summary);
 }
 
 /** @param {Locale} locale */

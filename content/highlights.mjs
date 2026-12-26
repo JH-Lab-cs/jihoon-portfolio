@@ -18,20 +18,20 @@ export const highlights = [
     },
   },
   {
-    slug: 'forma', anchor: 'encoding', date: '2026-12-21',
+    slug: 'forma', anchor: 'verification', date: '2026-12-26',
     en: {
       label: 'Peak memory for 4K encoding',
       metric: '369.5 → 344.8 MiB',
-      preview: 'In my 4K encoding tests, FFmpeg’s median peak memory use fell by 6.7%. The MP4 files matched byte for byte.',
-      decision: 'I kept the encoder settings fixed to preserve the MP4 output. To see how much memory I could save, I limited decoding and filtering to one thread each in both passes.',
-      action: 'See the benchmark',
+      preview: 'In 4K tests, FFmpeg’s median peak memory use fell by 6.7%. The MP4s matched byte for byte. In a separate test, all 36 MP4s stayed under their size limits.',
+      decision: 'I kept the encoder settings fixed and limited decoding and filtering to one thread each in both passes. For files with a size limit, I reserve space for audio before calculating the video bitrate.',
+      action: 'See the MP4 tests',
     },
     ko: {
       label: '4K 영상 변환 시 최대 메모리 사용량',
       metric: '369.5 → 344.8 MiB',
-      preview: '4K MP4 변환 테스트에서 FFmpeg의 최대 메모리 사용량 중앙값이 6.7% 줄었습니다. 출력 파일은 한 바이트도 달라지지 않았습니다.',
-      decision: '출력 파일에 영향을 줄 수 있는 인코더 설정은 그대로 뒀습니다. 두 패스 모두 디코딩과 필터링에 스레드를 하나씩만 할당해 메모리 사용량을 비교했습니다.',
-      action: '측정 조건과 결과',
+      preview: '4K MP4 변환 시 FFmpeg의 최대 메모리 사용량 중앙값이 6.7% 줄었고, 출력 파일은 바이트 단위까지 같았습니다. 별도 테스트 36회 모두 용량 제한을 지켰습니다.',
+      decision: '인코더 설정은 유지하고 두 패스 모두 디코딩과 필터링에 스레드를 하나씩만 할당했습니다. 파일 용량에 상한을 두면 오디오에 필요한 공간을 먼저 확보한 뒤 영상 비트레이트를 계산합니다.',
+      action: 'MP4 테스트 결과',
     },
   },
   {
@@ -55,7 +55,8 @@ export const highlights = [
 
 export const encodingStudy = {
   en: {
-    method: 'I alternated between the two settings using the same synthetic clips. For each run, I recorded the higher of the two passes’ peak memory readings.',
+    description: 'Formelt converts files locally. I converted six synthetic clips to MP4 on an M4 Mac. All 36 exports stayed under their size limits. See the results for each run.',
+    method: 'I compared two thread counts for decoding and filtering, alternating between them on the same synthetic clips. For each run, I recorded the higher of the two passes’ peak memory readings.',
     result: '24.7 MiB less peak memory for 4K video',
     comparison: 'Across three runs per setting, the median fell from 369.5 to 344.8 MiB. I compared the output files byte for byte at both 1080p and 4K. They matched at each resolution.',
     limits: 'I measured FFmpeg on a Mac with Apple silicon. The figures exclude the app window and Rust worker. A separate timing test on an M4 Mac showed too much variation to establish a speed difference.',
@@ -63,7 +64,8 @@ export const encodingStudy = {
     timing: 'Compare encoding times',
   },
   ko: {
-    method: '같은 합성 영상을 두 설정으로 번갈아 변환했습니다. 매번 첫 번째 패스와 두 번째 패스에서 측정한 최대 메모리 사용량 중 더 큰 값을 기록했습니다.',
+    description: 'Formelt는 파일을 내 컴퓨터에서 변환합니다. M4 Mac에서 합성 영상 6개를 MP4로 36회 변환해 모두 용량 제한을 지켰습니다. 각 회차의 측정값을 공개합니다.',
+    method: '디코딩과 필터링에 쓰는 스레드 수만 바꿔 같은 합성 영상을 번갈아 변환했습니다. 매번 첫 번째 패스와 두 번째 패스에서 측정한 최대 메모리 사용량 중 더 큰 값을 기록했습니다.',
     result: '4K 영상 변환 시 최대 메모리 사용량 24.7 MiB 감소',
     comparison: '설정별로 3회씩 측정한 결과, 중앙값이 369.5 MiB에서 344.8 MiB로 줄었습니다. 1080p와 4K 모두 설정 변경 전후의 출력 파일이 바이트 단위까지 같았습니다.',
     limits: 'Apple Silicon Mac에서 FFmpeg가 사용한 메모리만 측정했습니다. 앱 화면과 Rust 작업자의 메모리 사용량은 제외했습니다. 별도로 진행한 M4 Mac 테스트에서는 실행 시간의 편차가 커서 속도 차이를 판단하기 어려웠습니다.',
