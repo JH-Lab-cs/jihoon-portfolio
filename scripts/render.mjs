@@ -239,7 +239,7 @@ function notes(locale) {
         <div class="note-body">
           <p class="meta">${projectStack(project)}</p>
           <h3>${escapeHtml(product.title)}</h3>
-          <p>${escapeHtml(proof.decision)}</p>
+          <p>${escapeHtml(proof.preview)}</p>
           <div class="case-meta">
             <a class="text-link" href="${href(slug)}${slug === 'pack-job' ? '#gameplay' : ''}">${slug === 'pack-job' ? c.meetGame : c.viewProject} ${icon.arr}</a>
             <a class="text-link" href="${href(slug)}#${anchor}">${escapeHtml(proof.action)} ${icon.arr}</a>
@@ -433,7 +433,7 @@ function renderEncodingStudy(locale, evidence) {
   const study = encodingStudy[locale];
   return `<section class="engineering-intro" id="verification">
     <h2>${c.currentRelease}</h2>
-    <p>${escapeHtml(study.question)}</p>
+    <p>${escapeHtml(study.method)}</p>
     <div class="result-note"><strong>${escapeHtml(study.result)}</strong><p>${escapeHtml(study.comparison)}</p></div>
     <h3>${c.boundary}</h3><p>${escapeHtml(study.limits)}</p>
     <div class="case-meta">

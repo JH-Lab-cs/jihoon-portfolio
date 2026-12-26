@@ -43,7 +43,10 @@ Edit the source modules and commit the regenerated HTML together.
 - `content/engineering.mjs` links six backend topics and thirteen shorter
   investigations to the corresponding sections of each project.
 - `content/highlights.mjs` sets the featured order, result, scope, evidence link
-  and verification date shared by the home, project and About pages. Dates
+  and verification date shared by the home, project and About pages. Use
+  `preview` for the problem and outcome on Home and `decision` for the
+  reasoning behind the implementation on the project page. Keep test
+  conditions and raw measurements in the corresponding study. Dates
   identify evidence checkpoints, not employment periods. Keep the project
   index in `content/projects.mjs` in the same order for these three entries.
 - `content/media.mjs` lists the assets, image dimensions, screenshots and video.

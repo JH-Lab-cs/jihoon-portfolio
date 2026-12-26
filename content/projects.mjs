@@ -55,7 +55,7 @@ export const projects = [
       "implementation": "A worker reads up to 16 file headers at a time before generating thumbnails. For supported PNGs, it samples one row of pixels at a time so it doesn’t have to hold the full image in memory.",
       "tradeoff": "Scrolling back may require decoding an image again. Interlaced PNGs, animated PNGs, and files with EXIF data still use the full decoder.",
       "verification": "I ran each build once on a Mac with Apple silicon, using 100 hard links to a single 4,096 × 4,096 PNG. Both runs used a 1,120 × 728 Retina window and included a 0.6-second wait. The updated build loaded 15 thumbnails for the first screen.",
-      "result": "The file list was ready 8.202 seconds sooner",
+      "result": "The file list was ready about 8.2\u00a0seconds\u00a0sooner",
       "resultDetail": "On the first scroll to the bottom, peak memory across processes also fell by 69 MiB.",
       "boundary": "I measured how long it took to use the list with one repeated image. Results may vary with a mix of files. If you save to a synced folder, your sync app may still upload the files."
     },
@@ -69,8 +69,8 @@ export const projects = [
       "decision": "파일 정보만으로 출력 형식을 고를 수 있게 했습니다. 화면에 보이는 항목만 미리보기를 만들고, 실제 변환에는 원본을 씁니다.",
       "implementation": "한 프로세스가 파일 헤더를 최대 16개씩 검사합니다. 조건에 맞는 PNG는 한 줄씩 읽어 축소판에 필요한 픽셀만 추립니다.",
       "tradeoff": "스크롤을 되돌리면 비운 축소판을 다시 만듭니다. 인터레이스·애니메이션·EXIF 정보가 있는 PNG는 전체를 읽습니다.",
-      "verification": "Apple Silicon Mac에서 4,096 × 4,096 PNG 한 장을 가리키는 하드 링크 100개로 각 버전을 한 번씩 실행했습니다. 1,120 × 728 Retina 창에서 대기 시간 0.6초를 포함해 쟀습니다. 개선 후 첫 화면의 축소판은 15개입니다.",
-      "result": "파일 목록이 준비되기까지 걸린 시간 8.202초 단축",
+      "verification": "Apple Silicon Mac에서 같은 4,096 × 4,096 PNG 파일을 가리키는 하드 링크 100개로 각 버전을 한 번씩 실행했습니다. 1,120 × 728 Retina 창에서 대기 시간 0.6초를 포함해 측정했습니다. 개선한 버전은 첫 화면에 보이는 축소판 15개만 불러왔습니다.",
+      "result": "파일 목록 준비 시간 약 8.2초 단축",
       "resultDetail": "처음 맨 아래까지 스크롤할 때 관련 프로세스의 최대 합산 메모리도 69 MiB 줄었습니다.",
       "boundary": "같은 이미지로 버전별로 한 번씩 목록 준비 시간을 측정했습니다. 다양한 파일을 섞으면 결과가 달라질 수 있습니다. 동기화 폴더에 저장하면 다른 앱이 파일을 업로드할 수 있습니다."
     }

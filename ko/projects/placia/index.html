@@ -54,7 +54,7 @@
           <p class="case-product-title">장소별로 사진을 모아 보는 여행 기록 앱</p>
           <p class="case-summary">여행 일정과 예산을 짜고, 지출을 기록하고, 다녀온 장소별로 사진을 찾아볼 수 있습니다. 여행 기록은 기기에 보관합니다.</p>
           <dl class="lead-role"><dt>담당한 작업</dt><dd>기기 승인과 로그인 세션 관리</dd></dl>
-          <p class="case-decision">로그인 응답이 오지 않아 같은 요청을 다시 보내도 세션이 중복되지 않습니다. 계정 생성과 기기 승인, 세션 발급을 하나의 PostgreSQL 트랜잭션으로 묶었습니다. 통합 테스트에서 같은 로그인 요청 12건을 동시에 보내 모두 같은 세션을 돌려받았습니다.</p>
+          <p class="case-decision">같은 기기에서 재시도할 때 세션이 유효하면 원래 응답을 돌려줍니다. 이를 위해 계정과 기기 승인 정보, 세션, 암호화한 응답을 하나의 PostgreSQL 트랜잭션으로 저장합니다.</p>
           <div class="case-meta">
             <a class="text-link" href="#engineering">설계 과정 보기 <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#verification">검증 결과 <span aria-hidden="true">↓</span></a>

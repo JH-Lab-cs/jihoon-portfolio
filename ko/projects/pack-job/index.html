@@ -54,7 +54,7 @@
           <p class="case-product-title">미믹과 함께하는 협동 청소 게임</p>
           <p class="case-summary">1~4명이 위험한 현장을 청소하고 배로 탈출하는 1인칭 게임입니다. 어깨 위의 미믹이 귀중품과 동료를 삼켜 옮깁니다.</p>
           <dl class="lead-role"><dt>담당한 작업</dt><dd>멀티플레이 동기화와 미믹 행동 구현</dd></dl>
-          <p class="case-decision">업데이트를 놓쳐도 다음 패킷을 받으면 동료가 지운 얼룩이 내 화면에서도 사라집니다. 다섯 칸의 오염도를 22비트에 담아 최대 1,392칸과 네 명의 상태를 한 번에 보냅니다. 시드 128개로 만든 맵 중 가장 큰 맵을 골라 로컬에서 모든 칸의 오염도가 복원되는지 확인했습니다. <strong>1,128 → 1,024 B</strong></p>
+          <p class="case-decision">재접속한 플레이어가 한 번에 바닥 상태를 복원할 수 있도록 매번 모든 칸의 오염도를 보냅니다. 다섯 칸의 오염도를 25비트 대신 22비트에 담으면 계산상 최대 패킷 크기가 104바이트 줄어듭니다. <strong>1,128 → 1,024 B</strong></p>
           <div class="case-meta">
             <a class="text-link" href="#packet-budget">패킷 크기 비교 <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#verification">검증 결과 <span aria-hidden="true">↓</span></a>

@@ -30,7 +30,7 @@ export const copy = {
       "Hi, I’m",
       "Jihoon Lee"
     ],
-    "intro": "I keep apps responsive and data in sync even when connections drop. I build multiplayer games in Unity, desktop tools in Rust, and backends for mobile apps.",
+    "intro": "I focus on reducing memory use and helping apps recover from network interruptions. I build multiplayer games in Unity, desktop tools in Rust, and backends for mobile apps.",
     "deskAlt": "A developer wearing headphones, seen from behind at dusk. A railway curves from the city into the monitor. A tiny mimic sits beside a plant on the windowsill.",
     "ascii": "ASCII art",
     "gameAlt": "PACK JOB in red and blue light, with a cleaner reaching out of the mimic’s mouth.",
@@ -126,7 +126,7 @@ export const copy = {
       "안녕하세요,",
       "이지훈입니다"
     ],
-    "intro": "메모리 사용량을 줄이고 연결이 끊겨도 데이터의 일관성을 유지하는 데 집중합니다. Unity로 협동 게임을, Rust로 데스크톱 도구를 만들고 모바일 앱의 백엔드를 개발합니다.",
+    "intro": "메모리 사용량을 줄이고, 연결이 복구되면 데이터를 다시 동기화하는 데 집중합니다. Unity로 협동 게임을, Rust로 데스크톱 도구를 만들고 모바일 앱 백엔드도 개발합니다.",
     "deskAlt": "해 질 무렵 헤드폰을 쓴 개발자의 뒷모습. 창밖의 선로가 모니터로 이어지고 창가 화분 옆에는 작은 미믹이 앉아 있다.",
     "ascii": "아스키 아트",
     "gameAlt": "붉은빛과 푸른빛 아래 미믹의 입에서 손을 뻗는 청소부와 PACK JOB 로고.",

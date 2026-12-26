@@ -483,8 +483,9 @@ test('the profile connects performance and data consistency to game, desktop and
     const intro = home.querySelector('.hero .intro').textContent;
     assert.match(intro, ko ? /Unity.*협동 게임.*Rust.*데스크톱.*모바일 앱.*백엔드/ :
       /multiplayer games.*Unity.*desktop.*Rust.*backends for mobile apps/);
-    assert.match(intro, ko ? /메모리 사용량을 줄이고.*연결이 끊겨도.*데이터의 일관성을 유지/ :
-      /responsive.*data in sync.*connections drop/);
+    assert.match(intro, ko ? /메모리 사용량을 줄이고.*연결이 복구되면.*데이터.*동기화/ :
+      /reducing memory use.*recover from network interruptions/);
+    assert.doesNotMatch(intro, ko ? /연결이 끊겨도.*유지/ : /in sync even when/);
     assert.match(listing.querySelector('.page-heading').textContent, ko ? /성능과 안정성/ : /performance and reliability/);
     assert.match(about.querySelector('#contact p').textContent,
       ko ? /궁금한 점.*프로젝트.*편하게 이메일/ : /Have a question or a project in mind\? I’d love to hear from you\./);
@@ -869,8 +870,10 @@ test('PACK JOB leads with the game and co-op decisions before a dedicated networ
     const lead = home.querySelector('#note-pack-job .note-body');
     assert.match(home.querySelector('.hero .intro').textContent, ko ? /Unity.*협동 게임/ : /multiplayer games in Unity/);
     assert.equal(lead.querySelector('h3').textContent, game.querySelector('.case-product-title').textContent);
-    assert.equal(lead.querySelector('p:not(.meta)').textContent, highlights[0][locale].decision);
-    assert.match(lead.textContent.replace(/\s+/g, ' '), ko ? /협동 청소 게임.*22비트.*1,392칸.*128개/ : /co-op cleanup game.*22 bits.*1,392.*128 seeds/);
+    assert.match(lead.textContent.replace(/\s+/g, ' '), ko ? /협동 청소 게임.*업데이트.*얼룩.*네 명.*최대 1,392칸.*패킷 하나/ :
+      /co-op cleanup game.*miss an update.*next packet.*cleaned.*four players.*up to 1,392 floor tiles/);
+    assert.match(game.querySelector('.case-decision').textContent, ko ? /재접속.*25비트.*22비트.*계산상.*104바이트/ :
+      /rejoin.*22 bits.*25.*calculated.*104 bytes/);
     assert.match(game.querySelector('.case-summary').textContent, ko ? /1~4명.*미믹.*동료/ : /one to four.*mimic.*teammate/);
     assert.ok(game.querySelector('.case-decision').textContent.includes('1,128 → 1,024 B'));
     assert.equal(lead.querySelector('a').textContent.trim(), copy[locale].meetGame);
@@ -1027,7 +1030,10 @@ test('Formelt separates encoder measurements from the earlier Forma queue experi
       ['126.2 MiB', '115.6 MiB', '369.5 MiB', '344.8 MiB']);
     assert.match(forma.querySelector('#engineering .bench caption').textContent, /Forma 1\.0/);
     assert.match(forma.querySelector('#engineering > p:not(.kicker)').textContent, /Forma 1\.0/);
-    assert.match(home.querySelector('#note-forma .note-body').textContent.replace(/\s+/g, ' '), ko ? /Rust.*MP4.*스레드.*바이트/ : /Rust.*thread.*MP4.*byte/);
+    assert.match(home.querySelector('#note-forma .note-body').textContent.replace(/\s+/g, ' '), ko ?
+      /Rust.*4K.*MP4.*FFmpeg.*중앙값.*바이트/ : /Rust.*4K.*FFmpeg.*median.*MP4.*byte for byte/);
+    assert.match(forma.querySelector('.case-decision').textContent, ko ?
+      /인코더 설정.*두 패스.*디코딩.*필터링.*스레드.*하나씩/ : /encoder settings fixed.*decoding and filtering.*one thread each.*both passes/);
     assert.match(forma.querySelector('#implementation-evidence').textContent, /two_pass\.rs.*smoke\.py/);
     for (const [study, section, heading] of [['verification', 'local-files', 'localFiles'], ['engineering', 'why-rust', 'whyRust']]) {
       const label = forma.querySelector(`#${study} #${section}`);
@@ -1055,8 +1061,13 @@ test('Formelt links the current MP4 results and the earlier preview study to the
     assert.match(current.querySelector('.result-note').textContent, /24\.7 MiB.*369\.5.*344\.8.*1080p.*4K/);
     assert.ok(current.querySelector('a[href="#encoding"]'));
     assert.ok(current.querySelector('a[href="#encoding-time"]'));
-    assert.doesNotMatch(current.textContent, /Forma 1\.0|8\.202|bench\.py/);
-    assert.match(legacy.textContent, /8\.202/);
+    assert.doesNotMatch(current.textContent, /Forma 1\.0|8\.2|bench\.py/);
+    assert.match(legacy.querySelector('p').textContent, locale === 'ko' ? /하드 링크 100개.*각 버전을 한 번씩/ : /each build once.*100 hard links/);
+    const [before, after] = [...doc.querySelectorAll('#engineering .bench tbody tr:first-child td')].map((td) => parseFloat(td.textContent));
+    const delta = (before - after).toFixed(1);
+    const result = legacy.querySelector('.result-note strong').textContent.replace(/\s+/g, ' ');
+    assert.ok(result.includes(locale === 'ko' ? `약 ${delta}초` : `about ${delta} seconds`));
+    assert.doesNotMatch(legacy.textContent, /8\.202/);
     assert.doesNotMatch(legacy.textContent, /Formelt 1\.3\.2|two_pass\.rs|344\.8/);
     const refs = legacy.querySelector('#preview-evidence');
     assert.equal(refs.querySelectorAll('a').length, 0);
@@ -1198,6 +1209,28 @@ test('localized product types are visible before selection and shared across pro
   }
 });
 
+test('featured previews summarize outcomes and the case studies explain the design choices', () => {
+  for (const locale of ['en', 'ko']) {
+    const home = documents.get(pagePath(locale, 'home'));
+    for (const item of highlights) {
+      const preview = home.querySelector(`#note-${item.slug} .note-body p:not(.meta)`).textContent;
+      const detail = documents.get(pagePath(locale, item.slug));
+      const decision = detail.querySelector('.case-decision').textContent;
+      assert.equal(preview, item[locale].preview);
+      assert.ok(decision.startsWith(item[locale].decision));
+      assert.ok(preview.length < item[locale].decision.length);
+      for (const sentence of preview.split(/(?<=\.)\s+/)) {
+        assert.ok(!decision.includes(sentence), `${item.slug} (${locale}) repeats "${sentence}"`);
+      }
+    }
+    const placia = documents.get(pagePath(locale, 'placia'));
+    assert.match(home.querySelector('#note-placia .note-body').textContent, locale === 'ko' ?
+      /재시도.*통합 테스트.*12건.*동시에.*하나/ : /retry.*integration test.*12 identical requests.*same session/);
+    assert.match(placia.querySelector('.case-decision').textContent, locale === 'ko' ?
+      /같은 기기.*세션이 유효.*원래 응답.*암호화.*PostgreSQL 트랜잭션/ : /same device.*session is valid.*original response.*encrypted.*PostgreSQL transaction/);
+  }
+});
+
 test('the same three scoped results lead the homepage, project index, detail and verification history', () => {
   assert.deepEqual(highlights.map((item) => item.slug), featured);
   for (const locale of ['en', 'ko']) {
@@ -1208,30 +1241,35 @@ test('the same three scoped results lead the homepage, project index, detail and
       const proof = item[locale];
       const link = home.getElementById('topic-' + item.slug);
       const panel = home.getElementById(link.dataset.note);
+      const detail = documents.get(pagePath(locale, item.slug));
       assert.ok(!link.closest('[hidden]'));
       if (item.slug === 'pack-job') {
-        assert.match(proof.decision, locale === 'ko' ? /^업데이트를 놓쳐도.*얼룩.*22비트/ : /^If a player misses.*in sync.*22 bits/);
-        assert.match(proof.label, locale === 'ko' ? /4인.*패킷 하나/ : /Four players’ data.*one packet/);
-        const verification = documents.get(pagePath(locale, item.slug)).querySelector('#verification');
+        assert.match(proof.label, locale === 'ko' ? /4인.*최대 패킷 크기.*계산값/ : /Max 4-player packet\u00a0size\u00a0\(calculated\)/);
+        const verification = detail.querySelector('#verification');
         assert.match(verification.querySelector('p').textContent, locale === 'ko'
           ? /로컬.*128개.*가장 큰 맵.*1,024바이트 이내.*일치/ : /128 seeds.*local.*largest.*within 1,024 bytes.*matched/);
         assert.match(verification.querySelector('.result-note').textContent, locale === 'ko'
           ? /계산.*1,392.*766.*258.*1,024.*1,128/ : /Calculated.*1,392.*766.*258.*1,024.*1,128/);
-        assert.match(proof.decision, locale === 'ko' ? /최대 1,392칸.*네 명.*시드 128개.*로컬/ : /up to 1,392 tiles.*four players.*128 seeds.*locally/);
+        assert.match(detail.querySelector('#boundary').textContent, locale === 'ko' ?
+          /계산.*로컬.*Steam.*측정하지/ : /calculated.*locally.*haven’t measured.*Steam/);
       }
       if (item.slug === 'forma') {
         assert.match(proof.label, locale === 'ko' ? /4K.*최대 메모리/ : /Peak memory.*4K/);
-        assert.match(proof.decision, locale === 'ko' ? /Mac.*3회.*중앙값/ : /Mac.*median.*three runs/);
-        assert.ok(proof.decision.includes(((1 - 344.8 / 369.5) * 100).toFixed(1) + '%'));
+        assert.match(detail.querySelector('#encoding > p').textContent, locale === 'ko' ?
+          /Mac.*3회.*중앙값/ : /three runs.*Mac.*median/);
+        assert.ok(proof.preview.includes(((1 - 344.8 / 369.5) * 100).toFixed(1) + '%'));
       }
       assert.equal(link.querySelector('strong').textContent, proof.metric);
       assert.equal(link.querySelector('.note-label').textContent, proof.label);
       const target = `projects/${item.slug}/index.html#${item.anchor}`;
       assert.equal(panel.querySelector('.case-meta a:last-child').getAttribute('href'), target);
-      assert.equal(about.querySelector(`.reading-list a[href="../${target}"] time`).getAttribute('datetime'), item.date);
-      assert.equal(listing.querySelector(`.project-link[href="${item.slug}/index.html"] .list-result strong`).textContent, proof.metric);
-      const detail = documents.get(pagePath(locale, item.slug));
-      assert.ok(detail.querySelector('.case-decision').textContent.startsWith(proof.decision));
+      const history = about.querySelector(`.reading-list a[href="../${target}"]`);
+      assert.equal(history.querySelector('time').getAttribute('datetime'), item.date);
+      const result = listing.querySelector(`.project-link[href="${item.slug}/index.html"] .list-result`);
+      for (const entry of [history, result]) {
+        assert.ok(entry.textContent.includes(proof.label));
+        assert.equal(entry.querySelector('strong').textContent, proof.metric);
+      }
       assert.ok(detail.getElementById(item.anchor));
     }
     const placia = documents.get(pagePath(locale, 'placia'));
