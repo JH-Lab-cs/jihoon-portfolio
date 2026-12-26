@@ -44,12 +44,12 @@ export const productProfiles = [
     "slug": "forma",
     "en": {
       "title": "Convert photos, video, audio and documents on your own computer.",
-      "summary": "I worried a hacked conversion site could leak personal information in my photos. I built Forma so I could convert photos on my computer without uploading them to a server.",
-      "context": "I often convert game icons to WebP and HEIC photos from my phone to JPG. Forma runs on macOS and Windows and suggests formats for each file. In one batch I can turn a gameplay recording into a GIF and convert an icon to WebP while preserving its transparency.",
+      "summary": "I built Formelt, formerly Forma, to convert private photos on my computer without uploading them. Version 1.3.2 adds PDF page selection and two-pass MP4 encoding for a target file size.",
+      "context": "I often convert game icons to WebP and HEIC photos from my phone to JPG. Formelt runs on Windows x64 and Apple Silicon Macs. I added English and Simplified Chinese alongside Korean and kept existing Forma presets.",
       "workflow": [
         {
           "title": "Add a mixed folder",
-          "detail": "Forma identifies supported inputs locally and shows the filename, size and output choice on each row."
+          "detail": "Formelt identifies supported inputs locally and shows the filename, size and output choice on each row."
         },
         {
           "title": "Check individual files",
@@ -57,14 +57,14 @@ export const productProfiles = [
         },
         {
           "title": "Save a new copy",
-          "detail": "Forma checks a temporary output before saving a new copy in Converted by default. You can retry individual failed rows."
+          "detail": "Formelt checks a temporary output before saving a new copy in Converted by default. You can retry individual failed rows."
         }
       ]
     },
     "ko": {
       "title": "사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환",
-      "summary": "변환 사이트가 해킹당하면 제가 올린 사진 속 개인정보까지 유출될까 걱정됐습니다. 그래서 외부 서버에 사진을 올리지 않고 제 컴퓨터에서 바로 변환할 수 있는 Forma를 만들었습니다.",
-      "context": "게임을 만들 때는 아이콘을 WebP로, 일상에서는 휴대폰으로 찍은 HEIC 사진을 JPG로 자주 바꿨습니다. macOS와 Windows에서 쓰는 Forma는 파일마다 맞는 형식을 제안합니다. 한 번에 게임 녹화 영상은 GIF로, 아이콘은 투명도를 유지한 WebP로 바꿀 수 있습니다.",
+      "summary": "개인 사진을 서버에 올리지 않고 변환하려고 만든 도구입니다. Forma에서 이름을 바꾼 Formelt 1.3.2에는 PDF 쪽 선택과 목표 용량에 맞춘 MP4 2패스 인코딩을 추가했습니다.",
+      "context": "게임을 만들 때는 아이콘을 WebP로, 일상에서는 휴대폰으로 찍은 HEIC 사진을 JPG로 자주 바꿨습니다. Windows x64와 Apple Silicon Mac에서 쓰도록 만들었습니다. 한국어에 영어와 중국어 간체를 추가하고, 기존 Forma의 프리셋은 그대로 읽어 오게 했습니다.",
       "workflow": [
         {
           "title": "한꺼번에 추가",

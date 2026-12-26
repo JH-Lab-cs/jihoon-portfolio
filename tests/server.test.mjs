@@ -68,12 +68,33 @@ test('HTTP delivery serves both languages and enforces static-file boundaries', 
     ['/assets/screens/forma-photo.png', 'image/png'], ['/assets/screens/forma-slides.png', 'image/png'],
     ['/assets/screens/forma-write.png', 'image/png'], ['/assets/forma-sprite.png', 'image/png'],
     ['/assets/forma-photo.png', 'image/png'], ['/assets/forma-slides.png', 'image/png'], ['/assets/forma-write.png', 'image/png'],
-    ['/assets/screens/folder-preview.png', 'image/png'], ['/assets/pack-job.webp', 'image/webp'],
-    ['/assets/pixel-desk.webp', 'image/webp'], ['/assets/forma.png', 'image/png'], ['/assets/folder-preview.png', 'image/png'],
+    ['/assets/screens/folder-preview.png', 'image/png'], ['/assets/pack-job-g5-header.png', 'image/png'],
+    ['/assets/pixel-desk.webp', 'image/webp'], ['/assets/formelt.png', 'image/png'], ['/assets/screens/formelt.png', 'image/png'],
+    ['/assets/placia.png', 'image/png'], ['/assets/pack-job-g5-main.png', 'image/png'], ['/assets/folder-preview.png', 'image/png'],
   ]) {
     const image = await get(path);
     assert.equal(image.status, 200);
     assert.equal(image.headers.get('content-type'), type);
     assert.ok((await image.arrayBuffer()).byteLength > 1000);
+  }
+  const clip = '/assets/pack-job-play.mp4';
+  const video = await get(clip, { method: 'HEAD' });
+  assert.equal(video.status, 200);
+  assert.equal(video.headers.get('content-type'), 'video/mp4');
+  assert.equal(video.headers.get('accept-ranges'), 'bytes');
+  const size = Number(video.headers.get('content-length'));
+  assert.ok(size > 0 && size < 8 * 1024 * 1024);
+  for (const [range, first, last] of [['0-15', 0, 15], ['-16', size - 16, size - 1], [`${size - 3}-`, size - 3, size - 1], [`${size - 5}-${size + 1}`, size - 5, size - 1]]) {
+    const response = await get(clip, { headers: { Range: 'bytes=' + range } });
+    assert.equal(response.status, 206);
+    assert.equal(response.headers.get('content-range'), `bytes ${first}-${last}/${size}`);
+    const data = Buffer.from(await response.arrayBuffer());
+    assert.equal(data.length, last - first + 1);
+    if (first === 0) assert.equal(data.subarray(4, 8).toString(), 'ftyp');
+  }
+  for (const range of ['-', '-0', '7-4', 'word', '0-3,7-9', size + '-']) {
+    const response = await get(clip, { headers: { Range: 'bytes=' + range } });
+    assert.equal(response.status, 416);
+    assert.equal(response.headers.get('content-range'), `bytes */${size}`);
   }
 });

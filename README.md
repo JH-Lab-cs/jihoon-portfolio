@@ -1,8 +1,8 @@
 # Jihoon Lee
 
-A bilingual static portfolio about building PACK JOB, a Rust file converter,
-a Windows preview tool, three personal editor builds and earlier projects.
-English is the default. The
+A bilingual software portfolio featuring PACK JOB, Formelt and Placia.
+The site connects performance and reliability decisions to playable footage,
+measurements and database integration tests. English is the default. The
 [Korean edition](https://jh-lab-cs.github.io/jihoon-portfolio/ko/) uses the
 same content structure and assets as the
 [English edition](https://jh-lab-cs.github.io/jihoon-portfolio/).
@@ -36,23 +36,27 @@ Edit the source modules and commit the regenerated HTML together.
   The archive has its own verification and reuse notes.
 - `content/engineering.mjs` links six backend topics and thirteen shorter
   investigations to the corresponding sections of each project.
-- `content/media.mjs` defines the featured order, image dimensions and
-  screenshot captions. Keep both languages in sync when adding a project.
+- `content/highlights.mjs` sets the featured order, result, scope, evidence link
+  and verification date shared by the home, project and About pages. Dates
+  identify evidence checkpoints, not employment periods. Keep the project
+  index in `content/projects.mjs` in the same order for these three entries.
+- `content/media.mjs` lists the assets, image dimensions, screenshots and video.
 - `scripts/render.mjs` generates routes, shared layouts and articles.
   `scripts/figures.mjs` and `scripts/icons.mjs` supply the inline figures and icons.
 - `style.css` defines the responsive layouts. `script.js` adds keyboard
   navigation, note selection, the desk toggle, the reading guide and the
   interactive packet and rehearsal examples.
 
-On desktop the developer introduction and the selected project sit in two
-aligned rows. PACK JOB opens with the game itself on the homepage and About
-page. Its project page shows a round, the mimic's five slots and the co-op
-development notes before the network case study. Forma leads with the
-privacy concern that prompted local conversion, then explains the Rust
-implementation. On narrow screens the artwork and copy stack. With JavaScript
-disabled, the project tabs link directly to full articles and the packet
-comparison still shows the four-player calculation. The language switch
-keeps the current page and, with JavaScript, the selected note or section.
+All three results are visible before selecting a project. The selector runs
+horizontally on desktop and vertically on narrow screens. With JavaScript
+disabled, each result links to its article. The language switch keeps the
+current page and, with JavaScript, the selected note or section. The packet
+calculator still displays the maximum four-player calculation without scripts.
+The detailed execution steps and edge cases use native disclosures.
+
+Keep `projects/forma/` and `#note-forma` for links to the converter after its
+rename to Formelt. Forma Photo, Slides and Write retain their original names.
+The Windows folder preview utility remains in the project index.
 
 ## Verification and deployment
 
@@ -69,8 +73,9 @@ asset boundaries, local links, keyboard behavior, all 1,392 sizes in the
 PACK JOB figure and the 49 selectable reading speeds in Forma Slides. The HTTP test starts a temporary server on `127.0.0.1:4174`.
 For visual review, check both homepages at a desktop width and a phone width,
 switch notes and languages, and follow each featured link. Check that the
-game opens at its introduction, the cargo example expands, and the tools
-open their respective notes.
+gameplay clip plays and seeks on demand, the cargo example expands, the
+packet calculator updates, and each project links to the matching evidence.
+Check the GitHub and email links on Home and About in each language.
 
 The `Verify and deploy portfolio` workflow runs the checks on pull requests
 and pushes to `main`. Only pushes to `main` and manual runs on `main` publish
@@ -103,9 +108,19 @@ After changing the artwork or the mimic's position, run
 FFmpeg decodes the local artwork and places the mimic for sampling.
 Normal builds and tests read the checked-in grids without FFmpeg.
 
-The PACK JOB project uses the game's supplied capsule art. Neither image
-is gameplay evidence. The Rust tool covers use the apps' own icons. Their screenshots
-show sample files in the Windows x64 builds running under Wine.
+The PACK JOB homepage uses the supplied G5 Night B header (920 × 430).
+The video poster uses the matching main capsule (1232 × 706). Both PNGs
+are artwork. The video itself is a silent 30.8-second edit of local Unity
+review captures from December 6–14, 2026. It shows the mimic taking cargo,
+mop and sponge actions from player and teammate viewpoints, the pressure
+washer, a monster encounter and a passenger launch. The final close-up is a
+half-speed replay. These are scripted development scenes, not a continuous
+round or a live Steam session. Replace the clip and its description together.
+The local server supports seeking with single byte ranges.
+
+The Formelt 1.3.2 screenshot uses a sample icon and multilingual filename.
+The Forma 1.0 queue and folder preview captures show Windows x64 builds
+under Wine. The Placia and Formelt covers use the apps' own artwork.
 
 The original site provided three more screenshots.
 
@@ -119,13 +134,18 @@ The original site provided three more screenshots.
 
 ## Engineering evidence
 
-The December 20, 2026 review covers the featured projects and three editor adaptations.
+Evidence comes from separate dated reviews of the game, apps and editors.
 
 - PACK JOB covers the co-op cleanup mode and the secondary prop hide-and-seek
   mode. The maximum packet size is calculated from the layout and wire format.
   The local PlayMode sample covers 128 seeds. Live network performance remains
   outside the scope of that test.
-- Forma uses two recorded runs with 100 hard links to the same PNG on Apple
+- Formelt 1.3.2 (December 21, 2026) compares two-pass MP4 settings on
+  Apple Silicon. Three alternating runs per setting used the same FFmpeg
+  and synthetic inputs. Median peak encoder RSS changed from 126.2 to
+  115.6 MiB for 1080p and 369.5 to 344.8 MiB for 4K. The files matched
+  byte for byte. This excludes the UI, Rust worker and Windows runtime.
+- The earlier Forma 1.0 benchmark uses two recorded runs with 100 hard links to the same PNG on Apple
   Silicon. Time to list readiness includes a 0.6-second wait. Peak memory is
   a sampled sum over processes during the first scroll.
 - folder preview documents shortcut focus changes and viewer exits under Wine.
@@ -143,14 +163,15 @@ Their screenshots show the sample projects in the Korean interface.
   The example compares a deliberately repeated ID with the corrected last
   entry in the five-line JSON file.
 
-The earlier projects retain the evidence and limitations of the September 2026
-review. Independent development with AI assistance is disclosed on the site.
+The projects below retain the scope of the September 2026 review. Independent development with AI assistance is disclosed on the site.
 
 - Placia — identity/session checkpoint at commit `159b25c`, transaction migration,
   email-exchange concurrency regression tests, and the September 6 device-recovery
   checkpoint. Additional notes cover refresh-token replay, authenticated encrypted
   retries, and recovery-root succession. The newer checkpoint records 241 unit/HTTP
-  tests and 113 PostgreSQL tests for the full backend suite.
+  tests and 113 PostgreSQL tests for the full backend suite. The highlighted
+  test checks 12 concurrent identical sign-in exchanges using the same
+  idempotency key, identical responses, one new account and one session.
 - Whiskory — mobile stage 0 checkpoint dated September 5, 2026, route allowlist,
   deployment-environment validation, and HTTP boundary checks. Additional evidence
   comes from recommendation quota transactions and their recorded staging checks,

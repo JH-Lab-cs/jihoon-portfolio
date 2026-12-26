@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="../../../projects/quant-research/index.html">
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../style.css">
-  <script src="../../../script.js" defer></script>
+  <link rel="stylesheet" href="../../../style.css?v=243c9bd1be7c">
+  <script src="../../../script.js?v=243c9bd1be7c" defer></script>
 </head>
 <body id="top" data-page="quant-research">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -37,7 +37,7 @@
           <p class="case-product-title">공시 데이터를 검증하고 정리하는 투자 연구 도구</p>
           <p class="case-summary">SEC 공시 파일을 검증·보관하고 XBRL 재무 관측값과 단위, 보고기간을 추출하는 오프라인 연구 프로젝트입니다.</p>
           <div class="case-meta">
-            <a class="text-link" href="#engineering">개발 노트 읽기 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#engineering">설계 과정 보기 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
@@ -73,7 +73,7 @@
         </section><section id="implementation" class="case-section">
           <h2>구현 방식</h2>
           <p>개선한 테스트는 실제 파일 사례를 포함해 검증 경로를 실행합니다. 변이 검사는 보호 로직에 구체적인 결함을 주입하고 관련 테스트가 실패하는지 확인합니다. 변이를 적용하기 전에 정상 코드에서 테스트가 통과하는지도 검사합니다.</p>
-          <div class="implementation-walkthrough" id="execution-flow"><div class="invariant-note"><h3>지켜야 할 조건</h3><p>검증 결과는 실제 데이터 검사 경로를 실행한 것이어야 하며, 특정 보호 로직을 의도적으로 망가뜨리면 테스트가 실패해야 합니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>기존 실행기가 무엇을 호출하는지 추적</h4><p>5,000회 통과 보고를 만든 실행기를 확인했습니다. 대상 검증 함수를 호출하지 않아 실제 동작을 검사하지 않고도 통과 횟수가 증가할 수 있었습니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>실제 API와 CLI 진입점 실행</h4><p>실제 파일을 읽는 사례를 포함해 공개 API와 CLI의 검증 진입점을 실행합니다. 구현과 분리된 성공 카운터 대신 실행 가능한 입력 처리에 결과를 연결했습니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>정상 코드의 통과 여부 먼저 확인</h4><p>결함을 주입하기 전에 수정하지 않은 구현에서 개선된 테스트가 통과하는지 검사합니다. 원래부터 실패하던 테스트를 결함 탐지 근거로 세지 않기 위한 단계입니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>보호 로직에 결함을 넣어 탐지 확인</h4><p>정의한 변이 9개를 보호 로직에 적용하고 해당 테스트가 실패하는지 검사합니다. 정상 코드와 변이 코드의 결과를 구분해 기록했습니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">정상 구현을 API·CLI 테스트로 실행</th><td>보관된 Linux 결과에서 실제 파일 사례 2개를 포함한 79개 테스트가 생략 없이 통과했습니다.</td></tr><tr><th scope="row">보호 로직에 정의한 결함 주입</th><td>관련 테스트가 실패해야 하며, 기록된 변이 9개를 모두 탐지했습니다.</td></tr><tr><th scope="row">검증 경로에 실제 파일 입력</th><td>기록된 파일 기반 사례 2개를 생략하지 않고 실제 검사 경로로 실행합니다.</td></tr></tbody></table></div><p class="walkthrough-scope">연구 도구 개선 당시 보관한 Linux 실행 기록입니다. Mac 검증은 미완료였으며 이 검사로 투자 성과나 백테스트 결과를 입증하지는 않습니다.</p></div>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>처리 순서와 예외 상황 보기</summary><div class="invariant-note"><h3>지켜야 할 조건</h3><p>검증 결과는 실제 데이터 검사 경로를 실행한 것이어야 하며, 특정 보호 로직을 의도적으로 망가뜨리면 테스트가 실패해야 합니다.</p></div><h3>처리 순서</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>기존 실행기가 무엇을 호출하는지 추적</h4><p>5,000회 통과 보고를 만든 실행기를 확인했습니다. 대상 검증 함수를 호출하지 않아 실제 동작을 검사하지 않고도 통과 횟수가 증가할 수 있었습니다.</p></div></li><li><span aria-hidden="true">02</span><div><h4>실제 API와 CLI 진입점 실행</h4><p>실제 파일을 읽는 사례를 포함해 공개 API와 CLI의 검증 진입점을 실행합니다. 구현과 분리된 성공 카운터 대신 실행 가능한 입력 처리에 결과를 연결했습니다.</p></div></li><li><span aria-hidden="true">03</span><div><h4>정상 코드의 통과 여부 먼저 확인</h4><p>결함을 주입하기 전에 수정하지 않은 구현에서 개선된 테스트가 통과하는지 검사합니다. 원래부터 실패하던 테스트를 결함 탐지 근거로 세지 않기 위한 단계입니다.</p></div></li><li><span aria-hidden="true">04</span><div><h4>보호 로직에 결함을 넣어 탐지 확인</h4><p>정의한 변이 9개를 보호 로직에 적용하고 해당 테스트가 실패하는지 검사합니다. 정상 코드와 변이 코드의 결과를 구분해 기록했습니다.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>상황별 동작과 검증</caption><thead><tr><th scope="col">발생 상황</th><th scope="col">기대 동작</th></tr></thead><tbody><tr><th scope="row">정상 구현을 API·CLI 테스트로 실행</th><td>보관된 Linux 결과에서 실제 파일 사례 2개를 포함한 79개 테스트가 생략 없이 통과했습니다.</td></tr><tr><th scope="row">보호 로직에 정의한 결함 주입</th><td>관련 테스트가 실패해야 하며, 기록된 변이 9개를 모두 탐지했습니다.</td></tr><tr><th scope="row">검증 경로에 실제 파일 입력</th><td>기록된 파일 기반 사례 2개를 생략하지 않고 실제 검사 경로로 실행합니다.</td></tr></tbody></table></div><p class="walkthrough-scope">연구 도구 개선 당시 보관한 Linux 실행 기록입니다. Mac 검증은 미완료였으며 이 검사로 투자 성과나 백테스트 결과를 입증하지는 않습니다.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>얻은 것과 감수한 것</h2>
           <p>실행 범위를 좁히면 검증 대상이 분명해집니다. 동시에 더 큰 연구 기능과 거래 기능은 현재 결과의 범위 밖에 남습니다. 테스트 횟수는 무엇을 검증하는지 명확할 때 의미가 있습니다.</p>

@@ -9,7 +9,7 @@ export const projects = [
     "en": {
       "status": "In development",
       "title": "Keeping the floor in sync for the whole crew",
-      "summary": "If I can still see a stain my teammate just scrubbed away, we end up cleaning the same spot twice. I packed five dirt levels into 22 bits so the entire floor and all four players fit in one 1,024-byte update.",
+      "summary": "If I can still see a stain my teammate just scrubbed away, we end up cleaning the same spot twice. I packed the dirt levels of five tiles into 22 bits so the entire floor and all four players fit in one 1,024-byte update.",
       "problem": "Sending only the tiles that changed is cheap on a quiet floor. But if the update that clears a stain goes missing, a client can keep drawing it until another change arrives. Rejoining players also need a complete starting point. The crew packet has room for 1,024 bytes, including its header.",
       "decision": "I send a full copy of the dirt levels with each crew update. The host decides what each tool actually cleaned. Guests can rebuild the floor from a single valid snapshot of the current contract. Only the encoding of the dirt levels needs to change.",
       "implementation": "The simulation already uses 21 dirt levels per tile. A separate field needs five bits, leaving 11 unused values. Treating five adjacent entries as digits in base 21 gives 4,084,101 possible groups. All of them fit in 22 bits. This preserves every level while saving three bits per full group.",
@@ -35,15 +35,15 @@ export const projects = [
   },
   {
     "slug": "forma",
-    "name": "Forma",
+    "name": "Formelt",
     "category": "DESKTOP APP",
     "languages": ["Rust"],
     "tags": ["Iced", "macOS", "Windows"],
     "kind": "case",
     "en": {
       "status": "Personal build",
-      "title": "Why I convert game art and photos locally",
-      "summary": "I worried a hack could expose personal information in photos I uploaded. I built Forma to convert files locally and chose Rust to keep large batches fast and memory use low.",
+      "title": "How I made a queue of large images usable sooner",
+      "summary": "When I added a folder of game art, I had to wait for previews before I could choose a format. In Forma 1.0, the predecessor to Formelt, I made file inspection run first and queued previews only for visible rows.",
       "problem": "If you drop 100 images onto a converter, you need to see the filenames and choose an output format first. Starting a helper for each quick header read and decoding large images just to draw tiny previews made that first interaction expensive.",
       "decision": "I kept file inspection separate from rendering. The queue can use the metadata to pick formats, and the UI requests thumbnails for visible rows. Conversion still reads the original file at full quality.",
       "implementation": "One worker handles up to 16 short header checks per batch. The scheduler prioritizes inspection, then looks for missing thumbnails in the visible range. For large PNGs that support the fast path, it samples one scanline at a time instead of holding a full decoded image for a small preview.",
@@ -55,8 +55,8 @@ export const projects = [
     },
     "ko": {
       "status": "개인용 빌드",
-      "title": "게임 이미지와 사진을 로컬에서 변환하는 이유",
-      "summary": "변환 사이트가 해킹당해 사진 속 개인정보가 유출될까 걱정됐습니다. 그래서 업로드 없이 제 컴퓨터에서 돌아가는 Forma를 만들었습니다. 처리 속도를 높이고 메모리 사용량을 줄이려고 Rust를 선택했습니다.",
+      "title": "큰 사진을 넣어도 목록부터 빠르게 띄우려면",
+      "summary": "게임 이미지 폴더를 넣으면 축소판을 기다리느라 출력 형식도 고를 수 없었습니다. Formelt의 이전 버전인 Forma 1.0에서는 파일 정보를 먼저 읽고 화면에 보이는 행의 축소판만 뒤에서 만들도록 바꿨습니다.",
       "problem": "사진을 한꺼번에 넣으면 파일 형식을 판별하는 짧은 작업에도 보조 프로세스를 시작하는 비용이 반복됐습니다. 목록에 작게 표시할 이미지 한 장을 위해 큰 원본 전체를 메모리에 펼치는 일도 있었습니다. 파일 수가 늘수록 첫 조작이 늦어졌습니다.",
       "decision": "파일 정보 확인과 화면에 표시할 축소판 생성을 분리했습니다. 형식을 고르는 데 필요한 정보부터 읽고, 보이는 행의 축소판은 뒤에 채웁니다. 최종 변환은 원본 파일로 진행합니다.",
       "implementation": "한 프로세스에서 헤더를 최대 16개씩 읽습니다. 검사할 파일이 더 없으면 화면 범위 안에서 축소판이 필요한 행을 찾습니다. 조건에 맞는 대형 PNG는 한 줄씩 읽어 필요한 픽셀만 추려서 축소판을 만듭니다.",
@@ -65,6 +65,132 @@ export const projects = [
       "result": "목록을 쓸 수 있을 때까지 8.202초 단축",
       "resultDetail": "목록 준비 시간은 11.061초에서 2.859초로 줄었습니다. 처음 맨 아래까지 스크롤할 때 측정한 최대 합산 상주 메모리는 247.7 MiB에서 178.7 MiB로 줄었습니다.",
       "boundary": "한 파일을 반복한 단발 측정이며 실제 변환 작업을 시작하기 전까지 잰 시간입니다. 파일 종류와 기기에 따라 결과는 달라집니다. 변환은 로컬에서 이뤄지지만, 동기화 폴더를 저장 위치로 고르면 별도의 동기화 앱이 파일을 전송할 수 있습니다."
+    }
+  },
+  {
+    "slug": "placia",
+    "name": "Placia",
+    "category": "TRAVEL & PRIVACY",
+    "tone": "blue",
+    "languages": ["Swift", "Kotlin", "TypeScript"],
+    "tags": ["PostgreSQL"],
+    "kind": "case",
+    "flow": [
+      "Identity",
+      "Device",
+      "Session"
+    ],
+    "en": {
+      "status": "In development",
+      "title": "What if the same sign-in arrives 12 times?",
+      "summary": "If the connection drops after a first login, the phone may ask again. I made an identical retry return the original session, even when several requests arrive together.",
+      "overview": "Placia is a private, on-device travel photo atlas. The product organizes travel memories around photos and places. This case examines the internal backend for creating an identity, approving a first device, and issuing a session.",
+      "problem": "Two accounts could compete to register the same device keys. An interrupted first login could also consume authorization without leaving a usable account and session. The important failure was a partially completed state that looked valid to the next request.",
+      "decision": "Treat first login as one state transition. Identity creation, first-device approval, session issuance, and an encrypted retry response are committed together in a PostgreSQL transaction.",
+      "implementation": "Device and key reservations acquire locks in a fixed order. Deferred database constraints reject incomplete transactions. An identical retry returns the existing session, so retrying does not create a second independent login result. Regression cases also cover cleanup during authorization expiry.",
+      "tradeoff": "The stronger consistency boundary adds locking, database constraints, and encryption-key management. Those mechanisms become part of the behavior that integration tests need to exercise.",
+      "verification": "The September 6, 2026 backend checkpoint records 241 unit and HTTP tests and 113 PostgreSQL integration tests, plus type checking, lint, build, and CI. These totals cover the complete backend suite, including registration, sessions, and internal recovery services—not each case individually.",
+      "boundary": "The implemented scope includes internal identity, session, device approval, and recovery services. Public login, native recovery flows, and production encryption-key operations remain outside the reviewed completion boundary.",
+      "result": "12 identical requests, one session",
+      "resultDetail": "The integration test sends the same request and idempotency key concurrently. All 12 responses must match, with one new account and one session in PostgreSQL."
+    },
+    "ko": {
+      "status": "개발 중",
+      "title": "같은 로그인 요청이 12번 동시에 들어온다면?",
+      "summary": "첫 로그인 직후 연결이 끊기면 휴대폰은 같은 요청을 다시 보낼 수 있습니다. 재시도가 한꺼번에 몰려도 처음 발급한 세션을 돌려주도록 설계했습니다.",
+      "overview": "Placia는 사진과 장소를 중심으로 여행의 기억을 정리하는 온디바이스 여행 사진 아틀라스입니다. 이 사례는 계정 생성, 첫 기기 승인, 세션 발급을 담당하는 내부 백엔드를 다룹니다.",
+      "problem": "서로 다른 계정이 같은 기기 키를 동시에 등록하려는 요청이 충돌할 수 있었습니다. 첫 로그인 도중 중단되면 인증 권한만 소비되고 사용할 계정과 세션은 남지 않을 수도 있었습니다. 일부만 완료된 상태가 다음 요청에서 정상으로 처리되지 않도록 해야 했습니다.",
+      "decision": "첫 로그인을 하나의 상태 변경으로 처리했습니다. 계정 생성, 첫 기기 승인, 세션 발급, 암호화된 재시도 응답을 하나의 PostgreSQL 트랜잭션으로 묶었습니다.",
+      "implementation": "기기와 키를 일정한 순서로 잠그고, 완성되지 않은 트랜잭션은 지연 검사하는 DB 제약으로 거부합니다. 동일한 요청을 다시 보내면 기존 세션을 반환해 별개의 로그인 결과를 만들지 않습니다. 인증 만료 중 정리 작업이 실행되는 경우도 회귀 테스트에 포함했습니다.",
+      "tradeoff": "일관성을 확보하는 만큼 잠금, DB 제약, 암호화 키 관리가 복잡해집니다. 통합 테스트는 이 장치들이 실제로 함께 작동하는지까지 확인해야 합니다.",
+      "verification": "2026년 9월 6일 백엔드 체크포인트에는 단위·HTTP 테스트 241건과 PostgreSQL 통합 테스트 113건, 타입 검사·린트·빌드·CI 통과가 기록돼 있습니다. 계정 등록, 세션, 내부 복구 서비스를 포함한 전체 백엔드 검증 수치이며 각 사례의 개별 테스트 수는 아닙니다.",
+      "boundary": "구현 범위는 내부 계정·세션·기기 승인·복구 서비스입니다. 공개 로그인, 네이티브 복구 흐름과 운영 암호화 키 관리는 확인한 완료 범위 밖에 남아 있습니다.",
+      "result": "동일 요청 12건에 세션 1개",
+      "resultDetail": "통합 테스트에서 같은 요청과 멱등 키를 동시에 12번 보냅니다. 응답이 모두 같고 PostgreSQL에 새 계정과 세션이 하나씩만 생겼는지 검사합니다."
+    }
+  },
+  {
+    "slug": "resol-routine",
+    "name": "Resol Routine",
+    "category": "LEARNING & SYNC",
+    "tone": "green",
+    "languages": ["Dart", "Python"],
+    "tags": ["Flutter", "PostgreSQL"],
+    "kind": "case",
+    "flow": [
+      "Learning event",
+      "Account scope",
+      "Report"
+    ],
+    "en": {
+      "status": "In development",
+      "title": "Account-scoped synchronization & authorization",
+      "summary": "Connecting answer restoration, account-scoped synchronization, and protected parent reports.",
+      "overview": "Resol Routine is a daily English listening and reading practice app for Korean secondary-school learners. The backend connects learning events, vocabulary review, and parent-facing reports.",
+      "problem": "A completed quiz must retain enough evidence to restore its answers and produce a consistent report. Retries must remain scoped to the correct account, and a parent report needs more than a valid login to be accessible.",
+      "decision": "Validate versioned learning events and preserve complete quiz evidence. Scope synchronization and retry handling to the account, and require an active child link plus the relevant entitlement before serving a parent report.",
+      "implementation": "Version 2 vocabulary-completion events require a complete answered-item list, unique item identifiers, and consistent totals, correct counts, and incorrect-item evidence. Version 1 retains its separate contract. Synchronization restores quiz evidence and personal-word changes. Report access checks authentication, the child relationship, and entitlement independently.",
+      "tradeoff": "Stricter event contracts require clients to send complete, consistent evidence. Retry safety protects synchronization consistency; it does not establish that a client-reported learning result is truthful.",
+      "verification": "Recorded local HTTP integration checks covered restored answers, report totals, isolation between accounts, and authenticated account deletion. Repository tests cover duplicate retries, account scope, and parent-report permissions.",
+      "boundary": "Production rollout and complete device UI journeys remained pending in the reviewed documentation. These results cover implemented and locally tested data paths.",
+      "result": "Account-scoped synchronization",
+      "resultDetail": "Quiz evidence and retries stay tied to the account that owns them."
+    },
+    "ko": {
+      "status": "개발 중",
+      "title": "계정별 동기화와 학부모 리포트 인가",
+      "summary": "답안 복원, 계정별 동기화, 권한이 필요한 학부모 리포트를 연결한 과정입니다.",
+      "overview": "Resol Routine은 한국 중·고등학생을 위한 영어 듣기·읽기 학습 앱입니다. 백엔드는 학습 이벤트와 단어 복습, 학부모 리포트를 연결합니다.",
+      "problem": "완료한 퀴즈는 답안을 복원하고 일관된 리포트를 만들 수 있을 만큼 충분한 기록을 남겨야 합니다. 재전송은 올바른 계정 안에서 처리돼야 하며, 학부모 리포트는 로그인 여부만으로 접근을 허용해서는 안 됩니다.",
+      "decision": "버전별 학습 이벤트를 검증하고 퀴즈의 전체 답안을 보존합니다. 동기화와 재전송 처리를 계정별로 구분하며, 학부모 리포트에는 활성 자녀 연결과 이용 권한을 함께 요구합니다.",
+      "implementation": "버전 2 단어 퀴즈 완료 이벤트는 응답한 전체 문항 목록, 식별자 중복과 전체·정답 수 및 오답 기록의 일치 여부를 검사합니다. 버전 1의 계약은 별도로 유지합니다. 동기화는 퀴즈 기록과 개인 단어 변경 사항을 복원하며, 리포트 접근 시 인증, 자녀 관계, 이용 권한을 각각 확인합니다.",
+      "tradeoff": "이벤트 검증이 엄격할수록 클라이언트는 완전하고 일관된 기록을 보내야 합니다. 재시도 안전성은 동기화의 일관성을 위한 장치이며, 클라이언트가 보낸 학습 결과 자체의 진실성을 보장하지는 않습니다.",
+      "verification": "기록된 로컬 HTTP 통합 검사에서는 답안 복원, 리포트 집계, 계정 간 데이터 분리와 인증된 계정 삭제를 확인했습니다. 저장소에는 중복 재전송, 계정 범위, 학부모 리포트 권한을 확인하는 테스트가 있습니다.",
+      "boundary": "확인한 문서에서는 운영 환경 적용과 전체 기기 UI 검증이 남아 있었습니다. 이 사례는 구현한 데이터 처리 경로와 로컬 검증 범위를 다룹니다.",
+      "result": "계정별로 분리한 동기화",
+      "resultDetail": "퀴즈 기록과 재시도를 해당 데이터를 소유한 계정 안에서 처리합니다."
+    }
+  },
+  {
+    "slug": "whiskory",
+    "name": "Whiskory",
+    "category": "WEB & MOBILE",
+    "tone": "violet",
+    "languages": ["TypeScript"],
+    "tags": ["Next.js", "Firebase", "React Native"],
+    "kind": "case",
+    "flow": [
+      "Mobile app",
+      "API boundary",
+      "Service"
+    ],
+    "en": {
+      "status": "In development",
+      "title": "API isolation for web & mobile environments",
+      "summary": "Connecting a native app to a test backend while preserving the web environment’s protection.",
+      "overview": "Whiskory brings together a whiskey collection, tasting notes, discovery, and optional sharing. Its native app needs access to the same backend capabilities as the web app.",
+      "problem": "The existing staging site required a Vercel browser login. Native API requests could not complete that browser-based access flow, so the environment could not support the mobile integration as configured.",
+      "decision": "Introduce a separate mobile staging project while preserving the protected web environment. Expose a narrow set of API routes instead of opening every page in the staging deployment.",
+      "implementation": "The implementation permits health, membership, and selected authentication endpoints. It checks the deployment mode, Vercel project, API origins, and Firebase project together. Inconsistent configurations return an unavailable response; other routes return 404. Each allowed endpoint retains its own authentication checks.",
+      "tradeoff": "A route being reachable does not make it authorized. Deployment-level routing and endpoint-level authentication remain separate controls. The configuration must keep the mobile test environment and production resources from being mixed.",
+      "verification": "The recorded checkpoint passed 15 HTTP boundary checks against a compiled local server, alongside web and mobile tests and GitHub CI. Android execution with the new configuration was also verified.",
+      "boundary": "Staging API deployment, real provider sign-ins, and iOS validation remained open at the reviewed checkpoint. This case establishes an implemented and locally tested boundary, not a released mobile app.",
+      "result": "A narrower API surface",
+      "resultDetail": "Selected routes are reachable; endpoint authorization still applies."
+    },
+    "ko": {
+      "status": "개발 중",
+      "title": "웹·모바일 환경의 API 접근 경계 분리",
+      "summary": "웹 환경의 보호를 유지하면서 네이티브 앱을 테스트 백엔드에 연결하는 과정입니다.",
+      "overview": "Whiskory는 위스키 컬렉션, 시음 기록, 취향 탐색과 선택적 공유를 위한 서비스입니다. 네이티브 앱도 웹과 같은 백엔드 기능에 연결해야 합니다.",
+      "problem": "기존 스테이징 사이트는 Vercel의 브라우저 로그인을 요구했습니다. 네이티브 API 요청은 이 브라우저용 절차를 완료할 수 없어, 기존 설정으로는 모바일 통합을 진행할 수 없었습니다.",
+      "decision": "보호된 웹 환경을 유지하면서 모바일 전용 스테이징 프로젝트를 별도로 구성했습니다. 스테이징의 모든 페이지를 여는 대신 필요한 API 경로만 노출했습니다.",
+      "implementation": "상태 확인, 멤버십, 일부 인증 API만 허용합니다. 배포 모드, Vercel 프로젝트, API 주소, Firebase 프로젝트가 함께 일치하는지 검사합니다. 설정이 어긋나면 접근을 차단하고, 허용하지 않은 경로는 404로 응답합니다. 허용된 API 내부의 인증 검사도 유지합니다.",
+      "tradeoff": "경로에 도달할 수 있다는 것과 실행 권한이 있다는 것은 별개의 조건입니다. 배포 단계의 경로 제한과 API 내부의 인증을 각각 유지하며, 모바일 테스트 환경에 운영 자원이 섞이지 않도록 설정도 검증해야 합니다.",
+      "verification": "기록된 체크포인트에서는 컴파일된 로컬 서버에 대한 HTTP 경계 검사 15개와 웹·모바일 테스트, GitHub CI가 통과했습니다. 새 설정으로 Android 앱이 실행되는 것도 확인했습니다.",
+      "boundary": "확인한 체크포인트에서는 스테이징 API 배포, 실제 공급자 로그인, iOS 검증이 남아 있었습니다. 구현하고 로컬에서 검사한 접근 경계에 관한 사례이며, 모바일 앱의 출시 완료를 뜻하지 않습니다.",
+      "result": "필요한 API만 노출",
+      "resultDetail": "선택한 경로만 연결하고 각 API의 인증 조건을 그대로 유지합니다."
     }
   },
   {
@@ -201,132 +327,6 @@ export const projects = [
       "result": "대사 5,000개의 ID·화자·내용과 순서를 확인",
       "resultDetail": "486,002바이트의 JSON을 다시 읽어 원고 순서대로 모든 항목을 대조했습니다. 같은 파일 이름으로 저장을 재시도해도 기존 내용은 바뀌지 않았습니다.",
       "boundary": "본문의 최상위 문단을 대상으로 합니다. 표와 머리글, 각주는 대사 형식에서 제외합니다. 예제 파일과 편집기 화면을 확인했으며 Word에서의 동작과 실제 한글 입력기 조합은 별도 검증이 필요합니다."
-    }
-  },
-  {
-    "slug": "placia",
-    "name": "Placia",
-    "category": "TRAVEL & PRIVACY",
-    "tone": "blue",
-    "languages": ["Swift", "Kotlin", "TypeScript"],
-    "tags": ["PostgreSQL"],
-    "kind": "case",
-    "flow": [
-      "Identity",
-      "Device",
-      "Session"
-    ],
-    "en": {
-      "status": "In development",
-      "title": "Transactional identity & device registration",
-      "summary": "Keeping first-device registration consistent when requests race, expire, or repeat.",
-      "overview": "Placia is a private, on-device travel photo atlas. The product organizes travel memories around photos and places. This case examines the internal backend for creating an identity, approving a first device, and issuing a session.",
-      "problem": "Two accounts could compete to register the same device keys. An interrupted first login could also consume authorization without leaving a usable account and session. The important failure was a partially completed state that looked valid to the next request.",
-      "decision": "Treat first login as one state transition. Identity creation, first-device approval, session issuance, and an encrypted retry response are committed together in a PostgreSQL transaction.",
-      "implementation": "Device and key reservations acquire locks in a fixed order. Deferred database constraints reject incomplete transactions. An identical retry returns the existing session, so retrying does not create a second independent login result. Regression cases also cover cleanup during authorization expiry.",
-      "tradeoff": "The stronger consistency boundary adds locking, database constraints, and encryption-key management. Those mechanisms become part of the behavior that integration tests need to exercise.",
-      "verification": "The September 6 backend checkpoint records 241 unit and HTTP tests and 113 PostgreSQL integration tests, plus type checking, lint, build, and CI. These totals cover the complete backend suite, including registration, sessions, and internal recovery services—not each case individually.",
-      "boundary": "The implemented scope includes internal identity, session, device approval, and recovery services. Public login, native recovery flows, and production encryption-key operations remain outside the reviewed completion boundary.",
-      "result": "Atomic registration",
-      "resultDetail": "Identity, device approval, and session issuance share a transaction boundary."
-    },
-    "ko": {
-      "status": "개발 중",
-      "title": "계정·기기 등록의 트랜잭션 설계",
-      "summary": "요청이 겹치거나 중단되고 재시도돼도 첫 기기 등록의 일관성을 지키는 과정입니다.",
-      "overview": "Placia는 사진과 장소를 중심으로 여행의 기억을 정리하는 온디바이스 여행 사진 아틀라스입니다. 이 사례는 계정 생성, 첫 기기 승인, 세션 발급을 담당하는 내부 백엔드를 다룹니다.",
-      "problem": "서로 다른 계정이 같은 기기 키를 동시에 등록하려는 요청이 충돌할 수 있었습니다. 첫 로그인 도중 중단되면 인증 권한만 소비되고 사용할 계정과 세션은 남지 않을 수도 있었습니다. 일부만 완료된 상태가 다음 요청에서 정상으로 처리되지 않도록 해야 했습니다.",
-      "decision": "첫 로그인을 하나의 상태 변경으로 처리했습니다. 계정 생성, 첫 기기 승인, 세션 발급, 암호화된 재시도 응답을 하나의 PostgreSQL 트랜잭션으로 묶었습니다.",
-      "implementation": "기기와 키를 일정한 순서로 잠그고, 완성되지 않은 트랜잭션은 지연 검사하는 DB 제약으로 거부합니다. 동일한 요청을 다시 보내면 기존 세션을 반환해 별개의 로그인 결과를 만들지 않습니다. 인증 만료 중 정리 작업이 실행되는 경우도 회귀 테스트에 포함했습니다.",
-      "tradeoff": "일관성을 확보하는 만큼 잠금, DB 제약, 암호화 키 관리가 복잡해집니다. 통합 테스트는 이 장치들이 실제로 함께 작동하는지까지 확인해야 합니다.",
-      "verification": "9월 6일 백엔드 체크포인트에는 단위·HTTP 테스트 241건과 PostgreSQL 통합 테스트 113건, 타입 검사·린트·빌드·CI 통과가 기록돼 있습니다. 계정 등록, 세션, 내부 복구 서비스를 포함한 전체 백엔드 검증 수치이며 각 사례의 개별 테스트 수는 아닙니다.",
-      "boundary": "구현 범위는 내부 계정·세션·기기 승인·복구 서비스입니다. 공개 로그인, 네이티브 복구 흐름과 운영 암호화 키 관리는 확인한 완료 범위 밖에 남아 있습니다.",
-      "result": "원자적인 기기 등록",
-      "resultDetail": "계정 생성, 기기 승인, 세션 발급이 하나의 트랜잭션 안에서 완료됩니다."
-    }
-  },
-  {
-    "slug": "whiskory",
-    "name": "Whiskory",
-    "category": "WEB & MOBILE",
-    "tone": "violet",
-    "languages": ["TypeScript"],
-    "tags": ["Next.js", "Firebase", "React Native"],
-    "kind": "case",
-    "flow": [
-      "Mobile app",
-      "API boundary",
-      "Service"
-    ],
-    "en": {
-      "status": "In development",
-      "title": "API isolation for web & mobile environments",
-      "summary": "Connecting a native app to a test backend while preserving the web environment’s protection.",
-      "overview": "Whiskory brings together a whiskey collection, tasting notes, discovery, and optional sharing. Its native app needs access to the same backend capabilities as the web app.",
-      "problem": "The existing staging site required a Vercel browser login. Native API requests could not complete that browser-based access flow, so the environment could not support the mobile integration as configured.",
-      "decision": "Introduce a separate mobile staging project while preserving the protected web environment. Expose a narrow set of API routes instead of opening every page in the staging deployment.",
-      "implementation": "The implementation permits health, membership, and selected authentication endpoints. It checks the deployment mode, Vercel project, API origins, and Firebase project together. Inconsistent configurations return an unavailable response; other routes return 404. Each allowed endpoint retains its own authentication checks.",
-      "tradeoff": "A route being reachable does not make it authorized. Deployment-level routing and endpoint-level authentication remain separate controls. The configuration must keep the mobile test environment and production resources from being mixed.",
-      "verification": "The recorded checkpoint passed 15 HTTP boundary checks against a compiled local server, alongside web and mobile tests and GitHub CI. Android execution with the new configuration was also verified.",
-      "boundary": "Staging API deployment, real provider sign-ins, and iOS validation remained open at the reviewed checkpoint. This case establishes an implemented and locally tested boundary, not a released mobile app.",
-      "result": "A narrower API surface",
-      "resultDetail": "Selected routes are reachable; endpoint authorization still applies."
-    },
-    "ko": {
-      "status": "개발 중",
-      "title": "웹·모바일 환경의 API 접근 경계 분리",
-      "summary": "웹 환경의 보호를 유지하면서 네이티브 앱을 테스트 백엔드에 연결하는 과정입니다.",
-      "overview": "Whiskory는 위스키 컬렉션, 시음 기록, 취향 탐색과 선택적 공유를 위한 서비스입니다. 네이티브 앱도 웹과 같은 백엔드 기능에 연결해야 합니다.",
-      "problem": "기존 스테이징 사이트는 Vercel의 브라우저 로그인을 요구했습니다. 네이티브 API 요청은 이 브라우저용 절차를 완료할 수 없어, 기존 설정으로는 모바일 통합을 진행할 수 없었습니다.",
-      "decision": "보호된 웹 환경을 유지하면서 모바일 전용 스테이징 프로젝트를 별도로 구성했습니다. 스테이징의 모든 페이지를 여는 대신 필요한 API 경로만 노출했습니다.",
-      "implementation": "상태 확인, 멤버십, 일부 인증 API만 허용합니다. 배포 모드, Vercel 프로젝트, API 주소, Firebase 프로젝트가 함께 일치하는지 검사합니다. 설정이 어긋나면 접근을 차단하고, 허용하지 않은 경로는 404로 응답합니다. 허용된 API 내부의 인증 검사도 유지합니다.",
-      "tradeoff": "경로에 도달할 수 있다는 것과 실행 권한이 있다는 것은 별개의 조건입니다. 배포 단계의 경로 제한과 API 내부의 인증을 각각 유지하며, 모바일 테스트 환경에 운영 자원이 섞이지 않도록 설정도 검증해야 합니다.",
-      "verification": "기록된 체크포인트에서는 컴파일된 로컬 서버에 대한 HTTP 경계 검사 15개와 웹·모바일 테스트, GitHub CI가 통과했습니다. 새 설정으로 Android 앱이 실행되는 것도 확인했습니다.",
-      "boundary": "확인한 체크포인트에서는 스테이징 API 배포, 실제 공급자 로그인, iOS 검증이 남아 있었습니다. 구현하고 로컬에서 검사한 접근 경계에 관한 사례이며, 모바일 앱의 출시 완료를 뜻하지 않습니다.",
-      "result": "필요한 API만 노출",
-      "resultDetail": "선택한 경로만 연결하고 각 API의 인증 조건을 그대로 유지합니다."
-    }
-  },
-  {
-    "slug": "resol-routine",
-    "name": "Resol Routine",
-    "category": "LEARNING & SYNC",
-    "tone": "green",
-    "languages": ["Dart", "Python"],
-    "tags": ["Flutter", "PostgreSQL"],
-    "kind": "case",
-    "flow": [
-      "Learning event",
-      "Account scope",
-      "Report"
-    ],
-    "en": {
-      "status": "In development",
-      "title": "Account-scoped synchronization & authorization",
-      "summary": "Connecting answer restoration, account-scoped synchronization, and protected parent reports.",
-      "overview": "Resol Routine is a daily English listening and reading practice app for Korean secondary-school learners. The backend connects learning events, vocabulary review, and parent-facing reports.",
-      "problem": "A completed quiz must retain enough evidence to restore its answers and produce a consistent report. Retries must remain scoped to the correct account, and a parent report needs more than a valid login to be accessible.",
-      "decision": "Validate versioned learning events and preserve complete quiz evidence. Scope synchronization and retry handling to the account, and require an active child link plus the relevant entitlement before serving a parent report.",
-      "implementation": "Version 2 vocabulary-completion events require a complete answered-item list, unique item identifiers, and consistent totals, correct counts, and incorrect-item evidence. Version 1 retains its separate contract. Synchronization restores quiz evidence and personal-word changes. Report access checks authentication, the child relationship, and entitlement independently.",
-      "tradeoff": "Stricter event contracts require clients to send complete, consistent evidence. Retry safety protects synchronization consistency; it does not establish that a client-reported learning result is truthful.",
-      "verification": "Recorded local HTTP integration checks covered restored answers, report totals, isolation between accounts, and authenticated account deletion. Repository tests cover duplicate retries, account scope, and parent-report permissions.",
-      "boundary": "Production rollout and complete device UI journeys remained pending in the reviewed documentation. These results cover implemented and locally tested data paths.",
-      "result": "Account-scoped synchronization",
-      "resultDetail": "Quiz evidence and retries stay tied to the account that owns them."
-    },
-    "ko": {
-      "status": "개발 중",
-      "title": "계정별 동기화와 학부모 리포트 인가",
-      "summary": "답안 복원, 계정별 동기화, 권한이 필요한 학부모 리포트를 연결한 과정입니다.",
-      "overview": "Resol Routine은 한국 중·고등학생을 위한 영어 듣기·읽기 학습 앱입니다. 백엔드는 학습 이벤트와 단어 복습, 학부모 리포트를 연결합니다.",
-      "problem": "완료한 퀴즈는 답안을 복원하고 일관된 리포트를 만들 수 있을 만큼 충분한 기록을 남겨야 합니다. 재전송은 올바른 계정 안에서 처리돼야 하며, 학부모 리포트는 로그인 여부만으로 접근을 허용해서는 안 됩니다.",
-      "decision": "버전별 학습 이벤트를 검증하고 퀴즈의 전체 답안을 보존합니다. 동기화와 재전송 처리를 계정별로 구분하며, 학부모 리포트에는 활성 자녀 연결과 이용 권한을 함께 요구합니다.",
-      "implementation": "버전 2 단어 퀴즈 완료 이벤트는 응답한 전체 문항 목록, 식별자 중복과 전체·정답 수 및 오답 기록의 일치 여부를 검사합니다. 버전 1의 계약은 별도로 유지합니다. 동기화는 퀴즈 기록과 개인 단어 변경 사항을 복원하며, 리포트 접근 시 인증, 자녀 관계, 이용 권한을 각각 확인합니다.",
-      "tradeoff": "이벤트 검증이 엄격할수록 클라이언트는 완전하고 일관된 기록을 보내야 합니다. 재시도 안전성은 동기화의 일관성을 위한 장치이며, 클라이언트가 보낸 학습 결과 자체의 진실성을 보장하지는 않습니다.",
-      "verification": "기록된 로컬 HTTP 통합 검사에서는 답안 복원, 리포트 집계, 계정 간 데이터 분리와 인증된 계정 삭제를 확인했습니다. 저장소에는 중복 재전송, 계정 범위, 학부모 리포트 권한을 확인하는 테스트가 있습니다.",
-      "boundary": "확인한 문서에서는 운영 환경 적용과 전체 기기 UI 검증이 남아 있었습니다. 이 사례는 구현한 데이터 처리 경로와 로컬 검증 범위를 다룹니다.",
-      "result": "계정별로 분리한 동기화",
-      "resultDetail": "퀴즈 기록과 재시도를 해당 데이터를 소유한 계정 안에서 처리합니다."
     }
   },
   {

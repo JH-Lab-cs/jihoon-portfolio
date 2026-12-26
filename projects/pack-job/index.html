@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/pack-job/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../script.js" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=243c9bd1be7c">
+  <script src="../../script.js?v=243c9bd1be7c" defer></script>
 </head>
 <body id="top" data-page="pack-job">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,14 +36,19 @@
           <h1>PACK JOB</h1>
           <p class="case-product-title">A co-op cleanup game with a hungry mimic</p>
           <p class="case-summary">I’m building a first-person game for one to four players. Clean a hazardous site and get back to the boat. The mimic on your shoulder can swallow valuables or give a teammate a ride.</p>
+          <p class="case-decision"><strong>1,128 → 1,024 B</strong> · I packed five tiles into 22 bits. At the 1,392-tile limit, one update fits the entire floor and four players. I tested the largest map from 128 seeds locally.</p>
           <div class="case-meta">
-            <a class="text-link" href="#overview">How a round plays out <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#related-engineering">Building co-op play <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#packet-budget">Compare packet sizes <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#verification">Verification <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="cover-art capsule" data-cover="pack-job">
-    <img src="../../assets/pack-job.webp" width="924" height="348" alt="PACK JOB — a cleaner and a wide-eyed chest mimic.">
-  </div>
+        <figure class="gameplay" id="gameplay">
+    <video controls playsinline preload="none" width="1280" height="720" aria-label="Gameplay · 31 seconds"
+      aria-describedby="clip-description" poster="../../assets/pack-job-g5-main.png" src="../../assets/pack-job-play.mp4"></video>
+    <figcaption><a href="../../assets/pack-job-play.mp4">Gameplay · 31 seconds ↗</a>
+      <p id="clip-description">Local Unity tests, Dec 6–14, 2026. Silent footage of the mimic, cleaning from both players’ viewpoints, a monster encounter, and a teammate launch. The last shot replays the pickup at half speed.</p>
+    </figcaption>
+  </figure>
       </section>
     </div>
     <div class="case-layout container">
@@ -96,7 +101,7 @@
         <section class="engineering-intro" id="engineering">
           <p class="kicker"><a href="#top" aria-label="PACK JOB — View project">PACK JOB <span aria-hidden="true">↑</span></a> / Dev notes</p>
           <h2>Keeping the floor in sync for the whole crew</h2>
-          <p>If I can still see a stain my teammate just scrubbed away, we end up cleaning the same spot twice. I packed five dirt levels into 22 bits so the entire floor and all four players fit in one 1,024-byte update.</p>
+          <p>If I can still see a stain my teammate just scrubbed away, we end up cleaning the same spot twice. I packed the dirt levels of five tiles into 22 bits so the entire floor and all four players fit in one 1,024-byte update.</p>
           <figure class="study" id="packet-budget">
     <figcaption>How large is one four-player snapshot?</figcaption>
     <div class="budget-controls" hidden>
@@ -127,7 +132,7 @@
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
           <p>The simulation already uses 21 dirt levels per tile. A separate field needs five bits, leaving 11 unused values. Treating five adjacent entries as digits in base 21 gives 4,084,101 possible groups. All of them fit in 22 bits. This preserves every level while saving three bits per full group.</p>
-          <div class="implementation-walkthrough" id="execution-flow"><div class="invariant-note"><h3>What must stay true</h3><p>One accepted packet must reconstruct every tile of the current contract without reading any previous dirt values.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Identify the floor</h4><p>The seed and contract determine the order of the tiles. Reject a different seed or an older contract before using its floor data.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Map density to one digit</h4><p>The host stores values from 0 to 1,000 in increments of 50. Dividing by 50 maps them exactly to digits 0 through 20.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Pack a partial group too</h4><p>Five digits take 22 bits. A tail of one, two, three or four digits takes 5, 9, 14 or 18 bits. Pack the groups continuously and round to bytes just once.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Recover and validate</h4><p>Read each group using its bit width. Repeated division by 21 yields the original digits as remainders. Reject leftover digits or nonzero padding.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>What happens at the edges</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The last update was lost</th><td>The next accepted frame supplies a complete set of tile values.</td></tr><tr><th scope="row">Two tiles remain after the last full group</th><td>Encode them in 9 bits. There is no need to fill three empty slots.</td></tr><tr><th scope="row">The payload encodes an impossible group</th><td>Reject values outside the valid base-21 range rather than wrapping them into plausible dirt levels.</td></tr></tbody></table></div><p class="walkthrough-scope">The 1,392-tile ceiling comes from the layout formula. The generated maps in the test form a sample and may be smaller.</p></div>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What must stay true</h3><p>One accepted packet must reconstruct every tile of the current contract without reading any previous dirt values.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Identify the floor</h4><p>The seed and contract determine the order of the tiles. Reject a different seed or an older contract before using its floor data.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Map density to one digit</h4><p>The host stores values from 0 to 1,000 in increments of 50. Dividing by 50 maps them exactly to digits 0 through 20.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Pack a partial group too</h4><p>Five digits take 22 bits. A tail of one, two, three or four digits takes 5, 9, 14 or 18 bits. Pack the groups continuously and round to bytes just once.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Recover and validate</h4><p>Read each group using its bit width. Repeated division by 21 yields the original digits as remainders. Reject leftover digits or nonzero padding.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>What happens at the edges</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The last update was lost</th><td>The next accepted frame supplies a complete set of tile values.</td></tr><tr><th scope="row">Two tiles remain after the last full group</th><td>Encode them in 9 bits. There is no need to fill three empty slots.</td></tr><tr><th scope="row">The payload encodes an impossible group</th><td>Reject values outside the valid base-21 range rather than wrapping them into plausible dirt levels.</td></tr></tbody></table></div><p class="walkthrough-scope">The 1,392-tile ceiling comes from the layout formula. The generated maps in the test form a sample and may be smaller.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
           <p>A complete snapshot costs the same on a quiet floor as it does when four people are cleaning. There’s also extra arithmetic to pack and unpack the digits. In exchange, the receiver needs no history of missed changes. The largest layout uses the entire packet, so adding a field means revisiting this budget.</p>
@@ -145,7 +150,7 @@
     </div>
     <nav class="next-project container" aria-label="Next project">
       <a class="breadcrumb" href="../index.html"><svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg> All projects</a>
-      <a href="../forma/index.html"><span>Next project</span><strong>Forma <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></strong></a>
+      <a href="../forma/index.html"><span>Next project</span><strong>Formelt <svg aria-hidden="true" class="icon arr" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg></strong></a>
     </nav></main>
   <footer class="site-footer container">
     <span>© <span data-current-year>2026</span> Jihoon Lee</span>

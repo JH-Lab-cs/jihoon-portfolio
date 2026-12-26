@@ -3,16 +3,31 @@ export const projectMedia = [
     "project": "forma",
     "images": [
       {
+        "src": "assets/screens/formelt.png",
+        "width": 890,
+        "height": 560,
+        "en": {
+          "title": "Formelt 1.3.2 · Format selection",
+          "alt": "A transparent sample icon in Formelt with PNG, WebP and GIF options.",
+          "caption": "The English interface shows a multilingual filename and a transparency preview. Output formats appear before the file tools."
+        },
+        "ko": {
+          "title": "Formelt 1.3.2 · 변환 형식 선택",
+          "alt": "투명한 샘플 아이콘을 불러온 Formelt와 PNG, WebP, GIF 선택 목록.",
+          "caption": "영문 화면에서 여러 언어가 섞인 파일 이름과 투명 배경을 확인했습니다. 자주 쓰는 변환 형식을 파일 도구보다 먼저 보여 줍니다."
+        }
+      },
+      {
         "src": "assets/screens/forma-queue.png",
         "width": 1120,
         "height": 728,
         "en": {
-          "title": "Six inputs, one conversion queue",
+          "title": "Forma 1.0 · Six inputs, one queue",
           "alt": "Forma in dark mode with images, video and audio in a queue and per-file format controls.",
           "caption": "Windows build under Wine with six sample files. The MOV row uses GIF while other rows retain their own formats."
         },
         "ko": {
-          "title": "여섯 파일을 한 번에 설정하는 목록",
+          "title": "Forma 1.0 · 여섯 파일의 일괄 설정",
           "alt": "사진, 영상, 음원 여섯 개와 행별 출력 형식을 보여 주는 Forma의 어두운 화면.",
           "caption": "Windows 빌드를 Wine에서 실행한 화면입니다. 샘플 여섯 개 중 MOV 한 줄만 GIF로 바꾸고 다른 행은 각자의 설정을 유지합니다."
         }
@@ -131,8 +146,9 @@ export const desk = {
   mimic: { src: 'assets/windowsill-mimic.png', x: 233, y: 589, size: 68 },
 };
 export const covers = [
-  { slug: 'pack-job', src: 'assets/pack-job.webp', width: 924, height: 348, en: '', ko: '' },
-  { slug: 'forma', src: 'assets/forma.png', width: 64, height: 64, en: 'Batch file conversion', ko: '파일 일괄 변환' },
+  { slug: 'pack-job', src: 'assets/pack-job-g5-header.png', width: 920, height: 430, en: '', ko: '' },
+  { slug: 'forma', src: 'assets/formelt.png', width: 64, height: 64, en: 'Local file conversion · 1.3.2', ko: '로컬 파일 변환 · 1.3.2' },
+  { slug: 'placia', src: 'assets/placia.png', width: 180, height: 180, en: 'Travel journal', ko: '여행 기록과 사진 정리' },
   { slug: 'folder-preview', src: 'assets/folder-preview.png', width: 64, height: 64, en: 'File previews for Windows', ko: 'Windows 파일 미리보기' },
 ];
 
@@ -143,7 +159,10 @@ export const editors = [
 ];
 export const sprite = 'assets/forma-sprite.png';
 
+export const gameplay = { poster: 'assets/pack-job-g5-main.png', src: 'assets/pack-job-play.mp4' };
+
 export const publicAssets = [
+  gameplay.poster, gameplay.src,
   'style.css', 'script.js', 'assets/favicon.svg', desk.src, desk.mimic.src,
   ...covers.map((cover) => cover.src),
   ...editors.map((editor) => editor.src), sprite,

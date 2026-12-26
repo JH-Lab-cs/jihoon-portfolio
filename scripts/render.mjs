@@ -7,16 +7,17 @@ import { projects } from '../content/projects.mjs';
 import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
 import { icon } from './icons.mjs';
-import { engineeringFigure, mimicFigure } from './figures.mjs';
+import { engineeringFigure, mimicFigure, gameplayFigure, encodingFigure, retryFigure } from './figures.mjs';
 import { covers, desk, editors, projectMedia } from '../content/media.mjs';
+import { highlights } from '../content/highlights.mjs';
 import { implementationEvidence } from '../content/evidence.mjs';
 
 /** @typedef {'en' | 'ko'} Locale */
 /** @typedef {typeof projects[number]} Project */
 const illustratedProjects = [...covers, ...editors];
 
-// A cached copy of the old mask script or CSS cannot display the text grid.
-const deskVersion = hash('sha256', ['style.css', 'script.js'].map((file) =>
+// The pages share presentation and behavior, including the linked project panels.
+const assetVersion = hash('sha256', ['style.css', 'script.js'].map((file) =>
   readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')).join('\n')).slice(0, 12);
 
 /** @param {string} value */
@@ -73,7 +74,7 @@ function layout(locale, page, content, title, description, basePath = '/') {
   const languageLink = /** @param {Locale} lang */ (lang) => page === 'not-found'
     ? `${basePath}${pagePath(lang, page)}` : relativeLink(pagePath(locale, page), pagePath(lang, page));
   const workActive = !['home', 'contact', 'not-found'].includes(page);
-  const version = page === 'home' || page === 'contact' ? `?v=${deskVersion}` : '';
+  const version = `?v=${assetVersion}`;
   return `<!DOCTYPE html>
 <html lang="${locale}">
 <head>
@@ -166,41 +167,39 @@ function projectStack(project) {
   return [...project.languages, ...project.tags].map(escapeHtml).join(' · ');
 }
 
-/** @param {Project} project @param {Locale} locale */
-function featuredStory(project, locale) {
-  const c = copy[locale];
-  if (project.slug === 'pack-job') {
-    const { title, summary } = productProfile(project, locale);
-    return { title, summary, anchor: '', action: c.meetGame };
-  }
-  const { title, summary } = project[locale];
-  return { title, summary, anchor: '#engineering', action: c.readNotes };
-}
-
 /** @param {Locale} locale */
 function notes(locale) {
   const { c, href } = helpers(locale, 'home');
-  const featured = covers.map((item) => findProject(item.slug));
   return `<section class="dev-notes container" id="selected-work" aria-labelledby="notes-title">
-    <div class="note-index">
+    <div class="section-heading">
       <h2 id="notes-title">${c.notes}</h2>
-      <div class="note-links" aria-labelledby="notes-title">
-        ${featured.map(({ name, slug }) => `<a id="topic-${slug}" href="${href(slug)}" data-note="note-${slug}">${escapeHtml(name)}</a>`).join('\n        ')}
-      </div>
+      <a class="text-link" href="${href('projects')}">${c.allWork} ${icon.arr}</a>
     </div>
-    ${featured.map((project, index) => {
-      const { slug, name } = project;
-      const p = featuredStory(project, locale);
+    <div class="note-links" aria-labelledby="notes-title">
+      ${highlights.map((item) => `<a id="topic-${item.slug}" href="${href(item.slug)}" data-note="note-${item.slug}">
+        <span class="note-name">${escapeHtml(findProject(item.slug).name)}</span>
+        <strong>${escapeHtml(item[locale].metric)}</strong>
+        <span class="note-label">${escapeHtml(item[locale].label)}</span>
+      </a>`).join('')}
+    </div>
+    ${highlights.map((item, index) => {
+      const { slug, anchor } = item;
+      const project = findProject(slug);
+      const product = productProfile(project, locale);
+      const proof = item[locale];
       return `<article id="note-${slug}" class="note-preview"${index ? ' hidden' : ''}>
-        <a class="preview-art" href="${href(slug)}" aria-label="${escapeHtml(name)} — ${c.viewProject}">${coverImage(locale, 'home', project)}</a>
+        <a class="preview-art" href="${href(slug)}" aria-label="${escapeHtml(project.name)} — ${c.viewProject}">${coverImage(locale, 'home', project)}</a>
         <div class="note-body">
           <p class="meta">${projectStack(project)}</p>
-          <h3>${escapeHtml(p.title)}</h3>
-          <p>${escapeHtml(p.summary)}</p>
-          <a class="text-link" href="${href(slug)}${p.anchor}">${escapeHtml(p.action)} ${icon.arr}</a>
+          <h3>${escapeHtml(product.title)}</h3>
+          <p>${escapeHtml(proof.decision)}</p>
+          <div class="case-meta">
+            <a class="text-link" href="${href(slug)}${slug === 'pack-job' ? '#gameplay' : ''}">${slug === 'pack-job' ? c.meetGame : c.viewProject} ${icon.arr}</a>
+            <a class="text-link" href="${href(slug)}#${anchor}">${escapeHtml(proof.action)} ${icon.arr}</a>
+          </div>
         </div>
       </article>`;
-    }).join('\n    ')}
+    }).join('')}
   </section>`;
 }
 
@@ -227,11 +226,10 @@ function editorLinks(locale, page) {
 /** @param {Locale} locale */
 function earlierWork(locale) {
   const { c, href } = helpers(locale, 'home');
-  const others = projects.filter((p) => !illustratedProjects.some((cover) => cover.slug === p.slug));
+  const others = projects.filter((p) => !highlights.some((item) => item.slug === p.slug) && !editors.some((item) => item.slug === p.slug));
   return `<section class="more-work container" aria-labelledby="more-title">
     <div class="section-heading">
       <h2 id="more-title">${c.other}</h2>
-      <a class="text-link" href="${href('projects')}">${c.allWork} ${icon.arr}</a>
     </div>
     <table class="archive" aria-labelledby="more-title">
       <thead><tr>
@@ -262,9 +260,9 @@ export function renderHome(locale) {
       </div>
     </section>
     ${notes(locale)}
-    ${editorLinks(locale, 'home')}
+    ${topics(locale)}
     ${earlierWork(locale)}
-    ${topics(locale)}`, c.siteTitle, c.description);
+    ${editorLinks(locale, 'home')}`, c.siteTitle, c.description);
 }
 
 /** @param {Locale} locale */
@@ -293,6 +291,7 @@ export function renderProjects(locale) {
       <h2 class="sr-only">${c.allWork}</h2>
       ${projects.map((project, index) => {
         const product = productProfile(project, locale);
+        const proof = highlights.find((item) => item.slug === project.slug)?.[locale];
         return `<article class="project-card">
           <a class="project-link" href="${href(project.slug)}">
             <div class="identity">
@@ -304,6 +303,7 @@ export function renderProjects(locale) {
             <div class="project-copy">
               <h4>${escapeHtml(product.title)}</h4>
               <p>${escapeHtml(product.summary)}</p>
+              ${proof ? `<p class="list-result"><strong>${escapeHtml(proof.metric)}</strong> · ${escapeHtml(proof.label)}</p>` : ''}
               <ul class="project-features">${product.workflow.map((item) => `<li>${escapeHtml(item.title)}</li>`).join('')}</ul>
             </div>
             ${icon.arr}
@@ -323,7 +323,7 @@ function renderWalkthrough(locale, project) {
   const details = walkthroughs.find((item) => item.project === project.slug)?.[locale];
   if (!details) return '';
   const c = copy[locale];
-  return `<div class="implementation-walkthrough" id="execution-flow"><div class="invariant-note"><h3>${c.invariantLabel}</h3><p>${escapeHtml(details.invariant)}</p></div><h3>${c.flowLabel}</h3><ol class="execution-steps">${details.steps.map((step, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h4>${escapeHtml(step.title)}</h4><p>${escapeHtml(step.detail)}</p></div></li>`).join('')}</ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>${c.scenariosLabel}</caption><thead><tr><th scope="col">${c.scenarioLabel}</th><th scope="col">${c.expectedLabel}</th></tr></thead><tbody>${details.checks.map(([scenario, expected]) => `<tr><th scope="row">${escapeHtml(scenario)}</th><td>${escapeHtml(expected)}</td></tr>`).join('')}</tbody></table></div><p class="walkthrough-scope">${escapeHtml(details.scope)}</p></div>`;
+  return `<details class="implementation-walkthrough" id="execution-flow"><summary>${c.showSteps}</summary><div class="invariant-note"><h3>${c.invariantLabel}</h3><p>${escapeHtml(details.invariant)}</p></div><h3>${c.flowLabel}</h3><ol class="execution-steps">${details.steps.map((step, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h4>${escapeHtml(step.title)}</h4><p>${escapeHtml(step.detail)}</p></div></li>`).join('')}</ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>${c.scenariosLabel}</caption><thead><tr><th scope="col">${c.scenarioLabel}</th><th scope="col">${c.expectedLabel}</th></tr></thead><tbody>${details.checks.map(([scenario, expected]) => `<tr><th scope="row">${escapeHtml(scenario)}</th><td>${escapeHtml(expected)}</td></tr>`).join('')}</tbody></table></div><p class="walkthrough-scope">${escapeHtml(details.scope)}</p></details>`;
 }
 
 /** @param {Locale} locale @param {Project} project @param {string} title */
@@ -378,7 +378,11 @@ export function renderProject(locale, project) {
   if (!isGame && relatedNotes) toc.push(['related-engineering', relatedTitle]);
   toc.push(['boundary', c.boundary]);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const cover = coverImage(locale, project.slug, project);
+  const proof = highlights.find((item) => item.slug === project.slug)?.[locale];
+  const cover = isGame ? gameplayFigure(locale, asset)
+    : isForma ? encodingFigure(locale)
+    : project.slug === 'placia' ? retryFigure(locale)
+    : coverImage(locale, project.slug, project);
   const jump = (/** @type {string} */ id, /** @type {string} */ label) =>
     `<a class="text-link" href="#${id}">${escapeHtml(label)} <span aria-hidden="true">↓</span></a>`;
   return layout(locale, project.slug, `
@@ -390,9 +394,10 @@ export function renderProject(locale, project) {
           <h1>${escapeHtml(project.name)}</h1>
           <p class="case-product-title">${escapeHtml(product.title)}</p>
           <p class="case-summary">${escapeHtml(product.summary)}</p>
+          ${proof ? `<p class="case-decision">${isGame ? `<strong>${escapeHtml(proof.metric)}</strong> · ` : ''}${escapeHtml(proof.decision)}</p>` : ''}
           <div class="case-meta">
-            ${isGame ? jump('overview', overviewTitle) : jump('engineering', c.readCase)}
-            ${isGame && relatedNotes ? jump('related-engineering', relatedTitle) : ''}
+            ${isGame && proof ? jump('packet-budget', proof.action) : jump('engineering', isForma ? c.legacyQueue : c.readNotes)}
+            ${proof && !isForma ? jump('verification', c.verification) : ''}
             ${hasScreens ? jump('product-screens', c.viewScreens) : ''}
             ${isForma ? jump('forma-editors', c.editors) : ''}
           </div>
@@ -462,11 +467,9 @@ export function renderContact(locale) {
       <h2>${c.practiceTitle}</h2>
       <div><p>${c.practiceIntro}</p>
         <ul class="reading-list">
-          ${covers.map(({ slug }) => {
-            const item = findProject(slug);
-            const story = featuredStory(item, locale);
-            return `<li><a href="${href(slug)}${story.anchor}"><span>${escapeHtml(item.name)}</span>${escapeHtml(story.title)} ${icon.arr}</a></li>`;
-          }).join('')}
+          ${highlights.map(({ slug, date, anchor, [locale]: result }) =>
+            `<li><a href="${href(slug)}#${anchor}"><span>${escapeHtml(findProject(slug).name)}<time datetime="${date}">${date}</time></span><div>${escapeHtml(result.label)}<strong>${escapeHtml(result.metric)}</strong></div> ${icon.arr}</a></li>`
+          ).join('')}
         </ul>
         <a class="text-link" href="${href('home')}#approach">${c.approachTitle} ${icon.arr}</a>
       </div>

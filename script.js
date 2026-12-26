@@ -135,7 +135,7 @@
   if (list && tabs.length && panels.every(Boolean)) {
     list.setAttribute('role', 'tablist');
     const compact = window.matchMedia('(max-width: 670px)');
-    const orientList = () => list.setAttribute('aria-orientation', compact.matches ? 'horizontal' : 'vertical');
+    const orientList = () => list.setAttribute('aria-orientation', compact.matches ? 'vertical' : 'horizontal');
     orientList();
     compact.addEventListener('change', orientList);
     tabs.forEach((tab, index) => {

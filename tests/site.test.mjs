@@ -10,14 +10,15 @@ import { capabilities, investigations } from '../content/engineering.mjs';
 import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
 import { projectMedia, publicAssets } from '../content/media.mjs';
+import { highlights } from '../content/highlights.mjs';
 import { implementationEvidence } from '../content/evidence.mjs';
 
 const pages = renderAll();
 const documents = new Map([...pages].map(([path, html]) => [path, parseHTML(html).document]));
 const assets = new Set(publicAssets);
-const featured = ['pack-job', 'forma', 'folder-preview'];
+const featured = ['pack-job', 'forma', 'placia'];
 const editorSlugs = ['forma-photo', 'forma-slides', 'forma-write'];
-const earlier = ['placia', 'whiskory', 'resol-routine', 'quant-research', 'resol-math'];
+const earlier = ['resol-routine', 'whiskory', 'folder-preview', 'quant-research', 'resol-math'];
 
 function isContactLink(element, value) {
   if (value !== 'https://github.com/JH-Lab-cs' && value !== `mailto:${contactEmail}`) return false;
@@ -31,7 +32,7 @@ function isContactLink(element, value) {
 
 test('both languages include every project and the existing public routes', () => {
   assert.equal(pages.size, 30);
-  assert.deepEqual(projects.map((project) => project.slug), [...featured, ...editorSlugs, ...earlier]);
+  assert.deepEqual(projects.map((project) => project.slug), [...featured, ...earlier.slice(0, 3), ...editorSlugs, ...earlier.slice(3)]);
   for (const locale of ['en', 'ko']) {
     for (const page of ['home', 'projects', 'contact', 'not-found', ...projects.map((project) => project.slug)]) {
       const doc = documents.get(pagePath(locale, page));
@@ -47,7 +48,7 @@ test('both languages include every project and the existing public routes', () =
     assert.equal(home.querySelectorAll('.note-preview').length, 3);
     assert.equal(home.querySelectorAll('.archive tbody tr').length, 5);
     assert.deepEqual([...home.querySelectorAll('.note-links a, .editor-links a, .archive a')].map((link) => link.getAttribute('href')),
-      [...featured, ...editorSlugs, ...earlier].map((slug) => `projects/${slug}/index.html`));
+      [...featured, ...earlier, ...editorSlugs].map((slug) => `projects/${slug}/index.html`));
   }
 });
 
@@ -181,7 +182,9 @@ test('each main case includes a bilingual execution sequence, invariant, and acc
     for (const locale of ['en', 'ko']) {
       const doc = documents.get(pagePath(locale, entry.project));
       const flow = doc.querySelector('#implementation #execution-flow');
-      assert.ok(flow);
+      assert.equal(flow.localName, 'details');
+      assert.equal(flow.hasAttribute('open'), false);
+      assert.equal(flow.querySelector('summary').textContent, copy[locale].showSteps);
       assert.equal(flow.querySelector('.invariant-note p').textContent, entry[locale].invariant);
       assert.equal(flow.querySelectorAll('.execution-steps li').length, 4);
       assert.equal(flow.querySelectorAll('tbody tr').length, 3);
@@ -237,7 +240,7 @@ test('one design is published and retired edition links are removed', () => {
 
 test('product screens have local assets, dimensions, captions, and explicit image links', async () => {
   assert.deepEqual(projectMedia.flatMap((item) => item.images.map((image) => image.src)), [
-    'assets/screens/forma-queue.png', 'assets/screens/folder-preview.png',
+    'assets/screens/formelt.png', 'assets/screens/forma-queue.png', 'assets/screens/folder-preview.png',
     'assets/screens/forma-photo.png', 'assets/screens/forma-slides.png', 'assets/screens/forma-write.png',
     'assets/screens/placia-atlas.webp', 'assets/screens/placia-capsules.webp', 'assets/screens/whiskory-collection.png',
   ]);
@@ -425,7 +428,7 @@ test('mobile menu closes on navigation, outside clicks, and desktop breakpoint c
   assert.equal(f.document.querySelector('[data-current-year]').textContent, String(new Date().getFullYear()));
 });
 
-test('the profile distinguishes recent game and Rust work from earlier app and backend experience', () => {
+test('the profile connects performance and data consistency to game, desktop and mobile work', () => {
   for (const locale of ['en', 'ko']) {
     const home = documents.get(pagePath(locale, 'home'));
     const about = documents.get(pagePath(locale, 'contact'));
@@ -437,16 +440,28 @@ test('the profile distinguishes recent game and Rust work from earlier app and b
       assert.doesNotMatch(page.documentElement.textContent, /Game & Rust Developer/);
     }
     const intro = home.querySelector('.hero .intro').textContent;
-    assert.match(intro, ko ? /백엔드.*모바일 앱.*최근.*Unity.*PACK JOB.*Rust.*효율적인 데스크톱 도구/ :
-      /backend services.*mobile apps.*These days.*PACK JOB.*Unity.*efficient desktop tools.*Rust/);
+    assert.match(intro, ko ? /성능.*데이터 일관성.*Unity.*협동 게임.*Rust.*모바일 앱.*백엔드/ :
+      /responsive.*data consistent.*multiplayer.*Unity.*desktop.*Rust.*backends.*mobile apps/);
     for (const bio of [intro, about.querySelector('.about').textContent]) {
       assert.doesNotMatch(bio, /TypeScript|Python|Kotlin|Swift|Dart/);
     }
-    assert.equal(home.querySelector('#more-title').textContent, ko ? '이전 프로젝트' : 'Earlier projects');
+    assert.equal(home.querySelector('#more-title').textContent, ko ? '다른 프로젝트' : 'More projects');
     assert.match(about.querySelector('.about').textContent.replace(/\s+/g, ' '),
-      /Placia.*Resol Routine.*API.*PACK JOB.*Rust.*Forma/);
-    assert.match(listing.querySelector('.page-heading').textContent, ko ? /최근.*Unity.*C#.*Rust.*모바일/ : /current.*Unity.*C#.*Rust.*mobile/);
+      /Placia.*Resol Routine.*API.*PACK JOB.*Formelt/);
+    assert.match(listing.querySelector('.page-heading').textContent, ko ? /Unity.*C#.*Rust.*모바일.*백엔드/ : /Unity.*C#.*Rust.*backends.*mobile/);
     assert.equal(home.querySelector('.note-preview:not([hidden])').id, 'note-pack-job');
+  }
+});
+
+test('the profile offers only GitHub and email and publishes no PDF files', () => {
+  assert.ok(!publicAssets.some((path) => /\.pdf$/i.test(path)));
+  for (const locale of ['en', 'ko']) {
+    for (const page of ['home', 'contact']) {
+      const doc = documents.get(pagePath(locale, page));
+      const links = [...doc.querySelectorAll('.socials a')];
+      assert.deepEqual(links.map((link) => link.getAttribute('href')), [github, `mailto:${contactEmail}`]);
+      assert.equal(doc.querySelector('a[download]'), null);
+    }
   }
 });
 
@@ -527,23 +542,30 @@ test('the developer desk and the three featured notes have working static links 
       assert.equal(link.getAttribute('href'), url);
       assert.equal(panel.hidden, index !== 0);
       const game = slug === 'pack-job';
-      const story = game ? productProfiles.find((item) => item.slug === slug) : projects[index];
+      const story = productProfiles.find((item) => item.slug === slug);
       assert.equal(panel.querySelector('h3').textContent, story[locale].title);
       assert.equal(panel.querySelector('.preview-art').getAttribute('href'), url);
-      assert.equal(panel.querySelector('.text-link').getAttribute('href'), game ? url : url + '#engineering');
+      assert.equal(panel.querySelector('.text-link').getAttribute('href'), game ? url + '#gameplay' : url);
     }
     const capsule = home.querySelector('#note-pack-job .capsule img');
-    assert.match(capsule.getAttribute('src'), /assets\/pack-job\.webp$/);
+    assert.match(capsule.getAttribute('src'), /assets\/pack-job-g5-header\.png$/);
     assert.equal(capsule.getAttribute('alt'), copy[locale].gameAlt);
-    assert.equal(capsule.getAttribute('width'), '924');
-    assert.equal(capsule.getAttribute('height'), '348');
+    assert.equal(capsule.getAttribute('width'), '920');
+    assert.equal(capsule.getAttribute('height'), '430');
     const game = documents.get(pagePath(locale, 'pack-job'));
-    assert.ok(game.querySelector('.case-heading .capsule'));
+    const clip = game.querySelector('.case-heading video[controls][playsinline]');
+    assert.equal(clip.getAttribute('preload'), 'none');
+    assert.equal(clip.hasAttribute('autoplay'), false);
+    assert.match(clip.getAttribute('poster'), /assets\/pack-job-g5-main\.png$/);
+    assert.match(clip.getAttribute('src'), /assets\/pack-job-play\.mp4$/);
+    assert.equal(game.getElementById(clip.getAttribute('aria-describedby')).textContent, copy[locale].videoCaption);
+    assert.equal(game.querySelector('.gameplay a').getAttribute('href'), clip.getAttribute('src'));
+    assert.ok(assets.has(new URL(clip.getAttribute('poster'), `https://portfolio.test/${pagePath(locale, 'pack-job')}`).pathname.slice(1)));
     assert.match(game.querySelector('.case-summary').textContent, locale === 'ko' ? /1~4명/ : /one to four players/);
     assert.match(game.getElementById('overview').textContent, locale === 'ko' ? /협동/ : /co-op cleanup/);
     assert.match(game.getElementById('overview').textContent, /70%.*80%.*90%/);
     assert.doesNotMatch(game.body.textContent, /V8\.1/);
-    assert.ok(documents.get(pagePath(locale, 'forma')).querySelector('.bench').textContent.includes('2.859 s'));
+    assert.ok(documents.get(pagePath(locale, 'forma')).querySelector('#engineering .bench').textContent.includes('2.859 s'));
     assert.equal(documents.get(pagePath(locale, 'folder-preview')).querySelectorAll('.lifecycle li').length, 3);
   }
 });
@@ -553,7 +575,7 @@ test('featured notes work with mouse, keyboard, deep links and the language swit
     const f = await uiFixture(locale, 'home', '#note-forma');
     const tabs = [...f.document.querySelectorAll('[role="tablist"] [role="tab"]')];
     assert.equal(tabs.length, 3);
-    assert.equal(tabs[0].parentElement.getAttribute('aria-orientation'), 'vertical');
+    assert.equal(tabs[0].parentElement.getAttribute('aria-orientation'), 'horizontal');
     const selected = (index) => {
       tabs.forEach((tab, i) => {
         const panel = f.document.getElementById(tab.getAttribute('aria-controls'));
@@ -692,16 +714,17 @@ test('PACK JOB leads with the game and co-op decisions before a dedicated networ
     const home = documents.get(pagePath(locale, 'home'));
     const about = documents.get(pagePath(locale, 'contact'));
     const lead = home.querySelector('#note-pack-job .note-body');
-    assert.match(home.querySelector('.hero .intro').textContent, ko ? /Unity.*협동.*PACK JOB.*만들/ : /building PACK JOB.*co-op.*Unity/);
+    assert.match(home.querySelector('.hero .intro').textContent, ko ? /Unity.*협동 게임/ : /multiplayer games in Unity/);
     assert.equal(lead.querySelector('h3').textContent, game.querySelector('.case-product-title').textContent);
-    assert.equal(lead.querySelector('p:not(.meta)').textContent, game.querySelector('.case-summary').textContent);
-    assert.match(lead.textContent.replace(/\s+/g, ' '), ko ? /협동 청소 게임.*1~4명.*만들고.*미믹.*동료/ : /co-op cleanup game.*building.*one to four.*mimic.*teammate/);
-    assert.doesNotMatch(lead.textContent, /비트|바이트|bytes|bits|1,024/);
+    assert.equal(lead.querySelector('p:not(.meta)').textContent, highlights[0][locale].decision);
+    assert.match(lead.textContent.replace(/\s+/g, ' '), ko ? /협동 청소 게임.*22비트.*1,392칸.*128개/ : /co-op cleanup game.*22 bits.*1,392.*128 seeds/);
+    assert.match(game.querySelector('.case-summary').textContent, ko ? /1~4명.*미믹.*동료/ : /one to four.*mimic.*teammate/);
+    assert.ok(game.querySelector('.case-decision').textContent.includes('1,128 → 1,024 B'));
     assert.equal(lead.querySelector('a').textContent.trim(), copy[locale].meetGame);
     const gameLink = about.querySelector('.reading-list a');
-    assert.equal(gameLink.getAttribute('href'), '../projects/pack-job/index.html');
-    assert.ok(gameLink.textContent.includes(lead.querySelector('h3').textContent));
-    assert.deepEqual([...game.querySelectorAll('.case-meta a')].map((a) => a.getAttribute('href')), ['#overview', '#related-engineering']);
+    assert.equal(gameLink.getAttribute('href'), '../projects/pack-job/index.html#packet-budget');
+    assert.ok(gameLink.textContent.includes(highlights[0][locale].metric));
+    assert.deepEqual([...game.querySelectorAll('.case-meta a')].map((a) => a.getAttribute('href')), ['#packet-budget', '#verification']);
     const story = ['overview', 'related-engineering', 'engineering'];
     assert.deepEqual([...game.querySelectorAll('.case-article > section')].slice(0, 3).map((s) => s.id), story);
     assert.deepEqual([...game.querySelectorAll('.case-toc a')].slice(0, 3).map((a) => a.getAttribute('href')), story.map((id) => '#' + id));
@@ -766,6 +789,12 @@ test('the PACK JOB comparison uses whole-stream rounding for every valid floor s
   }
 });
 
+test('a walkthrough deep link opens its steps and keeps the target in translation', async () => {
+  const f = await uiFixture('en', 'placia', '#execution-flow');
+  assert.ok(f.document.getElementById('execution-flow').hasAttribute('open'));
+  assert.ok(f.document.querySelector('.language-switch a:not([hidden])').getAttribute('href').endsWith('#execution-flow'));
+});
+
 test('the desktop reading guide marks one section and batches fast scroll events', async () => {
   const f = await uiFixture('ko', 'pack-job', '#implementation-evidence');
   assert.ok(f.document.querySelector('#implementation-evidence').hasAttribute('open'));
@@ -794,18 +823,22 @@ test('the desktop reading guide marks one section and batches fast scroll events
   assert.deepEqual(active(), ['#implementation']);
 });
 
-test('Forma connects the privacy motivation and Rust choice to the measured work in both languages', () => {
+test('Formelt separates encoder measurements from the earlier Forma queue experiment in both languages', () => {
   for (const locale of ['en', 'ko']) {
     const ko = locale === 'ko';
     const home = documents.get(pagePath(locale, 'home'));
     const forma = documents.get(pagePath(locale, 'forma'));
     const summary = forma.querySelector('.case-summary').textContent;
-    assert.match(summary, ko ? /해킹.*사진 속 개인정보.*유출.*서버.*올리지 않고.*제 컴퓨터/ : /hacked.*leak.*personal information.*photos.*my computer.*without uploading.*server/);
-    assert.match(forma.querySelector('#overview').textContent, ko ? /게임.*WebP.*HEIC.*JPG/ : /game.*WebP.*HEIC.*JPG/);
-    const note = forma.querySelector('#engineering > p:not(.kicker)').textContent;
-    assert.match(note, ko ? /해킹.*사진.*개인정보.*유출.*업로드 없이.*컴퓨터/ : /hack.*personal information.*photos.*locally/);
-    assert.ok(home.querySelector('#note-forma .note-body').textContent.includes(note));
-    assert.match(home.querySelector('#note-forma .note-body').textContent.replace(/\s+/g, ' '), ko ? /게임.*사진.*메모리.*Rust/ : /game.*photos.*Rust.*memory/);
+    assert.match(summary, ko ? /사진.*서버에 올리지 않고.*Forma.*Formelt 1.3.2.*PDF.*MP4/ : /Formelt.*formerly Forma.*photos.*without uploading.*1.3.2.*PDF.*MP4/);
+    assert.match(forma.querySelector('#overview').textContent, ko ? /게임.*WebP.*HEIC.*JPG.*영어.*중국어/ : /game.*WebP.*HEIC.*JPG.*English.*Chinese/);
+    const encoder = forma.querySelector('.case-heading #encoding');
+    assert.match(encoder.textContent, ko ? /1.3.2.*[\s\S]*합성 영상.*3회.*중앙값.*Windows/ : /1.3.2.*[\s\S]*three runs.*synthetic.*median.*Windows/);
+    assert.deepEqual([...encoder.querySelectorAll('td')].map((cell) => cell.textContent),
+      ['126.2 MiB', '115.6 MiB', '369.5 MiB', '344.8 MiB']);
+    assert.match(forma.querySelector('#engineering .bench caption').textContent, /Forma 1\.0/);
+    assert.match(forma.querySelector('#engineering > p:not(.kicker)').textContent, /Forma 1\.0/);
+    assert.match(home.querySelector('#note-forma .note-body').textContent.replace(/\s+/g, ' '), ko ? /Rust.*MP4.*스레드.*바이트/ : /Rust.*thread.*MP4.*byte/);
+    assert.match(forma.querySelector('#implementation-evidence').textContent, /two_pass\.rs.*smoke\.py/);
     for (const [section, heading] of [['local-files', 'localFiles'], ['why-rust', 'whyRust']]) {
       const label = forma.querySelector(`#engineering #${section}`);
       assert.equal(label.textContent, copy[locale][heading]);
@@ -813,7 +846,7 @@ test('Forma connects the privacy motivation and Rust choice to the measured work
     }
     assert.ok(forma.querySelector('.case-toc a[href="#why-rust"]'));
     assert.match(forma.querySelector('#implementation-evidence').textContent, /preferences\.rs.*codec\.sh/);
-    assert.deepEqual([...forma.querySelectorAll('.bench td')].map((cell) => cell.textContent),
+    assert.deepEqual([...forma.querySelectorAll('#engineering .bench td')].map((cell) => cell.textContent),
       ['11.061 s', '2.859 s', '247.7 MiB', '178.7 MiB']);
   }
 });
@@ -901,4 +934,46 @@ test('slide rehearsal follows the source range, rounds up once and rejects inval
       assert.equal(duration.textContent, ko ? '20초' : '20 sec');
     }
   }
+});
+
+test('the same three scoped results lead the homepage, project index, detail and verification history', () => {
+  assert.deepEqual(highlights.map((item) => item.slug), featured);
+  for (const locale of ['en', 'ko']) {
+    const home = documents.get(pagePath(locale, 'home'));
+    const listing = documents.get(pagePath(locale, 'projects'));
+    const about = documents.get(pagePath(locale, 'contact'));
+    for (const item of highlights) {
+      const proof = item[locale];
+      const link = home.getElementById('topic-' + item.slug);
+      const panel = home.getElementById(link.dataset.note);
+      assert.ok(!link.closest('[hidden]'));
+      assert.equal(link.querySelector('strong').textContent, proof.metric);
+      assert.equal(link.querySelector('.note-label').textContent, proof.label);
+      const target = `projects/${item.slug}/index.html#${item.anchor}`;
+      assert.equal(panel.querySelector('.case-meta a:last-child').getAttribute('href'), target);
+      assert.equal(about.querySelector(`.reading-list a[href="../${target}"] time`).getAttribute('datetime'), item.date);
+      assert.equal(listing.querySelector(`.project-link[href="${item.slug}/index.html"] .list-result strong`).textContent, proof.metric);
+      const detail = documents.get(pagePath(locale, item.slug));
+      assert.ok(detail.querySelector('.case-decision').textContent.includes(proof.decision));
+      assert.ok(detail.getElementById(item.anchor));
+    }
+    const placia = documents.get(pagePath(locale, 'placia'));
+    assert.deepEqual([...placia.querySelectorAll('#retries b')].map((item) => item.textContent), ['12', '1', '1']);
+    assert.match(placia.querySelector('#retries').textContent, locale === 'ko' ? /멱등 키.*거부/ : /idempotency key.*fail/);
+    assert.equal(home.querySelector('.archive a[href="projects/placia/index.html"]'), null);
+  }
+});
+
+test('both G5 Night capsules and the current app assets use their native pixel sizes', async () => {
+  for (const [file, size] of [
+    ['pack-job-g5-header.png', [920, 430]], ['pack-job-g5-main.png', [1232, 706]],
+    ['formelt.png', [64, 64]], ['placia.png', [180, 180]], ['screens/formelt.png', [890, 560]],
+  ]) {
+    const path = 'assets/' + file;
+    assert.ok(assets.has(path));
+    const png = await readFile(new URL('../' + path, import.meta.url));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], size);
+  }
+  assert.ok(!assets.has('assets/pack-job.webp'));
+  assert.ok(!assets.has('assets/forma.png'));
 });

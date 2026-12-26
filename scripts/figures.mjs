@@ -1,4 +1,5 @@
-import { sprite } from '../content/media.mjs';
+import { sprite, gameplay } from '../content/media.mjs';
+import { copy } from '../content/site.mjs';
 
 /** @typedef {'en'|'ko'} Locale */
 
@@ -47,12 +48,58 @@ function packetFigure(locale) {
   </figure>`;
 }
 
+/** @param {Locale} locale @param {(path: string) => string} asset */
+export function gameplayFigure(locale, asset) {
+  const c = copy[locale];
+  return `<figure class="gameplay" id="gameplay">
+    <video controls playsinline preload="none" width="1280" height="720" aria-label="${c.videoLabel}"
+      aria-describedby="clip-description" poster="${asset(gameplay.poster)}" src="${asset(gameplay.src)}"></video>
+    <figcaption><a href="${asset(gameplay.src)}">${c.videoLabel} ↗</a>
+      <p id="clip-description">${c.videoCaption}</p>
+    </figcaption>
+  </figure>`;
+}
+
+/** @param {Locale} locale */
+export function encodingFigure(locale) {
+  const ko = locale === 'ko';
+  return `<figure id="encoding" class="study case-proof">
+    <table class="bench encoding-bench">
+      <caption>${copy[locale].currentRelease}</caption>
+      <thead><tr><th scope="col">${ko ? '입력' : 'Input'}</th><th scope="col">${ko ? '변경 전' : 'Before'}</th><th scope="col">${ko ? '변경 후' : 'After'}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1080p</th><td>126.2 MiB</td><td>115.6 MiB</td></tr>
+        <tr><th scope="row">4K</th><td>369.5 MiB</td><td>344.8 MiB</td></tr>
+      </tbody>
+    </table>
+    <p>${ko
+      ? 'Apple Silicon Mac에서 같은 합성 영상과 번들 FFmpeg로 두 설정을 번갈아 3회씩 실행했습니다. 각 실행에서 두 패스 중 높은 최대 상주 메모리(RSS)를 골라 중앙값을 냈습니다. 앱 전체와 Windows는 측정에서 제외했습니다.'
+      : 'I alternated settings for three runs each on an Apple Silicon Mac with the same synthetic clips and bundled FFmpeg. Each cell is the median of the higher peak RSS from the two passes. These are encoder measurements. They exclude the UI and Rust worker. I have no Windows measurements.'}</p>
+  </figure>`;
+}
+
+/** @param {Locale} locale */
+export function retryFigure(locale) {
+  const ko = locale === 'ko';
+  return `<figure id="retries" class="study case-proof">
+    <figcaption>${ko ? '같은 키로 동시에 로그인하면' : 'Retrying the same sign-in concurrently'}</figcaption>
+    <ol class="retry-flow">
+      <li><b>12</b>${ko ? '동일 요청' : 'Identical requests'}</li>
+      <li><b>1</b>${ko ? '새 계정' : 'New account'}</li>
+      <li><b>1</b>${ko ? '세션' : 'Session'}</li>
+    </ol>
+    <p>${ko
+      ? 'PostgreSQL 통합 테스트에서 같은 멱등 키로 보낸 12건의 응답과 실제로 저장된 세션 수를 대조했습니다. 같은 키라도 기기 정보가 달라지면 요청을 거부합니다.'
+      : 'The PostgreSQL integration test checks that all 12 responses match and counts persisted sessions. Changing the device while reusing the same idempotency key causes the request to fail.'}</p>
+  </figure>`;
+}
+
 /** @param {Locale} locale */
 function formaFigure(locale) {
   const ko = locale === 'ko';
   return `<figure class="study">
     <table class="bench">
-      <caption>${ko ? 'PNG 100개의 목록 준비 시간과 첫 스크롤 메모리 사용량' : 'Queueing 100 PNGs and scrolling through the list'}</caption>
+      <caption>${copy[locale].legacyQueue}</caption>
       <thead><tr><th scope="col">${ko ? '측정 항목' : 'Metric'}</th><th scope="col">${ko ? '변경 전' : 'Before'}</th><th scope="col">${ko ? '변경 후' : 'After'}</th></tr></thead>
       <tbody>
         <tr><th scope="row">${ko ? '목록 준비' : 'List ready'}</th><td>11.061 s</td><td>2.859 s</td></tr>

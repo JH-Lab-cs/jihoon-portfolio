@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ko" href="../../ko/projects/forma-photo/index.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../script.js" defer></script>
+  <link rel="stylesheet" href="../../style.css?v=243c9bd1be7c">
+  <script src="../../script.js?v=243c9bd1be7c" defer></script>
 </head>
 <body id="top" data-page="forma-photo">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
           <p class="case-product-title">Cut a sprite sheet into game-ready images.</p>
           <p class="case-summary">I wanted to edit one item on a sheet without disturbing the rest. I added a game image panel to PhotoCraft so I could split the sheet into layers or export individual PNGs with their original positions.</p>
           <div class="case-meta">
-            <a class="text-link" href="#engineering">Read the dev notes <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#engineering">Design decisions <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#product-screens">See screenshots <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -94,7 +94,7 @@
         </section><section id="implementation" class="case-section">
           <h2>Implementation</h2>
           <p>A background job reads a snapshot of the visible layers. For each cell, it scans the alpha channel for the outermost nonzero pixels. It encodes one PNG at a time and writes the cell, crop and texture dimensions to sprites.json.</p>
-          <div class="implementation-walkthrough" id="execution-flow"><div class="invariant-note"><h3>What must stay true</h3><p>The exported files must retain the order and placement of every original cell, including empty ones.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Check the grid</h4><p>Require equal cells and bound the total number of frames before creating a destination.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Read one cell</h4><p>Scan the visible image row by row. Include pixels with any nonzero alpha, even a faint shadow.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Record both origins</h4><p>Keep the cell position in the sheet and the crop offset within that cell. Store output padding separately.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Finish the batch</h4><p>Write the manifest after the PNGs. If the operation stops, remove only the new files created during this run.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>What happens at the edges</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The width is not divisible by the column count</th><td>Stop before exporting a partial column.</td></tr><tr><th scope="row">One cell has no visible pixels</th><td>Keep its index and export a transparent image with an empty content rectangle.</td></tr><tr><th scope="row">The output folder already exists</th><td>Choose a numbered folder and preserve the original files.</td></tr></tbody></table></div><p class="walkthrough-scope">The current export accepts up to 64 rows and 64 columns, with a combined limit of 1,024 frames.</p></div>
+          <details class="implementation-walkthrough" id="execution-flow"><summary>See the steps and edge cases</summary><div class="invariant-note"><h3>What must stay true</h3><p>The exported files must retain the order and placement of every original cell, including empty ones.</p></div><h3>Step by step</h3><ol class="execution-steps"><li><span aria-hidden="true">01</span><div><h4>Check the grid</h4><p>Require equal cells and bound the total number of frames before creating a destination.</p></div></li><li><span aria-hidden="true">02</span><div><h4>Read one cell</h4><p>Scan the visible image row by row. Include pixels with any nonzero alpha, even a faint shadow.</p></div></li><li><span aria-hidden="true">03</span><div><h4>Record both origins</h4><p>Keep the cell position in the sheet and the crop offset within that cell. Store output padding separately.</p></div></li><li><span aria-hidden="true">04</span><div><h4>Finish the batch</h4><p>Write the manifest after the PNGs. If the operation stops, remove only the new files created during this run.</p></div></li></ol><div class="scenario-table-wrapper"><table class="scenario-table"><caption>What happens at the edges</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th></tr></thead><tbody><tr><th scope="row">The width is not divisible by the column count</th><td>Stop before exporting a partial column.</td></tr><tr><th scope="row">One cell has no visible pixels</th><td>Keep its index and export a transparent image with an empty content rectangle.</td></tr><tr><th scope="row">The output folder already exists</th><td>Choose a numbered folder and preserve the original files.</td></tr></tbody></table></div><p class="walkthrough-scope">The current export accepts up to 64 rows and 64 columns, with a combined limit of 1,024 frames.</p></details>
         </section><section id="tradeoff" class="case-section">
           <h2>Trade-offs</h2>
           <p>The export keeps a full composite in memory, and encoding one image at a time limits parallelism. In return, I avoid holding every encoded sprite at once. The tool accepts only a grid that divides the source exactly.</p>

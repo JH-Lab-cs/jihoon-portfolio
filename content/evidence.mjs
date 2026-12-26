@@ -49,11 +49,15 @@ export const implementationEvidence = [
   {
     "project": "forma",
     "en": {
-      "context": "I compared the queue implementation with the benchmark script and the two recorded runs.",
+      "context": "I compared the Forma 1.0 queue measurements and the Formelt 1.3.2 encoder tests separately.",
       "references": [
         {
           "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
           "detail": "The app saves settings without source paths or queue entries. The bundled media helper is built with networking disabled."
+        },
+        {
+          "path": "src/media/two_pass.rs · packaging/smoke.py",
+          "detail": "Formelt 1.3.2 sets thread counts for both passes and checks the MP4 size limit, duration and audio."
         },
         {
           "path": "src/worker.rs",
@@ -72,14 +76,18 @@ export const implementationEvidence = [
           "detail": "Samples the process tree about every 50 ms. Shared pages may be counted twice and short peaks can be missed."
         }
       ],
-      "boundary": "Apple Silicon · Forma 1.0 · December 20, 2026."
+      "boundary": "Apple Silicon · Forma 1.0 (Dec 20) and Formelt 1.3.2 (Dec 21, 2026)."
     },
     "ko": {
-      "context": "목록 처리 코드와 측정 스크립트, 변경 전후 두 실행 기록을 함께 확인했습니다.",
+      "context": "Forma 1.0의 목록 처리 측정과 Formelt 1.3.2의 인코더 검증을 구분했습니다.",
       "references": [
         {
           "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
           "detail": "원본 경로와 작업 목록을 설정에서 제외하고 미디어 도구의 네트워크 기능을 빌드 단계에서 끕니다."
+        },
+        {
+          "path": "src/media/two_pass.rs · packaging/smoke.py",
+          "detail": "Formelt 1.3.2의 두 패스에 적용한 스레드 설정과 MP4 용량, 재생 시간, 오디오 검사입니다."
         },
         {
           "path": "src/worker.rs",
@@ -98,7 +106,7 @@ export const implementationEvidence = [
           "detail": "약 50ms마다 관련 프로세스의 메모리를 합산합니다. 공유 메모리가 중복 집계되거나 짧은 최대치가 빠질 수 있습니다."
         }
       ],
-      "boundary": "2026년 12월 20일 Forma 1.0의 Apple Silicon 측정입니다."
+      "boundary": "Apple Silicon 측정 · 2026년 12월 20일 Forma 1.0, 21일 Formelt 1.3.2."
     }
   },
   {
