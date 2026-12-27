@@ -43,40 +43,40 @@ export const productProfiles = [
   {
     "slug": "forma",
     "en": {
-      "title": "Convert images, video, audio, and documents on your computer",
-      "summary": "I built Formelt (formerly Forma) to convert photos without uploading them. In version 1.3.2, you can select individual PDF pages and set a file size limit for MP4 exports.",
-      "context": "I convert game icons to WebP and HEIC photos to JPG. I built Formelt for Windows x64 and Macs with Apple silicon. I’ve tested the latest build on macOS. It supports Korean, English, and Simplified Chinese and can still read your Forma presets.",
+      "title": "Batch file conversion for Windows and macOS",
+      "summary": "I built Formelt to convert photos without uploading them. I can also extract audio, export individual PDF pages, or set a size limit for an MP4.",
+      "context": "I use Formelt to turn game icons into WebP files and HEIC photos into JPGs. It runs on Windows x64 and Macs with Apple silicon, supports Korean, English, and Simplified Chinese, and reads presets I saved in Forma.",
       "workflow": [
         {
           "title": "Add a folder",
-          "detail": "Drop in a folder with different file types to see each file’s name, size, and output format."
+          "detail": "Drop images, videos, audio files, and documents into one queue. Choose a different output format for each file."
         },
         {
           "title": "Adjust file settings",
-          "detail": "Apply a preset to the whole batch, then fine-tune individual files. Formelt limits when you can save transparent images as JPGs."
+          "detail": "Compare the preview with the original as you adjust image quality. On Windows, right-click a file in File Explorer to convert it with a saved preset."
         },
         {
           "title": "Save a new copy",
-          "detail": "Formelt checks each file before saving it in the Converted folder. If a conversion fails, you can retry just that file."
+          "detail": "Formelt checks each output and saves it in the Converted folder by default. If a file fails, retry just that one."
         }
       ]
     },
     "ko": {
-      "title": "사진·영상·음원·문서를 내 컴퓨터에서 일괄 변환",
-      "summary": "사진을 서버에 올리지 않고 변환하고 싶어 만들었습니다. Forma에서 이름을 바꾼 Formelt 1.3.2에서는 PDF의 특정 페이지만 변환하거나 MP4 파일의 최대 용량을 지정할 수 있습니다.",
-      "context": "게임 아이콘은 WebP로, HEIC 사진은 JPG로 바꿉니다. Windows x64와 Apple Silicon Mac용으로 빌드했고, 최신 버전의 동작은 macOS에서 확인했습니다. 한국어·영어·중국어 간체를 지원하며 기존 Forma 프리셋도 그대로 쓸 수 있습니다.",
+      "title": "Windows와 macOS용 파일 일괄 변환 앱",
+      "summary": "사진을 서버에 올리지 않고 변환하려고 Formelt를 만들었습니다. 영상에서 음원을 추출하거나 PDF에서 필요한 페이지만 골라 저장할 수 있고, MP4는 최대 용량을 지정할 수 있습니다.",
+      "context": "저는 게임 아이콘을 WebP로, HEIC 사진을 JPG로 바꿀 때 씁니다. Windows x64와 Apple Silicon Mac에서 한국어·영어·중국어 간체를 지원합니다. 이전 버전인 Forma에서 저장한 프리셋도 그대로 쓸 수 있습니다.",
       "workflow": [
         {
           "title": "폴더 추가하기",
-          "detail": "폴더를 넣으면 파일별로 이름과 용량, 출력 형식을 보여 줍니다."
+          "detail": "사진·영상·음원·문서를 한 번에 넣고 파일마다 원하는 출력 형식을 고릅니다."
         },
         {
           "title": "파일별로 설정하기",
-          "detail": "공통 설정을 적용한 뒤 개별 파일만 바꿀 수 있습니다. 투명 이미지에는 JPG 출력을 제한합니다."
+          "detail": "원본과 미리보기를 비교하며 화질을 조절합니다. Windows 파일 탐색기에서는 파일을 우클릭해 저장한 프리셋으로 바로 변환할 수도 있습니다."
         },
         {
           "title": "원본과 따로 저장하기",
-          "detail": "결과를 검사한 뒤 Converted 폴더에 저장합니다. 실패한 파일만 다시 시도할 수 있습니다."
+          "detail": "변환한 파일은 검사 후 기본적으로 원본 옆의 Converted 폴더에 저장합니다. 실패한 파일만 다시 시도할 수 있습니다."
         }
       ]
     }

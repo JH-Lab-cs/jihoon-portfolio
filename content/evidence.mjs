@@ -49,7 +49,7 @@ export const implementationEvidence = [
   {
     "project": "forma",
     "en": {
-      "context": "I checked the order of prompts and saved files during batch conversion, compared the outputs byte for byte, and tested the two-pass MP4 encoder on macOS.",
+      "context": "I checked that batch jobs saved files in order, compared the output files byte for byte, and measured how much memory the MP4 encoder used.",
       "references": [
         {
           "path": "src/batch.rs · src/batch/limit.rs · tests/batch.rs",
@@ -60,8 +60,8 @@ export const implementationEvidence = [
           "detail": "The comparison view reads supported exports one row at a time. For AI upscaling, I grouped more small frames into each batch without raising the memory budget."
         },
         {
-          "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
-          "detail": "The app saves settings without source paths or queue entries. The bundled media helper is built with networking disabled."
+          "path": "src/bin/forma/preferences.rs · src/media_tools.rs · packaging/codec.sh",
+          "detail": "Preferences exclude source paths and queue entries. The app looks for an installed FFmpeg and ffprobe pair. The codec script documents the earlier encoder build.",
         },
         {
           "path": "src/size_limit.rs · src/media/two_pass.rs · packaging/smoke.py",
@@ -71,7 +71,7 @@ export const implementationEvidence = [
       "boundary": "Formelt 1.3.2 · December 2026. I measured MP4 memory use on the 21st, encoding time and file size on the 26th, and batch conversion, previews, and AI upscaling on the 27th."
     },
     "ko": {
-      "context": "일괄 변환 중 확인 창과 파일 저장 순서를 점검하고, 변경 전후 결과를 바이트 단위로 대조했습니다. macOS에서 MP4 2패스 인코더도 테스트했습니다.",
+      "context": "일괄 변환 시 확인 창과 저장 순서를 점검하고 결과를 바이트 단위로 대조했습니다. MP4 인코더의 메모리 사용량도 측정했습니다.",
       "references": [
         {
           "path": "src/batch.rs · src/batch/limit.rs · tests/batch.rs",
@@ -82,8 +82,8 @@ export const implementationEvidence = [
           "detail": "비교 화면에서는 지원되는 형식의 결과 파일을 한 줄씩 읽습니다. 영상 AI 확대에서는 메모리 예산을 유지하면서 작은 프레임을 한 번에 더 많이 처리하도록 했습니다."
         },
         {
-          "path": "src/bin/forma/preferences.rs · packaging/codec.sh",
-          "detail": "원본 경로와 작업 목록을 설정에서 제외하고 미디어 도구의 네트워크 기능을 빌드 단계에서 끕니다."
+          "path": "src/bin/forma/preferences.rs · src/media_tools.rs · packaging/codec.sh",
+          "detail": "원본 경로와 작업 목록은 설정에 저장하지 않습니다. 기기에 설치된 FFmpeg와 ffprobe를 함께 찾습니다. 코덱 스크립트에는 이전 인코더의 빌드 방식이 남아 있습니다."
         },
         {
           "path": "src/size_limit.rs · src/media/two_pass.rs · packaging/smoke.py",

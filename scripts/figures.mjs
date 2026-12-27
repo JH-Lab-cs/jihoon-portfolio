@@ -188,9 +188,35 @@ export function fileSizeStudy(locale, csv) {
 }
 
 /** @param {Locale} locale */
+export function deviceChecks(locale) {
+  const ko = locale === 'ko';
+  return `<details id="device-checks" class="study">
+    <summary>${ko ? '변환 결과와 메모리 사용량' : 'Output checks and memory use'}</summary>
+    <table class="bench">
+      <caption>Formelt 1.3.2 · M4 Mac<br>macOS 27.3.1</caption>
+      <thead><tr><th scope="col">${ko ? '작업' : 'Task'}</th><th scope="col">${ko ? '최대 RSS' : 'Peak RSS'}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">${ko ? 'AI 이미지 4배 확대' : '4× AI upscaling'}</th><td>423.1 MiB</td></tr>
+        <tr><th scope="row">MOV → MP4</th><td>139.1 MiB</td></tr>
+        <tr><th scope="row">Markdown → DOCX</th><td>137.9 MiB</td></tr>
+      </tbody>
+    </table>
+    <p>${ko
+      ? '256×256 사진을 GPU로 1024×1024까지 확대했습니다. 5초짜리 영상은 120프레임을 유지했고 영상과 음원의 해시가 각각 원본과 같았습니다. DOCX에서는 한글 본문과 숫자가 그대로인지 확인했습니다.'
+      : 'I used the GPU to enlarge a 256 × 256 photo to 1024 × 1024. The five-second MP4 kept all 120 frames, and the video and audio streams matched the original hashes. I also checked the Korean text and numbers in the DOCX.'}</p>
+    <p>${ko
+      ? '영상 파일이 106바이트 줄었는데 화면에는 −0.0%가 표시됐습니다. 미리보기와 저장 결과가 같은 계산을 쓰도록 고쳐 지금은 “0.1% 미만 감소”로 표시합니다.'
+      : 'The MP4 was 106 bytes smaller, but the app showed −0.0%. I made the preview and the results list use the same calculation. Both now show “Less than 0.1% smaller.”'}</p>
+    <p>${ko
+      ? '2026년 12월 27일에 작업별로 한 번씩 실행했습니다. 약 0.3초마다 앱과 하위 프로세스의 상주 메모리(RSS)를 합산했습니다. 공유 메모리가 중복 집계되거나 짧은 사용량 급증이 빠질 수 있습니다.'
+      : 'I ran each task once on December 27, 2026, sampling the app and its child processes about every 0.3 seconds. Summing their resident memory (RSS) can count shared pages twice and miss brief spikes.'}</p>
+  </details>`;
+}
+
+/** @param {Locale} locale */
 export function encodingFigure(locale) {
   const ko = locale === 'ko';
-  return `<figure id="encoding" class="study case-proof">
+  return `<figure id="encoding" class="study">
     <table class="bench encoding-bench">
       <caption>${copy[locale].mp4Encoding}</caption>
       <thead><tr><th scope="col">${ko ? '입력' : 'Input'}</th><th scope="col">${ko ? '변경 전' : 'Before'}</th><th scope="col">${ko ? '변경 후' : 'After'}</th></tr></thead>
@@ -200,8 +226,8 @@ export function encodingFigure(locale) {
       </tbody>
     </table>
     <p>${ko
-      ? 'Apple Silicon Mac에서 내장 FFmpeg로 같은 합성 영상을 변환했습니다. 두 설정을 번갈아 3회씩 실행하고, 매번 두 패스의 최대 상주 메모리(RSS) 중 큰 값을 골라 중앙값을 구했습니다. 인코더만 측정했으며 Windows에서는 테스트하지 않았습니다.'
-      : 'I alternated between settings for three runs each on a Mac with Apple silicon, using the same synthetic clips and bundled FFmpeg. For each run, I took the higher of the two passes’ peak memory readings (RSS). The table shows the median for each setting. I measured only the encoder on macOS. I haven’t tested Windows.'}</p>
+      ? 'Apple Silicon Mac에서 같은 합성 영상을 설정별로 3회씩 번갈아 변환했습니다. 매회 두 패스 중 FFmpeg의 최대 상주 메모리(RSS)가 더 큰 값을 기록하고 그 중앙값을 비교했습니다.'
+      : 'I alternated between settings for three runs each on a Mac with Apple silicon, using the same synthetic clips. I recorded the higher peak RSS of the two FFmpeg passes in each run and compared the medians.'}</p>
     <details id="encoding-time">
       <summary>${ko ? '인코딩 시간도 달라졌을까?' : 'Did encoding take longer?'}</summary>
       <table class="bench">

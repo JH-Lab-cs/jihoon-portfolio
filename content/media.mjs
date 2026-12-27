@@ -1,3 +1,17 @@
+export const formeltPreview = {
+  src: 'assets/screens/formelt-preview.png', width: 1120, height: 728,
+  en: {
+    title: 'Preview before saving',
+    alt: 'Formelt shows the lake illustration as a WebP with a quality slider and the output file size.',
+    caption: 'PNG 122.5 KB → WebP 40.6 KB · 1280 × 800',
+  },
+  ko: {
+    title: '저장 전 미리보기',
+    alt: 'Formelt에서 호수 그림을 WebP로 변환한 미리보기와 화질 조절 막대, 출력 용량.',
+    caption: 'PNG 122.5 KB → WebP 40.6 KB · 1280 × 800',
+  },
+};
+
 export const projectMedia = [
   {
     "project": "forma",
@@ -165,7 +179,7 @@ export const performanceTrials = 'assets/formelt-1.3.2-performance.csv';
 export const mp4Trials = 'assets/formelt-1.3.2-mp4.csv';
 
 export const publicAssets = [
-  gameplay.poster, gameplay.src, mp4Trials, performanceTrials,
+  gameplay.poster, gameplay.src, mp4Trials, performanceTrials, formeltPreview.src,
   'style.css', 'script.js', 'assets/favicon.svg', desk.src, desk.mimic.src,
   ...covers.map((cover) => cover.src),
   ...editors.map((editor) => editor.src), sprite,

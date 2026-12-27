@@ -50,8 +50,8 @@ Edit the source modules and commit the regenerated HTML together.
   identify evidence checkpoints, not employment periods. Keep the project
   index in `content/projects.mjs` in the same order for these three entries.
 - `content/media.mjs` lists the assets, image dimensions, screenshots and video.
-  The index uses the PACK JOB capsule and the first Formelt and Placia
-  screenshots. Social previews use the published URL and a landscape
+  The index uses the PACK JOB capsule, the Formelt WebP preview and the first
+  Placia screenshot. Social previews use the published URL and a landscape
   image. The desk illustration covers pages without a landscape preview.
 - `scripts/render.mjs` generates routes, shared layouts and articles.
   `scripts/figures.mjs` and `scripts/icons.mjs` supply the inline figures and icons.
@@ -81,11 +81,20 @@ Keep `projects/forma/` and `#note-forma` for links to the converter after its
 rename to Formelt. Forma Photo, Slides and Write retain their original names.
 The Windows folder preview utility remains in the project index.
 
-On the converter page, `#encoding` and `#encoding-time` show the MP4
-benchmarks. The current Formelt 1.3.2 study uses `#verification` and
+The converter page opens with a full-size link to the WebP preview.
+The MP4 benchmarks at `#encoding` and `#encoding-time` are grouped under
+`#verification`. The current Formelt 1.3.2 study includes
 `#implementation-evidence`. The Forma 1.0 preview study starts at
 `#engineering` and uses `#preview-verification` and `#preview-evidence`.
 Keep each study's measurements, scope and references together.
+
+The desktop checks at `#device-checks` cover a separate run of the packaged
+app on an M4 Mac with macOS 27.3.1 on December 27, 2026. Each row reports
+the largest sampled sum of resident memory for the app and its children,
+at roughly 0.3-second intervals. The MOV and MP4 had matching audio and
+video stream hashes. The 106-byte difference in container size exposed a
+rounding issue in the UI. The corrected labels were checked with the same
+clip in Korean, English and Simplified Chinese.
 
 The Formelt 1.3.2 results at `#performance` use [40 paired measurements](assets/formelt-1.3.2-performance.csv)
 from December 27, 2026. Each pair compares two release builds on the same
@@ -173,7 +182,9 @@ half-speed replay. These are scripted development scenes, not a continuous
 round or a live Steam session. Replace the clip and its description together.
 The local server supports seeking with single byte ranges.
 
-The Formelt 1.3.2 screenshot uses a sample icon and multilingual filename.
+The Formelt 1.3.2 screens use an original lake illustration, a sample icon
+and a multilingual filename. Media formats use locally installed tools.
+The historical encoder measurements below used an earlier bundled build.
 The Forma 1.0 queue and folder preview captures show Windows x64 builds
 under Wine. The Placia and Formelt covers use the apps' own artwork.
 

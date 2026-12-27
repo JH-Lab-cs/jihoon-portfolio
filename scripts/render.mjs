@@ -7,8 +7,8 @@ import { projects } from '../content/projects.mjs';
 import { productProfiles } from '../content/products.mjs';
 import { walkthroughs } from '../content/walkthroughs.mjs';
 import { icon } from './icons.mjs';
-import { engineeringFigure, mimicFigure, gameplayFigure, encodingFigure, fileSizeStudy, performanceStudy, retryFigure } from './figures.mjs';
-import { covers, desk, editors, projectMedia, mp4Trials, performanceTrials } from '../content/media.mjs';
+import { engineeringFigure, mimicFigure, gameplayFigure, encodingFigure, fileSizeStudy, performanceStudy, deviceChecks, retryFigure } from './figures.mjs';
+import { covers, desk, editors, projectMedia, formeltPreview, mp4Trials, performanceTrials } from '../content/media.mjs';
 import { encodingStudy, highlights } from '../content/highlights.mjs';
 import { implementationEvidence, previewEvidence } from '../content/evidence.mjs';
 
@@ -74,7 +74,7 @@ function projectPreview(locale, slug) {
     const capsule = covers.find((item) => item.slug === slug);
     if (capsule) return { ...capsule, alt: copy[locale].gameAlt };
   }
-  const screen = projectMedia.find((item) => item.project === slug)?.images[0];
+  const screen = slug === 'forma' ? formeltPreview : projectMedia.find((item) => item.project === slug)?.images[0];
   if (screen) return { ...screen, alt: screen[locale].alt };
 }
 
@@ -406,10 +406,18 @@ function renderOverview(locale, project, title) {
   const steps = product.workflow.map((step, index) =>
     `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h4>${escapeHtml(step.title)}</h4><p>${escapeHtml(step.detail)}</p></div></li>`
   ).join('');
-  const example = isGame ? mimicFigure(locale) : project.slug === 'forma' ? editorLinks(locale, 'forma') : '';
+  const example = isGame ? mimicFigure(locale) : '';
   return `<section id="overview" class="case-section product-overview"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(product.context)}</p>` +
     `<h3>${isGame ? c.gameSystems : c.workflowLabel}</h3><ol class="product-workflow">${steps}</ol>${example}</section>` +
     renderProductScreens(locale, project);
+}
+
+/** @param {Locale} locale @param {typeof formeltPreview} screen @param {string} src @param {boolean} [lead] */
+function renderScreen(locale, screen, src, lead = false) {
+  const { title, alt, caption } = screen[locale];
+  const label = escapeHtml(`${title} — ${copy[locale].fullImageLabel}`);
+  const image = `<img src="${src}" width="${screen.width}" height="${screen.height}" alt="${escapeHtml(alt)}" ${lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<figure><a class="screen-image-link" href="${src}" target="_blank" rel="noopener" aria-label="${label}">${image}</a><figcaption><strong>${escapeHtml(title)}</strong><p>${escapeHtml(caption)}</p></figcaption></figure>`;
 }
 
 /** @param {Locale} locale @param {Project} project */
@@ -417,7 +425,8 @@ function renderProductScreens(locale, project) {
   const media = projectMedia.find((item) => item.project === project.slug);
   if (!media) return '';
   const { c, asset } = helpers(locale, project.slug);
-  return `<section class="product-screens case-section" id="product-screens"><h2>${c.screensTitle}</h2><div class="screen-gallery ${media.images.length === 1 ? 'screen-gallery-wide' : ''}">${media.images.map((screen) => `<figure><a class="screen-image-link" href="${asset(screen.src)}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${screen[locale].title} — ${c.fullImageLabel}`)}"><img src="${asset(screen.src)}" width="${screen.width}" height="${screen.height}" alt="${escapeHtml(screen[locale].alt)}" loading="lazy" decoding="async"></a><figcaption><strong>${escapeHtml(screen[locale].title)}</strong><p>${escapeHtml(screen[locale].caption)}</p></figcaption></figure>`).join('')}</div></section>`;
+  const frames = media.images.map((screen) => renderScreen(locale, screen, asset(screen.src)));
+  return `<section class="product-screens case-section" id="product-screens"><h2>${c.screensTitle}</h2><div class="screen-gallery ${frames.length === 1 ? 'screen-gallery-wide' : ''}">${frames.join('')}</div></section>`;
 }
 
 /** @param {Locale} locale @param {typeof implementationEvidence[number][Locale] | undefined} evidence @param {string} id */
@@ -438,12 +447,10 @@ function renderConversionStudy(locale, evidence, asset) {
     <p>${escapeHtml(study.method)}</p>
     <div class="result-note"><strong>${escapeHtml(study.result)}</strong><p>${escapeHtml(study.comparison)}</p></div>
     <h3>${c.boundary}</h3><p>${escapeHtml(study.limits)}</p>
-    <div class="case-meta">
-      <a class="text-link" href="#encoding">${study.memory} <span aria-hidden="true">↑</span></a>
-      <a class="text-link" href="#encoding-time">${study.timing} <span aria-hidden="true">↑</span></a>
-    </div>
+    ${encodingFigure(locale)}
     ${fileSizeStudy(locale, asset(mp4Trials))}
     <h3 id="local-files">${c.localFiles}</h3><p>${escapeHtml(c.localFilesDetail)}</p>
+    ${deviceChecks(locale)}
     ${evidence}
   </section>`;
 }
@@ -474,10 +481,11 @@ export function renderProject(locale, project) {
   toc.push(['implementation', sectionNames.implementation], [verificationId, sectionNames.verification]);
   if (!isGame && relatedNotes) toc.push(['related-engineering', relatedTitle]);
   toc.push(['boundary', sectionNames.boundary]);
+  if (isForma) toc.push(['forma-editors', c.editors]);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const proof = highlights.find((item) => item.slug === project.slug)?.[locale];
   const cover = isGame ? gameplayFigure(locale, asset)
-    : isForma ? encodingFigure(locale)
+    : isForma ? `<div class="case-proof screen-gallery screen-gallery-wide">${renderScreen(locale, formeltPreview, asset(formeltPreview.src), true)}</div>`
     : project.slug === 'placia' ? retryFigure(locale)
     : coverImage(locale, project.slug, project);
   const jump = (/** @type {string} */ id, /** @type {string} */ label) =>
@@ -495,10 +503,9 @@ export function renderProject(locale, project) {
           ${proof ? `<p class="case-decision">${escapeHtml(proof.decision)}${isGame ? ` <strong>${escapeHtml(proof.metric)}</strong>` : ''}</p>` : ''}
           <div class="case-meta">
             ${isForma ? jump('verification', c.encodingResults) : ''}
-            ${isGame && proof ? jump('packet-budget', proof.action) : jump('engineering', isForma ? c.legacyQueue : c.readNotes)}
+            ${isForma ? '' : isGame && proof ? jump('packet-budget', proof.action) : jump('engineering', c.readNotes)}
             ${proof && !isForma ? jump('verification', c.verification) : ''}
             ${hasScreens ? jump('product-screens', c.viewScreens) : ''}
-            ${isForma ? jump('forma-editors', c.editors) : ''}
           </div>
         </div>
         ${cover}
@@ -539,7 +546,7 @@ export function renderProject(locale, project) {
           ${section === 'verification' ? `<div class="result-note">
             <strong>${escapeHtml(p.result)}</strong><p>${escapeHtml(p.resultDetail)}</p>
           </div>${isForma ? renderEvidence(locale, previewEvidence[locale], 'preview-evidence') : evidence}` : ''}
-        </section>${!isGame && section === 'verification' ? relatedNotes : ''}`).join('')}
+        </section>${!isGame && section === 'verification' ? relatedNotes : ''}`).join('')}${isForma ? editorLinks(locale, 'forma') : ''}
       </article>
     </div>
     <nav class="next-project container" aria-label="${c.nextProject}">

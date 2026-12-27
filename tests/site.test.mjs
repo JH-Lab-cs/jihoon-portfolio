@@ -143,7 +143,7 @@ test('share cards use the published route, localized copy and a public landscape
     assert.equal(card('card'), 'summary_large_image');
     for (const key of ['title', 'description', 'image', 'image:alt']) assert.equal(card(key), meta(key));
     if (doc.body.dataset.page === 'pack-job') assert.equal(meta('image'), base + 'assets/pack-job-g5-header.png');
-    if (doc.body.dataset.page === 'forma') assert.equal(meta('image'), base + 'assets/screens/formelt.png');
+    if (doc.body.dataset.page === 'forma') assert.equal(meta('image'), base + 'assets/screens/formelt-preview.png');
   }
 });
 
@@ -1022,10 +1022,16 @@ test('Formelt separates encoder measurements from the earlier Forma queue experi
     const home = documents.get(pagePath(locale, 'home'));
     const forma = documents.get(pagePath(locale, 'forma'));
     const summary = forma.querySelector('.case-summary').textContent;
-    assert.match(summary, ko ? /사진.*서버에 올리지 않고.*Forma.*Formelt 1.3.2.*PDF.*MP4/ : /Formelt.*formerly Forma.*photos.*without uploading.*1.3.2.*PDF.*MP4/);
+    assert.match(summary, ko ? /사진.*서버에 올리지 않고.*Formelt.*PDF.*MP4/ : /Formelt.*photos.*without uploading.*PDF.*MP4/);
+    assert.match(forma.querySelector('.case-product-title').textContent, /Windows.*macOS/);
+    assert.match(forma.querySelector('#overview').textContent, /Windows x64.*(?:Apple Silicon Mac|Macs with Apple silicon).*Forma/);
     assert.match(forma.querySelector('#overview').textContent, ko ? /게임.*WebP.*HEIC.*JPG.*영어.*중국어/ : /game.*WebP.*HEIC.*JPG.*English.*Chinese/);
-    const encoder = forma.querySelector('.case-heading #encoding');
-    assert.match(encoder.textContent, ko ? /1.3.2.*[\s\S]*합성 영상.*3회.*중앙값.*Windows/ : /1.3.2.*[\s\S]*three runs.*synthetic.*median.*Windows/);
+    const lead = forma.querySelector('.case-heading');
+    assert.ok(!lead.querySelector('table'));
+    assert.ok(lead.querySelector('.screen-image-link img').src.endsWith('assets/screens/formelt-preview.png'));
+    assert.match(lead.querySelector('figcaption').textContent, /122\.5 KB.*40\.6 KB/);
+    const encoder = forma.querySelector('#verification #encoding');
+    assert.match(encoder.textContent, ko ? /1\.3\.2[\s\S]*Mac.*합성 영상.*3회.*FFmpeg.*중앙값/ : /1\.3\.2[\s\S]*three runs.*Mac.*synthetic.*FFmpeg.*median/);
     assert.deepEqual([...encoder.querySelectorAll('.encoding-bench td')].map((cell) => cell.textContent),
       ['126.2 MiB', '115.6 MiB', '369.5 MiB', '344.8 MiB']);
     assert.match(forma.querySelector('#engineering .bench caption').textContent, /Forma 1\.0/);
@@ -1058,12 +1064,15 @@ test('Formelt links the current MP4 results and the earlier preview study to the
     assert.equal(toc('verification'), copy[locale].currentRelease);
     assert.equal(toc('engineering'), copy[locale].legacyQueue);
     assert.equal(toc('preview-verification'), copy[locale].previewResults);
-    assert.equal(doc.querySelector('.case-lead .case-meta a').getAttribute('href'), '#verification');
+    assert.deepEqual([...doc.querySelectorAll('.case-lead .case-meta a')].map(a => a.getAttribute('href')),
+      ['#verification', '#product-screens']);
+    assert.equal(toc('forma-editors'), copy[locale].editors);
+    assert.equal(doc.querySelector('.case-article').lastElementChild.id, 'forma-editors');
     assert.equal(current.querySelector('h2').textContent, copy[locale].currentRelease);
     assert.match(current.querySelector('#mp4-memory + p + .result-note').textContent, /6\.7%.*369\.5.*344\.8.*24\.7 MiB.*1080p.*4K/);
     assert.match(current.querySelector('#mp4-memory ~ h3 + p').textContent, /FFmpeg/);
-    assert.ok(current.querySelector('a[href="#encoding"]'));
-    assert.ok(current.querySelector('a[href="#encoding-time"]'));
+    assert.ok(current.querySelector('figure#encoding table.encoding-bench'));
+    assert.ok(current.querySelector('#encoding details#encoding-time summary'));
     assert.doesNotMatch(current.textContent, /Forma 1\.0|8\.2|bench\.py/);
     assert.match(legacy.querySelector('p').textContent, locale === 'ko' ? /하드 링크 100개.*각 버전을 한 번씩/ : /each build once.*100 hard links/);
     const [before, after] = [...doc.querySelectorAll('#engineering .bench tbody tr:first-child td')].map((td) => parseFloat(td.textContent));
@@ -1082,6 +1091,21 @@ test('Formelt links the current MP4 results and the earlier preview study to the
     const f = await uiFixture(locale, 'forma', '#preview-evidence');
     assert.ok(f.document.querySelector('#preview-evidence[open]'));
     assert.ok(f.document.querySelector('.language-switch a:not([hidden])').getAttribute('href').endsWith('#preview-evidence'));
+  }
+});
+
+test('Formelt separates the packaged app checks from the encoder and preview benchmarks', async () => {
+  for (const locale of ['ko', 'en']) {
+    const { document } = await uiFixture(locale, 'forma', '#device-checks');
+    const check = document.querySelector('#verification details#device-checks[open]');
+    assert.ok(check);
+    assert.match(check.querySelector('caption').textContent, /Formelt 1\.3\.2.*M4 Mac.*macOS 27\.3\.1/);
+    assert.deepEqual([...check.querySelectorAll('td')].map(cell => cell.textContent),
+      ['423.1 MiB', '139.1 MiB', '137.9 MiB']);
+    assert.match(check.textContent.replace(/\s+/g, ' '), /256.*1024.*120.*DOCX.*106.*0\.1%.*0\.3/);
+    assert.ok(document.querySelector('.language-switch a').getAttribute('href').endsWith('#device-checks'));
+    assert.doesNotMatch(check.textContent, /Windows/);
+    assert.match(document.querySelector('#local-files + p').textContent, /FFmpeg.*AI/);
   }
 });
 
@@ -1409,6 +1433,7 @@ test('both G5 Night capsules and the current app assets use their native pixel s
   for (const [file, size] of [
     ['pack-job-g5-header.png', [920, 430]], ['pack-job-g5-main.png', [1232, 706]],
     ['formelt.png', [64, 64]], ['placia.png', [180, 180]], ['screens/formelt.png', [890, 560]],
+    ['screens/formelt-preview.png', [1120, 728]],
   ]) {
     const path = 'assets/' + file;
     assert.ok(assets.has(path));
